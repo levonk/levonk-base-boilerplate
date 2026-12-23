@@ -122,6 +122,16 @@ copy_shared_partials() {
     else
         echo "    ⚠️  Shared directory not found at $SHARED_ROOT"
     fi
+
+    local ancestor="$template_dir"
+    while [[ "$ancestor" == "$SCRIPT_DIR"/* && "$ancestor" != "$SCRIPT_DIR" ]]; do
+        if [ -d "$ancestor/_shared-partials" ]; then
+            rm -f "$target_dir/justfile" 2>/dev/null || true
+            cp -R "$ancestor/_shared-partials/." "$target_dir/" 2>/dev/null || true
+            echo "    ✅ Copied category shared partials from $ancestor/_shared-partials"
+        fi
+        ancestor="$(dirname "$ancestor")"
+    done
 }
 
 # Function to find all template directories (those with copier.yml or copier.yaml)

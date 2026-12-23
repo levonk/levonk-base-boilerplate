@@ -159,3 +159,34 @@ for m in re.finditer(r'\"((?:dependencies|devDependencies|peerDependencies|optio
     done
     [ "$failed" -eq 0 ]
 }
+
+@test "no env example templates remain in apps or packages" {
+    local env_examples
+    env_examples=$(find "$BATS_ROOT/apps" "$BATS_ROOT/packages" -type f \
+        \( -name ".env.example*" -o -name "env.example*" \) \
+        -not -path "*/node_modules/*" \
+        -not -path "*/experiments/*" 2>/dev/null)
+
+    if [ -n "$env_examples" ]; then
+        echo "FAIL: env example templates remain:" >&3
+        echo "$env_examples" >&3
+        return 1
+    fi
+}
+
+@test "varlock-managed templates do not use dotenv or compose env-file flags" {
+    local offenders
+    offenders=$(rg -n -e 'dotenv' -e '--env-file' -e 'ENV_FILE' \
+        "$BATS_ROOT/apps/web/typescript/nextjs" \
+        "$BATS_ROOT/apps/plugins/browser-extension" \
+        "$BATS_ROOT/apps/plugins/mcp/mcp-server" \
+        "$BATS_ROOT/apps/infrastructure/docker" \
+        "$BATS_ROOT/packages/category/web/domain/package-name/python3" \
+        "$BATS_ROOT/_shared" 2>/dev/null || true)
+
+    if [ -n "$offenders" ]; then
+        echo "FAIL: legacy dotenv/env-file references remain:" >&3
+        echo "$offenders" >&3
+        return 1
+    fi
+}

@@ -40,13 +40,13 @@ bootstrap-internal:
 
 # NX Commands
 nx-build:
-    @if [ "{{ NX_AVAILABLE }}" = "true" ]; then nx build; else docker compose build; fi
+    @if [ "{{ NX_AVAILABLE }}" = "true" ]; then nx build; else pnpm exec varlock run -- docker compose build; fi
 
 nx-up:
-    @if [ "{{ NX_AVAILABLE }}" = "true" ]; then nx up; else docker compose up; fi
+    @if [ "{{ NX_AVAILABLE }}" = "true" ]; then nx up; else pnpm exec varlock run -- docker compose up; fi
 
 nx-down:
-    @if [ "{{ NX_AVAILABLE }}" = "true" ]; then nx down; else docker compose down; fi
+    @if [ "{{ NX_AVAILABLE }}" = "true" ]; then nx down; else pnpm exec varlock run -- docker compose down; fi
 
 nx-affected:
     @if [ "{{ NX_AVAILABLE }}" = "true" ]; then nx affected; else echo "NX not available"; fi

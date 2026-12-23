@@ -27,11 +27,11 @@
     "test:coverage": "vitest run --coverage",
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit",
-    "db:setup": "pnpm exec tsx lib/db/setup.ts",
-    "db:seed": "pnpm exec tsx lib/db/seed.ts",
-    "db:generate": "drizzle-kit generate",
-    "db:migrate": "drizzle-kit migrate",
-    "db:studio": "drizzle-kit studio"
+    "db:setup": "varlock run -- tsx lib/db/setup.ts",
+    "db:seed": "varlock run -- tsx lib/db/seed.ts",
+    "db:generate": "varlock run -- drizzle-kit generate",
+    "db:migrate": "varlock run -- drizzle-kit migrate",
+    "db:studio": "varlock run -- drizzle-kit studio"
   },
   "dependencies": {
     "next": "catalog:",
@@ -44,7 +44,8 @@
     "better-all": "catalog:",
     "class-variance-authority": "catalog:",
     "clsx": "catalog:",
-    "dotenv": "catalog:",
+    "varlock": "catalog:",
+    "@varlock/nextjs-integration": "catalog:",
     "drizzle-kit": "catalog:",
     "jose": "catalog:",
     "lucide-react": "catalog:",

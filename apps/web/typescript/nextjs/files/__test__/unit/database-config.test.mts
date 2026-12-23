@@ -147,12 +147,12 @@ describe('Database Configuration Tests', () => {
   });
 
   describe('Environment Configuration', () => {
-    it('should have environment example file', () => {
-      const envExamplePath = join(__dirname, '../../.env.example');
+    it('should have environment schema file', () => {
+      const envExamplePath = join(__dirname, '../../.env.schema');
       expect(existsSync(envExamplePath)).toBe(true);
     });
 
-    it('should include database URL in environment example', () => {
+    it('should include database URL in environment schema', () => {
       const envExampleContent = readFileSync(envExamplePath, 'utf-8');
       expect(envExampleContent).toContain('DATABASE_URL');
       expect(envExampleContent).toContain('postgresql://');
@@ -225,8 +225,10 @@ describe('Database Configuration Tests', () => {
     });
 
     it('should validate database connection format', () => {
-      const envExampleContent = readFileSync(join(__dirname, '../../.env.example'), 'utf-8');
-      expect(envExampleContent).toMatch(/postgresql:\/\/[^:]+:[^@]+@[^:]+:\d+\/.+/);
+      const envExampleContent = readFileSync(join(__dirname, '../../.env.schema'), 'utf-8');
+      expect(envExampleContent).toContain(
+        'postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@${POSTGRES_HOST}:${POSTGRES_PORT}/${POSTGRES_DB}'
+      );
     });
   });
 });

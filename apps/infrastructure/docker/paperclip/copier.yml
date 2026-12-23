@@ -11,6 +11,16 @@ package_name:
   help: "Project name (kebab-case)"
   default: "paperclip"
 
+project_name:
+  type: str
+  help: "Display name used in rendered files (.envrc, README)"
+  default: "{{ package_name }}"
+
+REPO_ROOT:
+  type: str
+  help: "Project root path used inside .envrc (relative to the .envrc file)"
+  default: "."
+
 service_name:
   type: str
   help: "Service name (used for container names)"
@@ -70,5 +80,5 @@ _templates:
   docker-compose.yml.jinja: docker-compose.yml
   .dockerignore.jinja: .dockerignore
   .envrc.jinja: .envrc
-  .env.example.jinja: .env.example
+  .env.schema.jinja: .env.schema
   .pre-commit-config.yaml.jinja: .pre-commit-config.yaml

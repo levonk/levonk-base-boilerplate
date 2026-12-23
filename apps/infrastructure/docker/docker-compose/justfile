@@ -6,7 +6,6 @@ default:
     @just --list
 
 # Configuration
-ENV_FILE := ".env"
 COMPOSE_FILE := "docker-compose.yml"
 
 # NX binary detection (DRY - resolves local pnpm bin or global nx)
@@ -82,33 +81,33 @@ doctor:
 # Development mode (legacy direct)
 dev-internal:
     @echo "🚀 Starting Docker Compose development mode..."
-    docker-compose up --build
+    pnpm exec varlock run -- docker-compose up --build
 
 # Start services (legacy direct)
 up-internal:
     @echo "🚀 Starting Docker Compose services..."
-    docker-compose up -d
+    pnpm exec varlock run -- docker-compose up -d
 
 # Stop services (legacy direct)
 down-internal:
     @echo "🛑 Stopping Docker Compose services..."
-    docker-compose down
+    pnpm exec varlock run -- docker-compose down
 
 # View logs
 logs:
-    docker-compose logs -f
+    pnpm exec varlock run -- docker-compose logs -f
 
 # View logs for specific service
 logs-service service:
-    docker-compose logs -f {{service}}
+    pnpm exec varlock run -- docker-compose logs -f {{service}}
 
 # Build containers
 build:
-    docker-compose build
+    pnpm exec varlock run -- docker-compose build
 
 # Clean up
 clean:
-    docker-compose down -v
+    pnpm exec varlock run -- docker-compose down -v
     docker system prune -f
 
 # Development setup
@@ -118,19 +117,19 @@ setup:
 
 # Health check
 health:
-    docker-compose ps
+    pnpm exec varlock run -- docker-compose ps
 
 # Execute command in container
 exec service="web" command="/bin/bash":
-    docker-compose exec {{service}} {{command}}
+    pnpm exec varlock run -- docker-compose exec {{service}} {{command}}
 
 # Run tests
 test:
-    docker-compose run --rm {{ _service_name_slug }} pytest
+    pnpm exec varlock run -- docker-compose run --rm {{ _service_name_slug }} pytest
 
 # Lint Docker files
 lint:
-    docker-compose config
+    pnpm exec varlock run -- docker-compose config
     hadolint Dockerfile
 
 # Type check
@@ -163,8 +162,8 @@ nx-build-internal:
         echo "🔨 NX: Building {{ _service_name_slug }} with smart caching..."; \
         {{NX_BIN}} run {{ _service_name_slug }}:docker:build; \
     else \
-        echo "⚠️  NX not installed. Falling back to docker-compose build..."; \
-        docker-compose build; \
+        echo "⚠️  NX not installed. Falling back to pnpm exec varlock run -- docker-compose build..."; \
+        pnpm exec varlock run -- docker-compose build; \
     fi
 
 # NX: Build and start this service via NX
@@ -176,8 +175,8 @@ nx-up-internal:
         echo "🚀 NX: Building and starting {{ _service_name_slug }}..."; \
         {{NX_BIN}} run {{ _service_name_slug }}:docker:up; \
     else \
-        echo "⚠️  NX not installed. Using docker-compose directly..."; \
-        docker-compose up -d; \
+        echo "⚠️  NX not installed. Using pnpm exec varlock run -- docker-compose directly..."; \
+        pnpm exec varlock run -- docker-compose up -d; \
     fi
 
 # NX: Build only affected services (changed since last commit)

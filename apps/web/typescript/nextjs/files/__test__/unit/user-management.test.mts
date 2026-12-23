@@ -159,7 +159,7 @@ export const authOptions: NextAuthOptions = {
 
   describe('Environment Configuration', () => {
     it('should have proper environment variables for auth', () => {
-      const envExample = join(boilerplateRoot, '.env.example');
+      const envExample = join(boilerplateRoot, '.env.schema');
 
       if (existsSync(envExample)) {
         const content = readFileSync(envExample, 'utf-8');
@@ -176,7 +176,7 @@ export const authOptions: NextAuthOptions = {
     });
 
     it('should validate environment variable requirements', () => {
-      const envExample = join(boilerplateRoot, '.env.example');
+      const envExample = join(boilerplateRoot, '.env.schema');
 
       if (existsSync(envExample)) {
         const content = readFileSync(envExample, 'utf-8');

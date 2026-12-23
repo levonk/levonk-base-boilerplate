@@ -54,7 +54,7 @@ This directory contains comprehensive Docker boilerplates for creating secure, p
   - `healthcheck/` - Health monitoring scripts
   - `scripts/` - Utility scripts (backup, security scan)
   - `tests/` - Automated test suite (optional)
-  - `.env.example` - Configuration template
+  - `.env.schema` - Varlock environment schema
 - **Security Tooling Guide**: See the [`Linting & Security Checks`](docker-linux/README.md#linting--security-checks) section inside the generated README for a tour of `make lint`, Trivy, Docker Scout, Falco, and docker-bench targets.
 
 ### 🐳 Docker Compose Boilerplate (`docker-compose/`)
@@ -355,10 +355,10 @@ services:
 
 ```bash
 # Normal (debug container is not started)
-docker compose up -d
+pnpm exec varlock run -- docker compose up -d
 
 # Opt-in debug container
-docker compose --profile debug up -d
+pnpm exec varlock run -- docker compose --profile debug up -d
 ```
 
 ### Operational Security
@@ -394,8 +394,9 @@ cd my-multi-service
 
 ```bash
 # Configure environment
-cp env.example .env
-# Edit .env with your settings
+# .env.schema is committed and validated by varlock.
+# Add private overrides to .env.local, then encrypt sensitive values:
+#   pnpm exec varlock encrypt --file .env.local
 
 # Build and start
 make build

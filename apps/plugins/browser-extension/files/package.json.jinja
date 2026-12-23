@@ -18,7 +18,7 @@
     "dev": "tsc --watch --project tsconfig.json",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:e2e": "pnpm run build && playwright test",
+    "test:e2e": "pnpm run build && varlock run -- playwright test",
     "dev:chrome": "pnpm run build && tsx scripts/launch-chrome.mts",
     "dev:firefox": "pnpm run build && web-ext run --source-dir . --start-url about:debugging",
     "zip": "bestzip extension.zip dist/*",
@@ -32,6 +32,7 @@
   },
   "dependencies": {},
   "devDependencies": {
+    "varlock": "catalog:",
     {% include "partials.bak/partials/package-json-partials/core-typescript-dev-deps.partial.json.jinja" %}
     {% include "partials.bak/partials/package-json-partials/browser-extension-dev-deps.partial.json.jinja" %}
     "@job-aide/tools-lint-eslint-config": "workspace:*"

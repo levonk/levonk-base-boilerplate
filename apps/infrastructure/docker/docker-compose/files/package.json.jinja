@@ -8,12 +8,13 @@
     "build:push": "nx run {{ _service_name_slug }}:docker:push",
     "up": "nx run {{ _service_name_slug }}:docker:up",
     "down": "nx run {{ _service_name_slug }}:docker:down",
-    "lint": "docker-compose config > /dev/null && echo '✅ docker-compose.yml valid'",
+    "lint": "varlock run -- docker-compose config > /dev/null && echo '✅ docker-compose.yml valid'",
     "test": "echo 'Tests configured in project.json'",
     "affected:build": "nx affected -t docker:build",
     "graph": "nx graph"
   },
   "devDependencies": {
+    "varlock": "catalog:",
     {% include "partials.bak/partials/package-json-partials/infrastructure-nx-dev-deps.partial.json.jinja" %}
     "@nx-tools/nx-container": "catalog:"
   },

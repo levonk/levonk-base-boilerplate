@@ -36,8 +36,8 @@ build_impl:
     set -euo pipefail
     {{_log}}
     log_start "Building {{ _service_name | title }} Docker images"
-    docker compose -f {{ COMPOSE_FILE }} --env-file {{ ENV_FILE }} build
-    docker compose -f {{ COMPOSE_FILE }} --env-file {{ ENV_FILE }} --profile debug build
+    pnpm exec varlock run -- docker compose -f {{ COMPOSE_FILE }} build
+    pnpm exec varlock run -- docker compose -f {{ COMPOSE_FILE }} --profile debug build
     log_end "Images built"
 
 {% include "partials.bak/justfile/lifecycle.jinja" %}

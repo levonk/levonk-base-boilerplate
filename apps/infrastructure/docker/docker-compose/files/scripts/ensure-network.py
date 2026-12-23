@@ -53,7 +53,7 @@ def docker_compose_config(compose_args: List[str], compose_file: Path) -> dict:
         raise FileNotFoundError(f"compose file '{compose_file}' not found")
 
     result = subprocess.run(
-        ["docker", "compose", *compose_args, "-f", str(compose_file), "config", "--format", "json"],
+        ["pnpm", "exec", "varlock", "run", "--", "docker", "compose", *compose_args, "-f", str(compose_file), "config", "--format", "json"],
         capture_output=True,
         text=True,
         check=False,

@@ -22,7 +22,7 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Validate docker-compose.yml
-        run: docker compose config
+        run: pnpm exec varlock run -- docker compose config
 
       - name: Lint Dockerfile
         uses: hadolint/hadolint-action@v3.5.0

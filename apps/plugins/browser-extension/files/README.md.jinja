@@ -73,7 +73,7 @@ This builds the extension and runs Playwright tests defined in `__tests__/e2e`.
 To ensure a clean environment and test against multiple browsers without local setup issues:
 
 ```bash
-docker-compose up --build
+pnpm exec varlock run -- docker-compose up --build
 ```
 This will:
 1. Build a fresh Docker container.
@@ -83,6 +83,6 @@ This will:
 
 ### AI-Driven Testing (Stagehand)
 This project includes a placeholder for [Stagehand](https://github.com/browserbasehq/stagehand), an AI-powered testing library.
-1. Set your `STAGEHAND_API_KEY` in `.env` or environment.
+1. Set `STAGEHAND_API_KEY` in `.env.local` and run `pnpm exec varlock encrypt --file .env.local` (or provide it in the process environment).
 2. Enable the placeholder test in `__tests__/e2e/usecases/stagehand-placeholder.test.mts`.
 

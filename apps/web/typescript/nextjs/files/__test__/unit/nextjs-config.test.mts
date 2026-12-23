@@ -52,7 +52,7 @@ describe('Next.js Configuration Tests', () => {
     });
 
     it('should have proper environment configuration', () => {
-      const envExamplePath = join(__dirname, '../../.env.example');
+      const envExamplePath = join(__dirname, '../../.env.schema');
       expect(existsSync(envExamplePath)).toBe(true);
       
       const envContent = readFileSync(envExamplePath, 'utf-8');
