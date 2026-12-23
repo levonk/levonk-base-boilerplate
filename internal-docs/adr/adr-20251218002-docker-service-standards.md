@@ -61,7 +61,7 @@ Each service follows this canonical structure (schematic shown for clarity):
 
 ```text
 service-name/
-├── .env.example
+├── .env.schema
 ├── .dockerignore
 ├── docker-compose.yml
 ├── Makefile
@@ -102,7 +102,7 @@ Key rules:
 - Port/IP bindings must be represented via variables using the format `{CATEGORY}_{SERVICE}_{SUB_SERVICE}_{HOST|CONTAINER}_{PORT|IP}`.
   - Examples: `DNS_DNSCRYPT_ODOH_CONTAINER_PORT`, `PROXY_TOR_MAIN_CONTAINER_IP`.
 - Every service exposes and honors `PUID`, `PGID`, and `TZ` variables (default 1000/1000/UTC).
-- `.env.example` documents all required variables, and `Makefile` targets load them consistently.
+- `.env.schema` declares and validates all required variables through varlock, and `Makefile` targets resolve them consistently.
 
 ### 6. Logging
 

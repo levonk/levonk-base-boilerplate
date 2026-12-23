@@ -4,7 +4,5 @@
 # Include shared environment setup
 {% include "partials.bak/dot_envrc.jinja" %}
 
-# Project-specific additions
-if [ -f "{{REPO_ROOT}}/.envrc" ]; then
-    direnv allow "{{REPO_ROOT}}"
-fi
+# Load validated project environment through varlock
+{% include "partials.bak/dot_envrc_varlock_loader.jinja" %}

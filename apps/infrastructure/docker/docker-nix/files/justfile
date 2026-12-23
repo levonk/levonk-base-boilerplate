@@ -91,21 +91,21 @@ nx-build_impl:
     #!/usr/bin/env bash
     set -euo pipefail
     {{_log}}
-    if [ "{{ NX_AVAILABLE }}" = "true" ]; then nx build; else docker compose build; fi
+    if [ "{{ NX_AVAILABLE }}" = "true" ]; then nx build; else pnpm exec varlock run -- docker compose build; fi
 
 [private]
 nx-up_impl:
     #!/usr/bin/env bash
     set -euo pipefail
     {{_log}}
-    if [ "{{ NX_AVAILABLE }}" = "true" ]; then nx up; else docker compose up; fi
+    if [ "{{ NX_AVAILABLE }}" = "true" ]; then nx up; else pnpm exec varlock run -- docker compose up; fi
 
 [private]
 nx-down_impl:
     #!/usr/bin/env bash
     set -euo pipefail
     {{_log}}
-    if [ "{{ NX_AVAILABLE }}" = "true" ]; then nx down; else docker compose down; fi
+    if [ "{{ NX_AVAILABLE }}" = "true" ]; then nx down; else pnpm exec varlock run -- docker compose down; fi
 
 [private]
 nx-affected_impl:

@@ -3,7 +3,7 @@ up: ## Start {{ _service_name | title }} services
     set -euo pipefail
     {{_log}}
     log_start "Starting {{ _service_name | title }} services"
-    docker compose -f {{ COMPOSE_FILE }} --env-file {{ ENV_FILE }} up -d
+    pnpm exec varlock run -- docker compose -f {{ COMPOSE_FILE }} up -d
     log_end "Services started"
     log_info "Run 'just health-check' to verify service health"
 
@@ -17,7 +17,7 @@ debug: ## Start {{ _service_name | title }} debug container (opt-in)
     set -euo pipefail
     {{_log}}
     log_start "Starting {{ _service_name | title }} debug container"
-    docker compose -f {{ COMPOSE_FILE }} --env-file {{ ENV_FILE }} --profile debug up -d
+    pnpm exec varlock run -- docker compose -f {{ COMPOSE_FILE }} --profile debug up -d
     log_end "Debug container started"
 
 down: ## Stop {{ _service_name | title }} services
@@ -25,7 +25,7 @@ down: ## Stop {{ _service_name | title }} services
     set -euo pipefail
     {{_log}}
     log_start "Stopping {{ _service_name | title }} services"
-    docker compose -f {{ COMPOSE_FILE }} --env-file {{ ENV_FILE }} down
+    pnpm exec varlock run -- docker compose -f {{ COMPOSE_FILE }} down
     log_end "Services stopped"
 
 restart: ## Restart {{ _service_name | title }} services
@@ -33,26 +33,26 @@ restart: ## Restart {{ _service_name | title }} services
     set -euo pipefail
     {{_log}}
     log_start "Restarting {{ _service_name | title }} services"
-    docker compose -f {{ COMPOSE_FILE }} --env-file {{ ENV_FILE }} restart
+    pnpm exec varlock run -- docker compose -f {{ COMPOSE_FILE }} restart
     log_end "Services restarted"
 
 logs: ## View logs from all services (last 100 lines)
-    @docker compose -f {{ COMPOSE_FILE }} --env-file {{ ENV_FILE }} logs --tail=100
+    @pnpm exec varlock run -- docker compose -f {{ COMPOSE_FILE }} logs --tail=100
 
 logs-follow: ## Follow logs from all services
-    @docker compose -f {{ COMPOSE_FILE }} --env-file {{ ENV_FILE }} logs -f
+    @pnpm exec varlock run -- docker compose -f {{ COMPOSE_FILE }} logs -f
 
 shell: ## Access an interactive shell inside the service container
-    @docker compose -f {{ COMPOSE_FILE }} --env-file {{ ENV_FILE }} exec -it {{ SERVICE_NAME }} /bin/sh
+    @pnpm exec varlock run -- docker compose -f {{ COMPOSE_FILE }} exec -it {{ SERVICE_NAME }} /bin/sh
 
 health-check: ## Check health status of services
     #!/usr/bin/env bash
     set -euo pipefail
     {{_log}}
     log_start "Checking {{ _service_name | title }} service health"
-    docker compose -f {{ COMPOSE_FILE }} --env-file {{ ENV_FILE }} ps
+    pnpm exec varlock run -- docker compose -f {{ COMPOSE_FILE }} ps
     log_info "Running health checks..."
-    docker compose -f {{ COMPOSE_FILE }} --env-file {{ ENV_FILE }} exec -T {{ SERVICE_NAME }} curl -f http://localhost:{{ SERVICE_PORT }}{{ SERVICE_HEALTH_ENDPOINT }} >/dev/null 2>&1 \
+    pnpm exec varlock run -- docker compose -f {{ COMPOSE_FILE }} exec -T {{ SERVICE_NAME }} curl -f http://localhost:{{ SERVICE_PORT }}{{ SERVICE_HEALTH_ENDPOINT }} >/dev/null 2>&1 \
         && log_end "{{ _service_name | title }} healthy" \
         || { log_error "{{ _service_name | title }} unhealthy"; exit 1; }
 
@@ -61,7 +61,7 @@ test: ## Smoke test that services are running and responsive
     set -euo pipefail
     {{_log}}
     log_start "Running {{ _service_name | title }} smoke tests"
-    docker compose -f {{ COMPOSE_FILE }} --env-file {{ ENV_FILE }} ps | grep -q "{{ SERVICE_NAME }}" || { log_error "services not running"; exit 1; }
+    pnpm exec varlock run -- docker compose -f {{ COMPOSE_FILE }} ps | grep -q "{{ SERVICE_NAME }}" || { log_error "services not running"; exit 1; }
     just health-check
     log_end "Smoke tests complete"
 
@@ -70,7 +70,7 @@ status: ## Show docker compose service status
     set -euo pipefail
     {{_log}}
     log_info "{{ _service_name | title }} Service Status"
-    docker compose -f {{ COMPOSE_FILE }} --env-file {{ ENV_FILE }} ps
+    pnpm exec varlock run -- docker compose -f {{ COMPOSE_FILE }} ps
 
 backup: ## Create secure backup of service data and configuration
     #!/usr/bin/env bash

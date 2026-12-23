@@ -5,10 +5,11 @@
   "projectType": "application",
   "targets": {
     {% include "partials.bak/partials/nx-partials/nx-target-docker-compose.jinja" %}
+    ,
     "docker:logs": {
       "executor": "nx:run-commands",
       "options": {
-        "command": "docker compose logs -f",
+        "command": "sh -c 'if [ -f .env.schema ]; then pnpm exec varlock run -- docker compose logs -f; else docker compose logs -f; fi'",
         "cwd": "{projectRoot}"
       }
     }

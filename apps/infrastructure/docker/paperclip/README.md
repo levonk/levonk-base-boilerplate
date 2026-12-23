@@ -45,7 +45,7 @@ devbox run -- ./boilerplate/copier-wrapper.sh copy \
 - `README.md`: Project documentation
 - `.dockerignore`: Docker ignore patterns
 - `.envrc`: Direnv configuration
-- `.env.example`: Environment variable template
+- `.env.schema`: Varlock environment schema
 
 ## Requirements
 
@@ -58,7 +58,7 @@ devbox run -- ./boilerplate/copier-wrapper.sh copy \
 
 ```bash
 cd /path/to/paperclip-deployment
-docker-compose up -d
+pnpm dlx varlock@1.26.0 run -- docker-compose up -d
 ```
 
 Access Paperclip at http://localhost:3100

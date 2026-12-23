@@ -1,0 +1,22 @@
+# Load validated environment variables through Varlock when the CLI is available.
+# Secrets themselves belong in git-ignored .env.local, encrypted with varlock encrypt.
+watch_file .env.schema
+watch_file .env
+watch_file .env.local
+varlock_bin=""
+if command -v varlock >/dev/null 2>&1; then
+    varlock_bin="varlock"
+elif [ -x "node_modules/.bin/varlock" ]; then
+    varlock_bin="node_modules/.bin/varlock"
+else
+    echo "varlock not found; install project dependencies or the standalone varlock CLI" >&2
+fi
+
+if [ -n "$varlock_bin" ]; then
+    if ! varlock_output="$("$varlock_bin" load --format shell --compact)"; then
+        return 1 2>/dev/null || exit 1
+    fi
+    eval "$varlock_output"
+    unset varlock_output
+fi
+unset varlock_bin

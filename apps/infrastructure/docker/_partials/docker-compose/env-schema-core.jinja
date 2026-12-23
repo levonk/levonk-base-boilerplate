@@ -1,0 +1,107 @@
+# Core service configuration
+{{ _env_prefix }}_SERVICE_NAME={{ _service_name }}
+# @type=number(isInt=true, min=1, max=65535)
+{{ _env_prefix }}_SERVICE_PORT={{ _service_port }}
+# @type=enum(development, test, production)
+{{ _env_prefix }}_NODE_ENV=production
+# @type=number(isInt=true, min=0)
+{{ _env_prefix }}_PUID=1000
+# @type=number(isInt=true, min=0)
+{{ _env_prefix }}_PGID=1000
+{{ _env_prefix }}_TZ=UTC
+{{ _env_prefix }}_HOST_IP=0.0.0.0
+# @type=number(isInt=true, min=1, max=65535)
+{{ _env_prefix }}_HOST_PORT={{ _service_port }}
+{{ _env_prefix }}_CONTAINER_IP=0.0.0.0
+# @type=number(isInt=true, min=1, max=65535)
+{{ _env_prefix }}_CONTAINER_PORT={{ _service_port }}
+
+# Health check configuration
+{{ _env_prefix }}_SERVICE_HEALTH_ENDPOINT={{ _service_health_endpoint }}
+{{ _env_prefix }}_HEALTH_CHECK_INTERVAL=30s
+{{ _env_prefix }}_HEALTH_CHECK_TIMEOUT=10s
+# @type=number(isInt=true, min=1)
+{{ _env_prefix }}_HEALTH_CHECK_RETRIES=3
+
+# Logging configuration
+# @type=enum(debug, info, warn, error)
+{{ _env_prefix }}_LOG_LEVEL=info
+# @type=enum(json, text)
+{{ _env_prefix }}_LOG_FORMAT=json
+{{ _env_prefix }}_LOG_FILE=/app/logs/app.log
+
+# Database configuration (optional). Never place the password-bearing URL in this file;
+# set it in .env.local and encrypt it with varlock.
+# @sensitive
+{{ _env_prefix }}_DATABASE_URL=
+{{ _env_prefix }}_DATABASE_SSL_MODE=require
+# @type=number(isInt=true, min=1)
+{{ _env_prefix }}_DATABASE_CONNECTION_POOL_SIZE=10
+
+# Valkey / Redis configuration (optional)
+{{ _env_prefix }}_REDIS_URL=
+# @sensitive
+{{ _env_prefix }}_REDIS_PASSWORD=
+# @type=number(isInt=true, min=0)
+{{ _env_prefix }}_REDIS_DB=0
+
+# External API keys (optional)
+# @sensitive
+{{ _env_prefix }}_API_KEY_1=
+# @sensitive
+{{ _env_prefix }}_API_KEY_2=
+
+# Monitoring configuration
+# @type=boolean
+{{ _env_prefix }}_PROMETHEUS_METRICS_ENABLED=false
+# @type=number(isInt=true, min=1, max=65535)
+{{ _env_prefix }}_PROMETHEUS_METRICS_PORT=9090
+
+# Security configuration (optional). Generate or provide values through varlock rather
+# than committing static secrets.
+# @sensitive
+{{ _env_prefix }}_SECRET_KEY_BASE=
+# @sensitive
+{{ _env_prefix }}_JWT_SECRET=
+
+# Feature flags
+# @type=boolean
+{{ _env_prefix }}_ENABLE_DEBUG_MODE=false
+# @type=boolean
+{{ _env_prefix }}_ENABLE_CORS=true
+{{ _env_prefix }}_ALLOWED_ORIGINS=http://localhost:3000
+
+# Performance configuration
+# @type=number(isInt=true, min=1)
+{{ _env_prefix }}_MAX_WORKERS=4
+# @type=number(min=1)
+{{ _env_prefix }}_REQUEST_TIMEOUT=30
+# @type=number(isInt=true, min=1)
+{{ _env_prefix }}_RATE_LIMIT_REQUESTS_PER_MINUTE=1000
+
+# Email configuration (optional)
+{{ _env_prefix }}_SMTP_HOST=
+# @type=number(isInt=true, min=1, max=65535)
+{{ _env_prefix }}_SMTP_PORT=587
+{{ _env_prefix }}_SMTP_USER=
+# @sensitive
+{{ _env_prefix }}_SMTP_PASSWORD=
+{{ _env_prefix }}_FROM_EMAIL=
+
+# File upload configuration (optional)
+{{ _env_prefix }}_UPLOAD_MAX_SIZE=10MB
+{{ _env_prefix }}_UPLOAD_ALLOWED_TYPES=jpg,jpeg,png,pdf
+{{ _env_prefix }}_UPLOAD_DESTINATION=/app/uploads
+
+# Cache configuration
+# @type=number(isInt=true, min=0)
+{{ _env_prefix }}_CACHE_TTL=3600
+{{ _env_prefix }}_CACHE_BACKEND=redis
+{{ _env_prefix }}_CACHE_PREFIX={{ _service_name }}
+
+# SSL/TLS configuration (optional). Key material itself must come from a secrets provider,
+# not from committed env files.
+{{ _env_prefix }}_SSL_CERT_PATH=
+# @sensitive
+{{ _env_prefix }}_SSL_KEY_PATH=
+{{ _env_prefix }}_SSL_CA_PATH=

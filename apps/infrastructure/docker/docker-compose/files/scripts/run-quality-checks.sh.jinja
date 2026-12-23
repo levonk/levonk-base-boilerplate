@@ -54,7 +54,7 @@ run_container() {
 }
 
 echo "➡️  Rendering docker compose config"
-docker compose -f "${COMPOSE_FILE}" config >/dev/null
+pnpm exec varlock run -- docker compose -f "${COMPOSE_FILE}" config >/dev/null
 
 echo "➡️  Running yamllint on ${YAML_TARGETS[*]}"
 run_container "${YAMLLINT_IMAGE}" "${YAML_TARGETS[@]}"

@@ -42,6 +42,19 @@ The boilerplate system uses two directories for content sharing:
 - **NEVER write content directly to `partials.bak/`** - this directory is nuked and recreated by the wrapper script
 - **Reference shared partials** from individual templates using the appropriate include syntax
 
+## Environment Configuration with Varlock
+
+Templates that need environment configuration must use varlock instead of dotenv-style example files:
+
+- **Commit `.env.schema`** as the non-secret source of truth; do not add `.env.example` or `env.example` files.
+- **Use the shared schema header** with `{% include "partials.bak/partials/varlock/env-schema-header.jinja" %}` when the schema needs the standard varlock preamble.
+- **Never commit secret values**. Mark secret items with `# @sensitive`; use empty schema values or a local generated-value resolver such as `cache(randomHex(...))` only when ephemeral/local-generation semantics are appropriate.
+- **Local overrides belong in `.env.local`** and sensitive plaintext values should be encrypted with `varlock encrypt --file .env.local`.
+- **Generate typed env artifacts where useful** with `# @generateTsTypes(...)` or `# @generatePythonEnv(...)`; ensure generated files are covered by the generated project's gitignore and TypeScript/Python layout.
+- **Load application environments through varlock** in `.envrc` using `{% include "partials.bak/dot_envrc_varlock_loader.jinja" %}`.
+- **Do not use `dotenv`, `--env-file`, or `ENV_FILE` wiring** in migrated templates. Commands that consume schema-managed environment variables, especially Docker Compose commands, should run through `varlock run --` (usually `pnpm exec varlock run --` in pnpm projects).
+- **Declare `varlock` as a dependency** through the pnpm catalog in Node.js templates rather than hardcoding a version in each package.
+
 ## Variable Naming Conventions
 
 Different boilerplate templates use different variable names in their `copier.yml` files. When creating workflow templates or other files that reference project names, use the variable name that matches the template:

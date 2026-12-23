@@ -2,12 +2,13 @@
 
 COMPOSE_FILE ?= docker-compose.yml
 SERVICE_NAME ?= {{ package_name | replace(" ", "-") | lower }}
+DOCKER_COMPOSE := pnpm exec varlock run -- docker compose -f $(COMPOSE_FILE)
 
 build:
-	docker compose -f $(COMPOSE_FILE) build $(SERVICE_NAME)
+	$(DOCKER_COMPOSE) build $(SERVICE_NAME)
 
 up:
-	docker compose -f $(COMPOSE_FILE) up $(SERVICE_NAME)
+	$(DOCKER_COMPOSE) up $(SERVICE_NAME)
 
 down:
-	docker compose -f $(COMPOSE_FILE) down $(SERVICE_NAME)
+	$(DOCKER_COMPOSE) down $(SERVICE_NAME)

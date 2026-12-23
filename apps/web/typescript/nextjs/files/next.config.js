@@ -1,5 +1,8 @@
 /** @type {import('next').NextConfig} */
 import { withJobAideNextConfig } from '@job-aide/tools-platform-next-config';
+import { varlockNextConfigPlugin } from '@varlock/nextjs-integration/plugin';
+
+const withVarlock = varlockNextConfigPlugin();
 
 const nextConfig = withJobAideNextConfig({
   // Next.js 16: enable Cache Components globally
@@ -14,4 +17,4 @@ const nextConfig = withJobAideNextConfig({
   distDir: 'dist',
 });
 
-export default nextConfig;
+export default withVarlock(nextConfig);

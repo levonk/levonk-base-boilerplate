@@ -44,12 +44,12 @@ create_backup_dir() {
 # Backup environment configuration
 backup_env() {
     log_info "Backing up environment configuration..."
-    if [[ -f ".env" ]]; then
-        cp .env "$BACKUP_PATH/.env.backup"
-        chmod 600 "$BACKUP_PATH/.env.backup"
-        log_success "Environment configuration backed up"
+    if [[ -f ".env.schema" ]]; then
+        cp .env.schema "$BACKUP_PATH/.env.schema.backup"
+        chmod 600 "$BACKUP_PATH/.env.schema.backup"
+        log_success "Varlock environment schema backed up (secrets are never backed up)"
     else
-        log_warn "No .env file found"
+        log_warn "No .env.schema file found"
     fi
 }
 

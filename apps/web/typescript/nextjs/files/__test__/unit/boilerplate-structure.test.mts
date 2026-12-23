@@ -21,7 +21,7 @@ describe('Boilerplate Structure Tests', () => {
         'vitest.config.mts.jinja',
         'drizzle.config.ts',
         'postcss.config.js',
-        '.env.example',
+        '.env.schema',
         '.gitignore',
       ];
 
@@ -327,8 +327,8 @@ describe('Boilerplate Structure Tests', () => {
       expect(gitignoreContent).toContain('.DS_Store');
     });
 
-    it('should have environment example', () => {
-      const envExamplePath = join(boilerplateRoot, '.env.example');
+    it('should have environment schema', () => {
+      const envExamplePath = join(boilerplateRoot, '.env.schema');
       const envContent = readFileSync(envExamplePath, 'utf-8');
       
       expect(envContent).toContain('NODE_ENV');

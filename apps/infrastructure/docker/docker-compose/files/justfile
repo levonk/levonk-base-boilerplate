@@ -49,7 +49,6 @@ default:
     @just --list
 
 # Configuration
-ENV_FILE := ".env"
 COMPOSE_FILE := "docker-compose.yml"
 
 # NX binary detection (DRY - resolves local pnpm bin or global nx)
@@ -133,7 +132,7 @@ dev_impl:
     set -euo pipefail
     {{_log}}
     log_start "Starting Docker Compose development mode"
-    docker-compose up --build
+    pnpm exec varlock run -- docker-compose up --build
     log_end "Docker Compose development mode started"
 
 # Start services
@@ -146,7 +145,7 @@ up_impl:
     set -euo pipefail
     {{_log}}
     log_start "Starting Docker Compose services"
-    docker-compose up -d
+    pnpm exec varlock run -- docker-compose up -d
     log_end "Docker Compose services started"
 
 # Stop services
@@ -159,7 +158,7 @@ down_impl:
     set -euo pipefail
     {{_log}}
     log_start "Stopping Docker Compose services"
-    docker-compose down
+    pnpm exec varlock run -- docker-compose down
     log_end "Docker Compose services stopped"
 
 # View logs
@@ -171,7 +170,7 @@ logs_impl:
     #!/usr/bin/env bash
     set -euo pipefail
     {{_log}}
-    docker-compose logs -f
+    pnpm exec varlock run -- docker-compose logs -f
 
 # View logs for specific service
 logs-service service:
@@ -182,7 +181,7 @@ logs-service_impl service:
     #!/usr/bin/env bash
     set -euo pipefail
     {{_log}}
-    docker-compose logs -f {{service}}
+    pnpm exec varlock run -- docker-compose logs -f {{service}}
 
 # Build containers
 [private]
@@ -191,7 +190,7 @@ build_impl:
     set -euo pipefail
     {{_log}}
     log_start "Building Docker Compose containers"
-    docker-compose build
+    pnpm exec varlock run -- docker-compose build
     log_end "Docker Compose build complete"
 
 # Clean up
@@ -201,7 +200,7 @@ clean_impl:
     set -euo pipefail
     {{_log}}
     log_start "Cleaning up Docker Compose"
-    docker-compose down -v
+    pnpm exec varlock run -- docker-compose down -v
     docker system prune -f
     log_end "Docker Compose clean complete"
 
@@ -226,7 +225,7 @@ health_impl:
     #!/usr/bin/env bash
     set -euo pipefail
     {{_log}}
-    docker-compose ps
+    pnpm exec varlock run -- docker-compose ps
 
 # Execute command in container
 exec service="web" command="/bin/bash":
@@ -237,7 +236,7 @@ exec_impl service command:
     #!/usr/bin/env bash
     set -euo pipefail
     {{_log}}
-    docker-compose exec {{service}} {{command}}
+    pnpm exec varlock run -- docker-compose exec {{service}} {{command}}
 
 # Run tests
 [private]
@@ -246,7 +245,7 @@ test_impl:
     set -euo pipefail
     {{_log}}
     log_start "Running tests"
-    docker-compose run --rm {{ _service_name_slug }} pytest
+    pnpm exec varlock run -- docker-compose run --rm {{ _service_name_slug }} pytest
     log_end "Tests complete"
 
 # Lint Docker files
@@ -256,7 +255,7 @@ lint_impl:
     set -euo pipefail
     {{_log}}
     log_start "Linting Docker files"
-    docker-compose config
+    pnpm exec varlock run -- docker-compose config
     hadolint Dockerfile
     log_end "Lint complete"
 
@@ -315,8 +314,8 @@ nx-build_impl:
         {{NX_BIN}} run {{ _service_name_slug }}:docker:build; \
         log_end "NX build complete"; \
     else \
-        log_warn "NX not installed. Falling back to docker-compose build..."; \
-        docker-compose build; \
+        log_warn "NX not installed. Falling back to pnpm exec varlock run -- docker-compose build..."; \
+        pnpm exec varlock run -- docker-compose build; \
     fi
 
 # NX: Build and start this service via NX
@@ -333,8 +332,8 @@ nx-up_impl:
         {{NX_BIN}} run {{ _service_name_slug }}:docker:up; \
         log_end "NX up complete"; \
     else \
-        log_warn "NX not installed. Using docker-compose directly..."; \
-        docker-compose up -d; \
+        log_warn "NX not installed. Using pnpm exec varlock run -- docker-compose directly..."; \
+        pnpm exec varlock run -- docker-compose up -d; \
     fi
 
 # NX: Build only affected services (changed since last commit)

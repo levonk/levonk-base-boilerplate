@@ -364,9 +364,12 @@ env-setup_impl:
     #!/usr/bin/env bash
     set -euo pipefail
     {{_log}}
-    # Environment management
-    cp .env.example .env.local
-    log_info "Environment file created. Please update .env.local with your settings."
+    # Environment management: .env.schema is committed; .env.local holds private overrides.
+    if [ ! -f .env.local ]; then
+        printf '%s
+' '# Local varlock overrides. Add sensitive values here, then run:'             '#   pnpm exec varlock encrypt --file .env.local' > .env.local
+    fi
+    log_info "Edit .env.local with local overrides, then encrypt secrets with: pnpm exec varlock encrypt --file .env.local"
 
 logs:
     @just _devbox logs_impl

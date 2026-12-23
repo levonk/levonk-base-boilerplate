@@ -15,6 +15,7 @@ set -e
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SHARED_PARTIALS="$SCRIPT_DIR/_shared-partials"
+GLOBAL_SHARED_PARTIALS="$SCRIPT_DIR/../../../_shared"
 
 echo "📋 Copier Wrapper: Setting up shared partials..."
 
@@ -32,9 +33,10 @@ copy_partials() {
     mkdir -p "$target_dir"
 
     # Copy shared partials recursively (files and directories, including hidden files)
-    cp -r "$SHARED_PARTIALS"/. "$target_dir/" 2>/dev/null || true
-    cp -r "$SHARED_PARTIALS"/* "$target_dir/" 2>/dev/null || true
-    
+    cp -R "$GLOBAL_SHARED_PARTIALS/." "$target_dir/" 2>/dev/null || true
+    rm -f "$target_dir/justfile" 2>/dev/null || true
+    cp -R "$SHARED_PARTIALS/." "$target_dir/" 2>/dev/null || true
+
     # List what was copied
     for item in "$target_dir"/*; do
         if [ -e "$item" ]; then

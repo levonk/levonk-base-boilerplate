@@ -14,7 +14,8 @@
     "preinstall": "pnpm dlx only-allow pnpm"
   },
   "dependencies": {
-    "@job-aide/mcp-server-kit": "workspace:*"
+    "@job-aide/mcp-server-kit": "workspace:*",
+    "varlock": "catalog:"
   },
   "devDependencies": {
     "@job-aide/tools-lint-eslint-config": "workspace:*",

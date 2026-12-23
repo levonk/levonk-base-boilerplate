@@ -142,10 +142,13 @@ DerivedData/
 ## --- Secrets (never commit or index) ---
 
 # Environment files with secrets
-!.env.example
-!.env.template
 .env
 .env.*
+!.env.schema
+!.env.example
+!.env.template
+env.d.ts
+env.py
 
 # SSH keys
 .ssh/*

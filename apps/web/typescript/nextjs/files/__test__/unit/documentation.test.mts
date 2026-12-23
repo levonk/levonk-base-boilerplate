@@ -176,7 +176,7 @@ describe('Documentation Feature Tests', () => {
 
   describe('Configuration Documentation', () => {
     it('should have documented environment variables', () => {
-      const envExamplePath = join(boilerplateRoot, '.env.example');
+      const envExamplePath = join(boilerplateRoot, '.env.schema');
       if (existsSync(envExamplePath)) {
         const envContent = readFileSync(envExamplePath, 'utf-8');
 

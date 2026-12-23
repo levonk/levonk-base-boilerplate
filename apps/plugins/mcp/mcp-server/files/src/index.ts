@@ -1,3 +1,4 @@
+import 'varlock/auto-load';
 import { startServer } from '@job-aide/mcp-server-kit';
 
 async function main() {

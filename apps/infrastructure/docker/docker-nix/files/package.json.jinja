@@ -3,14 +3,15 @@
   "version": "1.0.0",
   "description": "Docker Nix container with NX monorepo support",
   "scripts": {
-    "build": "docker compose build",
-    "build:all": "docker compose build",
-    "up": "docker compose up -d",
-    "down": "docker compose down",
-    "logs": "docker compose logs -f",
-    "clean": "docker compose down -v"
+    "build": "varlock run -- docker compose build",
+    "build:all": "varlock run -- docker compose build",
+    "up": "varlock run -- docker compose up -d",
+    "down": "varlock run -- docker compose down",
+    "logs": "varlock run -- docker compose logs -f",
+    "clean": "varlock run -- docker compose down -v"
   },
   "devDependencies": {
+    "varlock": "catalog:",
     {% include "partials.bak/partials/package-json-partials/infrastructure-nx-dev-deps.partial.json.jinja" %}
     "@nx-tools/nx-container": "catalog:"
   },

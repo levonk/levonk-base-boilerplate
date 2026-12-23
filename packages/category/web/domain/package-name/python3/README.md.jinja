@@ -41,6 +41,7 @@ type: "" # concrete, interface, facade, or other
 
 - Python {{python_version}} or higher
 - pip or your preferred package manager
+- [varlock CLI](https://varlock.dev/getting-started/installation/) as a standalone binary
 
 ### Installation
 
@@ -67,6 +68,9 @@ source .venv/bin/activate  # On Windows: .venv\Scripts\activate
 
 # Install development dependencies
 pip install -e ".[dev]"
+
+# Validate the varlock environment schema
+varlock load
 ```
 
 ### Running Tests
@@ -128,7 +132,7 @@ pip install -e .
 
 This package follows security best practices:
 
-- **No hardcoded secrets**: All sensitive data via environment variables
+- **No hardcoded secrets**: Sensitive data is declared in `.env.schema`, loaded through varlock, and stored only in encrypted local overrides or a secrets manager
 - **Input validation**: All inputs validated and sanitized
 - **Dependency scanning**: Regular security audits
 - **Type safety**: Strict type checking with mypy
