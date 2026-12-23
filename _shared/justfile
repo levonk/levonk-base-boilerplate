@@ -215,7 +215,7 @@ bootstrap_impl:
         curl -L https://github.com/peteromallet/desloppify/releases/latest/download/desloppify-$(uname -s)-$(uname -m) -o "$HOME/.local/bin/desloppify"
         chmod +x "$HOME/.local/bin/desloppify"
         export PATH="$HOME/.local/bin:$PATH"
-        mkdir -p .claude/skills/desloppify && { curl -fsSL https://raw.githubusercontent.com/peteromallet/desloppify/main/docs/SKILL.md; printf '\n\n'; curl -fsSL https://raw.githubusercontent.com/peteromallet/desloppify/main/docs/CLAUDE.md; } > .claude/skills/desloppify/SKILL.md
+        mkdir -p .claude/skills/desloppify && curl -fsSL https://raw.githubusercontent.com/peteromallet/desloppify/main/docs/SKILL.md > .claude/skills/desloppify/SKILL.md
         mkdir -p .agents/skills/desloppify "${CODEX_HOME:-$HOME/.codex}/skills/desloppify" && { curl -fsSL https://raw.githubusercontent.com/peteromallet/desloppify/main/docs/SKILL.md; printf '\n\n'; curl -fsSL https://raw.githubusercontent.com/peteromallet/desloppify/main/docs/CODEX.md; } | tee .agents/skills/desloppify/SKILL.md > "${CODEX_HOME:-$HOME/.codex}/skills/desloppify/SKILL.md"
         log_info "[bootstrap] desloppify installed via binary."
       fi
