@@ -1,0 +1,26 @@
+## Verification-only acceptance pass
+
+Use this workflow to verify what already exists. It is not a feature-implementation workflow: do not add capabilities, expand scope, or make behavior-changing edits merely to make verification look successful.
+
+When this content is included by the execute workflow, use the results as the acceptance gate for the work just executed. Fix defects that are part of that in-scope work before shipping, but do not use verification as a license to implement new features.
+
+### Safety contract
+
+Test command-line flags, backend behavior, and GUI behavior **if and only if** the test cannot harm the local machine or external systems. These prohibitions apply to exploratory verification actions, not to the separate project git ship cycle when that cycle is explicitly requested. In particular:
+
+- Never run commands that delete or overwrite user data, alter operating-system configuration, install global software, change persistent services, weaken security, expose secrets, or require destructive elevated privileges.
+- Never create or mutate cloud resources, publish artifacts, push branches, send messages, submit external forms, make purchases or payments, or touch production data or production endpoints.
+- Prefer read-only inspection, `--help`, `--version`, dry-run modes, existing automated tests, local mock servers, temporary directories, disposable databases, and containers already defined by the project.
+- Confine write-like CLI and backend operations to disposable fixtures. If an operation cannot be confined safely, mark it skipped and state the exact risk.
+- For GUI checks, use a locally launched build and test data only. Do not grant broad permissions, sign into personal accounts, submit irreversible actions, or interact with security dialogs.
+
+### Procedure
+
+1. Read `AGENTS.md`, the README, relevant docs, build configuration, and project rules. Follow the project's prescribed package managers and commands; do not substitute different package managers.
+2. Inventory the verification surface: existing build, test, lint, typecheck, format, and security commands; CLI commands and flags; backend endpoints and jobs; GUI screens and actions.
+3. Run the automated checks that already exist, scaled to the project's scope: dependency installation using the project's documented local workflow, build, unit tests, integration or end-to-end tests, lint, typecheck, format checks, and security or dependency audits when configured.
+4. For a CLI, enumerate commands and flags from help output, shell completions, docs, and the command parser. Exercise every safe command and flag, including help/version output, validation failures, error paths, and representative success paths. Run write-like commands only in temporary directories or disposable fixtures, preferably with dry-run modes when available.
+5. For a backend, start only a local or disposable instance with test configuration and a disposable database or mocked dependencies. Probe health, schema, or OpenAPI endpoints where present, then exercise safe endpoints and background jobs against local fixtures. Stop any services you started when finished.
+6. For a GUI, launch only a local build when safe. Smoke-test initial rendering, navigation, form validation, state transitions, and representative non-destructive interactions with test data. Skip any action whose effect cannot be undone locally.
+7. Where cheap, compare documented behavior with observed behavior and note mismatches.
+8. Report the exact commands run, pass/fail/skipped status, failure output or reproduction steps, defects found with severity, unverified areas with their safety rationale, and paths to any useful logs or artifacts.

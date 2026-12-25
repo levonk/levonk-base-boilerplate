@@ -190,3 +190,81 @@ for m in re.finditer(r'\"((?:dependencies|devDependencies|peerDependencies|optio
         return 1
     fi
 }
+
+@test "every execute workflow template has a matching verify workflow template" {
+    local execute_templates
+    execute_templates=$(find "$BATS_ROOT" -name '{{package_name}}-execute.md.jinja' \
+        -not -path "*/node_modules/*" \
+        -not -path "*/experiments/*" \
+        -not -path "*/.git/*")
+
+    [ -n "$execute_templates" ] || skip "no execute workflow templates found"
+
+    local failed=0
+    for execute_template in $execute_templates; do
+        local verify_template
+        verify_template="$(dirname "$execute_template")/{{package_name}}-verify.md.jinja"
+        if [ ! -f "$verify_template" ]; then
+            echo "FAIL: missing verify workflow beside $execute_template" >&3
+            failed=1
+        fi
+    done
+    [ "$failed" -eq 0 ]
+}
+
+@test "verify workflow templates use the shared verify partial" {
+    local verify_templates
+    verify_templates=$(find "$BATS_ROOT" -name '{{package_name}}-verify.md.jinja' \
+        -not -path "*/node_modules/*" \
+        -not -path "*/experiments/*" \
+        -not -path "*/.git/*")
+
+    [ -n "$verify_templates" ] || skip "no verify workflow templates found"
+
+    local expected='{% include "partials.bak/partials/dot_agents/workflows/this-project-verify.md.jinja" %}'
+    local failed=0
+    for verify_template in $verify_templates; do
+        if [ "$(cat "$verify_template")" != "$expected" ]; then
+            echo "FAIL: $verify_template does not exactly include the shared verify partial" >&3
+            failed=1
+        fi
+    done
+    [ "$failed" -eq 0 ]
+}
+
+@test "execute workflow shared partial includes the verification acceptance pass" {
+    grep -q 'this-project-verify.md.jinja' \
+        "$BATS_ROOT/_shared/partials/dot_agents/workflows/this-project-execute.md.jinja" || {
+        echo "FAIL: execute partial does not include this-project-verify.md.jinja" >&3
+        return 1
+    }
+}
+
+@test "every copier template materializes execute git and verify workflows" {
+    local copier_files
+    copier_files=$(find "$BATS_ROOT" -name "copier.y*ml" \
+        -not -path "*/node_modules/*" \
+        -not -path "*/experiments/*" \
+        -not -path "*/.git/*")
+
+    [ -n "$copier_files" ] || skip "no copier files found"
+
+    local failed=0
+    for copier_file in $copier_files; do
+        local template_root workflow_dir
+        template_root=$(dirname "$copier_file")
+        if [ "$(basename "$template_root")" = "files" ]; then
+            workflow_dir="$template_root/.agents/workflows"
+        else
+            workflow_dir="$template_root/files/.agents/workflows"
+        fi
+
+        for kind in execute git verify; do
+            if [ ! -f "$workflow_dir/{{package_name}}-${kind}.md.jinja" ]; then
+                echo "FAIL: missing $workflow_dir/{{package_name}}-${kind}.md.jinja for $copier_file" >&3
+                failed=1
+            fi
+        done
+    done
+    [ "$failed" -eq 0 ]
+}
