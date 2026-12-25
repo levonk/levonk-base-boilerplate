@@ -111,6 +111,12 @@ Library templates for web-specific libraries follow the pattern: `packages/categ
 - `packages/category/web/domain/package-name/python3/` - Python web packages
 - `packages/category/web/domain/package-name/typescript/` - TypeScript web packages
 
+## Generated Agent Workflows
+
+Every Copier template materializes three workflow files under `.agents/workflows/`: `<package-name>-git.md`, `<package-name>-execute.md`, and `<package-name>-verify.md`. These are thin wrappers around shared partials in `_shared/partials/dot_agents/workflows/`.
+
+The verify workflow is a verification-only acceptance pass: it builds and checks the existing project without adding features, and instructs the agent to exercise safe CLI flags, backend behavior, and GUI behavior only when effects are confined to disposable local fixtures. The same verify content is embedded into the execute workflow as its acceptance gate, so implementation work is verified before shipping. To change verification behavior across all templates, edit `_shared/partials/dot_agents/workflows/this-project-verify.md.jinja` rather than individual template wrappers.
+
 ## Nx `project.json` Convention
 
 Every template that represents an Nx project (i.e., not a bare repo scaffold) MUST have a `project.json.jinja`. Currently 51 of 52 templates have one; the only exception is `repo/git-repo` (bare git scaffold, no build system). The `repo/pnpm-monorepo` template uses Nx at the workspace root (`nx.json.jinja`) with per-project `project.json.jinja` files for its `apps/web` and `packages/ui` sub-projects.
