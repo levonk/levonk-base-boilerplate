@@ -31,7 +31,7 @@ export interface Config {
     privacy?: boolean;
     /** Enable audit logging for sensitive operations. Default: false */
     audit?: boolean;
-    /** Custom path for audit log database. Default: ~/.local/share/{project_slug}/audit.db */
+    /** Custom path for audit log database. Default: ~/.local/share/{package_slug}/audit.db */
     audit_path?: string;
     /** Retention period for audit logs in days. Default: 90 */
     audit_retention_days?: number;
@@ -88,7 +88,7 @@ export interface ConfigOptions {
 
 /**
  * Get XDG config directory path
- * Returns ~/.config/{project_slug}/
+ * Returns ~/.config/{package_slug}/
  */
 export function getXDGConfigPath(projectSlug: string): string {
     const xdgConfigHome = process.env.XDG_CONFIG_HOME || path.join(os.homedir(), '.config');
@@ -97,7 +97,7 @@ export function getXDGConfigPath(projectSlug: string): string {
 
 /**
  * Get default config file path
- * Returns ~/.config/{project_slug}/config.toml
+ * Returns ~/.config/{package_slug}/config.toml
  * If customPath is provided and is a directory, appends config.toml
  * If customPath is provided and is a file path, returns it as-is
  */
@@ -115,7 +115,7 @@ export function getConfigFilePath(projectSlug: string, customPath?: string): str
 
 /**
  * Get local project config path
- * Returns .{project_slug}/config.toml
+ * Returns .{package_slug}/config.toml
  */
 export function getProjectConfigPath(projectSlug: string, cwd: string = process.cwd()): string {
     return path.join(cwd, `.${projectSlug}`, 'config.toml');
@@ -123,7 +123,7 @@ export function getProjectConfigPath(projectSlug: string, cwd: string = process.
 
 /**
  * Get system config path
- * Returns /etc/{project_slug}/config.toml
+ * Returns /etc/{package_slug}/config.toml
  */
 export function getSystemConfigPath(projectSlug: string): string {
     return path.join('/etc', projectSlug, 'config.toml');
@@ -158,7 +158,7 @@ export async function ensureConfigDir(configDir: string): Promise<void> {
  * Get default config template with all settings commented out
  */
 export function getDefaultConfigTemplate(): string {
-    return `# Configuration file for {{ project_slug }}
+    return `# Configuration file for {{ package_slug }}
 # All settings are commented out with their default values
 # Uncomment and modify as needed
 

@@ -6,7 +6,7 @@ RUN mvn -q -DskipTests package
 FROM eclipse-temurin:25-jre-jammy
 WORKDIR /app
 RUN useradd -m appuser
-COPY --from=build /app/target/{{ project_slug }}-jar-with-dependencies.jar /app/
+COPY --from=build /app/target/{{ package_slug }}-jar-with-dependencies.jar /app/
 USER appuser
-ENTRYPOINT ["java", "-jar", "/app/{{ project_slug }}.jar"]
+ENTRYPOINT ["java", "-jar", "/app/{{ package_slug }}.jar"]
 CMD ["--help"]

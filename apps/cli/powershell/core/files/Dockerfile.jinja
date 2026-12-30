@@ -4,10 +4,10 @@ WORKDIR /app
 
 RUN adduser -D appuser
 
-COPY {{ project_slug }}.ps1 /app/
-RUN chmod +x /app/{{ project_slug }}.ps1
+COPY {{ package_slug }}.ps1 /app/
+RUN chmod +x /app/{{ package_slug }}.ps1
 
 USER appuser
 
-ENTRYPOINT ["/usr/bin/pwsh", "/app/{{ project_slug }}.ps1"]
+ENTRYPOINT ["/usr/bin/pwsh", "/app/{{ package_slug }}.ps1"]
 CMD ["--help"]

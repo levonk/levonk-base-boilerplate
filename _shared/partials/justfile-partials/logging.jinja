@@ -1,10 +1,10 @@
-# Justfile logging helper — interpolated into shebang recipes via {{_log}}.
+# Justfile logging helper — interpolated into shebang recipes via {% raw %}{{_log}}{% endraw %}.
 #
 # Usage in recipes:
 #   recipe_impl:
 #       #!/usr/bin/env bash
 #       set -euo pipefail
-#       {{_log}}
+#       {% raw %}{{_log}}{% endraw %}
 #       log_start "Building"
 #       pnpm build
 #       log_end "Building complete"

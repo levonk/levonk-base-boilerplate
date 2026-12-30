@@ -2,6 +2,9 @@ _min_copier_version: "9.17.1"
 _subdirectory: files
 _templates_suffix: .jinja
 
+_envops:
+  undefined: jinja2.StrictUndefined
+
 # Basic project information
 package_name:
   type: str
@@ -20,6 +23,16 @@ package_slug:
     Package slug must be lowercase, start with a letter, and use hyphens instead of spaces/underscores.
     {% endif %}
 
+category:
+  type: str
+  help: "Package category (features|services|core|ui)"
+  default: "general"
+
+domain:
+  type: str
+  help: "Business domain or technical capability (e.g. auth, commerce)"
+  default: "domain"
+
 # REPO_ROOT is used by .envrc.jinja and the shared _shared/dot_envrc.jinja
 # partial as the project root path. At copy time the project root is the
 # destination directory itself, so "." is the correct portable value.
@@ -28,7 +41,7 @@ REPO_ROOT:
   help: "Project root path used inside .envrc (relative to the .envrc file)"
   default: "."
 
-description:
+package_description:
   type: str
   help: Short description of the package
   default: "A bash package"

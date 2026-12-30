@@ -1,6 +1,11 @@
-package_name:
+_min_copier_version: "9.17.1"
 _subdirectory: files
 _templates_suffix: .jinja
+
+_envops:
+  undefined: jinja2.StrictUndefined
+
+package_name:
   type: str
   help: What is the project name?
   default: "my-cli-tool"
@@ -8,7 +13,7 @@ _templates_suffix: .jinja
 package_slug:
   type: str
   help: What is the project slug? (e.g. my-tool)
-  default: "{{ project_name | lower | replace(' ', '-') }}"
+  default: "{{ package_name | lower | replace(' ', '-') }}"
 
 version:
   type: str

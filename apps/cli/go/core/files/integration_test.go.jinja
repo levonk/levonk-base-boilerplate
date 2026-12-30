@@ -19,14 +19,14 @@ func TestIntegrationCompleteCLIWorkflow(t *testing.T) {
 	}
 
 	// Build the binary first
-	buildCmd := exec.Command("go", "build", "-o", "{{ project_slug }}-test", ".")
+	buildCmd := exec.Command("go", "build", "-o", "{{ package_slug }}-test", ".")
 	if output, err := buildCmd.CombinedOutput(); err != nil {
 		t.Fatalf("Failed to build binary: %v\nOutput: %s", err, string(output))
 	}
-	defer os.Remove("{{ project_slug }}-test")
+	defer os.Remove("{{ package_slug }}-test")
 
 	// Test help command
-	helpCmd := exec.Command("./{{ project_slug }}-test", "--help")
+	helpCmd := exec.Command("./{{ package_slug }}-test", "--help")
 	output, err := helpCmd.CombinedOutput()
 	if err != nil {
 		t.Fatalf("Help command failed: %v\nOutput: %s", err, string(output))
@@ -36,7 +36,7 @@ func TestIntegrationCompleteCLIWorkflow(t *testing.T) {
 	}
 
 	// Test version command if available
-	versionCmd := exec.Command("./{{ project_slug }}-test", "--version")
+	versionCmd := exec.Command("./{{ package_slug }}-test", "--version")
 	output, err = versionCmd.CombinedOutput()
 	if err == nil {
 		// Version command succeeded, verify output
@@ -116,8 +116,8 @@ color: true
 	}
 
 	// Test environment variable override
-	os.Setenv("{{ project_slug | upper }}_LOG_LEVEL", "error")
-	defer os.Unsetenv("{{ project_slug | upper }}_LOG_LEVEL")
+	os.Setenv("{{ package_slug | upper }}_LOG_LEVEL", "error")
+	defer os.Unsetenv("{{ package_slug | upper }}_LOG_LEVEL")
 
 	cfg2, err := parseConfigContentFromFile(configPath)
 	if err != nil {

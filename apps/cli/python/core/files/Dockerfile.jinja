@@ -9,7 +9,7 @@ RUN pip install poetry && \
     poetry install --only main --no-interaction --no-ansi
 
 # Copy source
-COPY {{ project_slug }} ./{{ project_slug }}
+COPY {{ package_slug }} ./{{ package_slug }}
 
-ENTRYPOINT ["python", "-m", "{{ project_slug }}"]
+ENTRYPOINT ["python", "-m", "{{ package_slug }}"]
 CMD ["--help"]

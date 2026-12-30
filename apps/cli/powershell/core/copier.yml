@@ -1,6 +1,11 @@
-package_name:
+_min_copier_version: "9.17.1"
 _subdirectory: files
 _templates_suffix: .jinja
+
+_envops:
+  undefined: jinja2.StrictUndefined
+
+package_name:
   type: str
   help: What is the project name?
   default: "my-cli-tool"
@@ -8,7 +13,7 @@ _templates_suffix: .jinja
 package_slug:
   type: str
   help: What is the project slug? (e.g. my-tool)
-  default: "{{ project_name | lower | replace(' ', '-') }}"
+  default: "{{ package_name | lower | replace(' ', '-') }}"
 
 # REPO_ROOT is used by .envrc.jinja and the shared _shared/dot_envrc.jinja
 # partial as the project root path. At copy time the project root is the
@@ -27,3 +32,63 @@ version:
   type: str
   help: Initial version of the project
   default: "1.0.0"
+
+include_az:
+  type: bool
+  help: "Include Az module?"
+  default: false
+
+include_azure:
+  type: bool
+  help: "Include Azure support?"
+  default: false
+
+include_azuread:
+  type: bool
+  help: "Include AzureAD module?"
+  default: false
+
+include_config:
+  type: bool
+  help: "Include config support?"
+  default: false
+
+include_development:
+  type: bool
+  help: "Include development tools?"
+  default: false
+
+include_exchange:
+  type: bool
+  help: "Include Exchange support?"
+  default: false
+
+include_graph:
+  type: bool
+  help: "Include Microsoft Graph?"
+  default: false
+
+include_invokebuild:
+  type: bool
+  help: "Include Invoke-Build?"
+  default: false
+
+include_modulebuilder:
+  type: bool
+  help: "Include ModuleBuilder?"
+  default: false
+
+include_pester:
+  type: bool
+  help: "Include Pester?"
+  default: false
+
+include_psscriptanalyzer:
+  type: bool
+  help: "Include PSScriptAnalyzer?"
+  default: false
+
+include_sharepoint:
+  type: bool
+  help: "Include SharePoint support?"
+  default: false

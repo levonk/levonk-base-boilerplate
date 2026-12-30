@@ -3,7 +3,7 @@
       "options": {
         "dockerfile": "{projectRoot}/Dockerfile",
         "context": "{projectRoot}",
-        "tags": ["{{ project_name | default('service') }}:latest"],
+        "tags": ["{{ package_name | default('service') }}:latest"],
         "push": false
       },
       "cache": true
@@ -13,7 +13,7 @@
       "options": {
         "dockerfile": "{projectRoot}/Dockerfile",
         "context": "{projectRoot}",
-        "tags": ["{{ project_name | default('service') }}:latest"],
+        "tags": ["{{ package_name | default('service') }}:latest"],
         "push": true
       },
       "dependsOn": ["docker:build"],

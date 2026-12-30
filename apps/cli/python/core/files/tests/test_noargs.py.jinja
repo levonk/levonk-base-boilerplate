@@ -3,14 +3,14 @@
 
 import pytest
 from pathlib import Path
-from {{project_slug}}.noargs import (
+from {{package_slug}}.noargs import (
     get_directory_context,
     get_relevant_content,
     format_content_toon,
     format_content_human,
     show_no_args_content,
 )
-from {{project_slug}}.mode import Mode
+from {{package_slug}}.mode import Mode
 
 
 def test_get_directory_context_exists(tmp_path):

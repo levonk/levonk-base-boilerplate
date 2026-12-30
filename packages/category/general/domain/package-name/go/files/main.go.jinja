@@ -11,8 +11,8 @@ import (
 {% if include_cli %}
 var rootCmd = &cobra.Command{
 	Use:   "{{ package_slug }}",
-	Short: "{{ description }}",
-	Long: `{{ description }}`,
+	Short: "{{ package_description }}",
+	Long: `{{ package_description }}`,
 	Run: func(cmd *cobra.Command, args []string) {
 		fmt.Println("{{ package_name }}")
 	},
@@ -30,6 +30,6 @@ func main() {
 }
 {% else %}
 func main() {
-	fmt.Println("{{ package_name }} - {{ description }}")
+	fmt.Println("{{ package_name }} - {{ package_description }}")
 }
 {% endif %}

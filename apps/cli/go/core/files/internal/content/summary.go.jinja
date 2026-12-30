@@ -129,7 +129,7 @@ func (g *Generator) generateSuggestions(ctx *Context) []string {
 	}
 
 	if len(suggestions) == 0 {
-		suggestions = append(suggestions, "Run '{{ project_slug }} --help' for usage information")
+		suggestions = append(suggestions, "Run '{{ package_slug }} --help' for usage information")
 	}
 
 	return suggestions

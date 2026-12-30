@@ -1,4 +1,4 @@
-# {{ project_name }}
+# {{ package_name }}
 
 {{ description }}
 
@@ -9,7 +9,7 @@
 ```bash
 # Clone the repository
 git clone <repository-url>
-cd {{ project_slug }}
+cd {{ package_slug }}
 
 # Install in development mode
 pip install -e .
@@ -20,7 +20,7 @@ pip install -e .
 Install shell completions for bash, zsh, and fish:
 
 ```bash
-{{ project_slug }} --install
+{{ package_slug }} --install
 ```
 
 This will:
@@ -30,7 +30,7 @@ This will:
 To uninstall completions:
 
 ```bash
-{{ project_slug }} --uninstall
+{{ package_slug }} --uninstall
 ```
 
 ## Quick Start
@@ -39,28 +39,28 @@ To uninstall completions:
 
 ```bash
 # Process a single file
-{{ project_slug }} file.txt
+{{ package_slug }} file.txt
 
 # Process multiple files
-{{ project_slug }} file1.txt file2.txt file3.txt
+{{ package_slug }} file1.txt file2.txt file3.txt
 
 # Use globbing patterns
-{{ project_slug }} "**/*.txt"
+{{ package_slug }} "**/*.txt"
 
 # Process from stdin
-cat file.txt | {{ project_slug }} -
+cat file.txt | {{ package_slug }} -
 ```
 
 ### Help and Version
 
 ```bash
 # Show help
-{{ project_slug }} --help
-{{ project_slug }} -h
+{{ package_slug }} --help
+{{ package_slug }} -h
 
 # Show version
-{{ project_slug }} --version
-{{ project_slug }} -v
+{{ package_slug }} --version
+{{ package_slug }} -v
 ```
 
 ## Features
@@ -89,7 +89,7 @@ When `include_advanced_config` is enabled, the CLI includes:
 
 #### Configuration File
 
-Configuration is loaded from `~/.config/{{ project_slug }}/config.toml` by default.
+Configuration is loaded from `~/.config/{{ package_slug }}/config.toml` by default.
 
 Example config:
 
@@ -138,9 +138,9 @@ The CLI supports AXI (Agent eXperience Interface) mode for AI agent integration:
 Settings are loaded in the following order (later sources override earlier):
 
 1. Defaults (built-in)
-2. User config (`~/.config/{{ project_slug }}/config.toml`)
+2. User config (`~/.config/{{ package_slug }}/config.toml`)
 3. Local config (`./config.toml`)
-4. Environment variables (`{{ project_slug | upper | replace('-', '_') }}_*`)
+4. Environment variables (`{{ package_slug | upper | replace('-', '_') }}_*`)
 5. CLI arguments (highest priority)
 
 #### Config Reload
@@ -152,7 +152,7 @@ Reload configuration without restarting:
 kill -HUP <pid>
 
 # Or use the reload command
-{{ project_slug }} reload-config
+{{ package_slug }} reload-config
 ```
 {% endif %}
 
@@ -162,9 +162,9 @@ kill -HUP <pid>
 This CLI supports TUI (Terminal User Interface) mode for interactive configuration. Use the `--interactive` or `--tui` flag to launch the TUI:
 
 ```bash
-{{ project_slug }} --interactive
+{{ package_slug }} --interactive
 # or
-{{ project_slug }} --tui
+{{ package_slug }} --tui
 ```
 
 In TUI mode, you can:
@@ -181,16 +181,16 @@ Run the CLI in background daemon mode:
 
 ```bash
 # Start daemon
-{{ project_slug }} --daemon
+{{ package_slug }} --daemon
 
 # List background jobs
-{{ project_slug }} --list-jobs
+{{ package_slug }} --list-jobs
 
 # Cancel a specific job
-{{ project_slug }} --cancel-job <job-id>
+{{ package_slug }} --cancel-job <job-id>
 
 # Force synchronous mode (no daemon)
-{{ project_slug }} --no-daemon
+{{ package_slug }} --no-daemon
 ```
 
 ### Progress Indicators
@@ -211,7 +211,7 @@ Error messages include VSCode-compatible file references for easy navigation.
 For container orchestration, the CLI includes a health check mechanism:
 
 ```bash
-{{ project_slug }} health-check
+{{ package_slug }} health-check
 ```
 
 Returns exit code 0 if healthy, 1 if unhealthy.
@@ -223,7 +223,7 @@ Returns exit code 0 if healthy, 1 if unhealthy.
 Enable privacy mode to filter sensitive data:
 
 ```bash
-{{ project_slug }} --privacy-mode
+{{ package_slug }} --privacy-mode
 ```
 
 Privacy mode maintains anonymous lists of sensitive patterns and filters output accordingly.
@@ -235,7 +235,7 @@ Privacy mode maintains anonymous lists of sensitive patterns and filters output 
 Enable audit logging with SQLite retention:
 
 ```bash
-{{ project_slug }} --audit-log
+{{ package_slug }} --audit-log
 ```
 
 Audit logs track all actions with timestamps and can be exported to JSON/CSV.
@@ -338,13 +338,13 @@ The CLI respects the following environment variables:
 
 | Variable | Description |
 |----------|-------------|
-| `{{ project_slug | upper | replace('-', '_') }}_CONFIG` | Path to config file |
-| `{{ project_slug | upper | replace('-', '_') }}_MODE` | Execution mode (agent, human) |
-| `{{ project_slug | upper | replace('-', '_') }}_DEFAULT_FORMAT` | Default output format (toon, json, human) |
-| `{{ project_slug | upper | replace('-', '_') }}_TRUNCATION_LIMIT` | Maximum characters for content truncation |
-| `{{ project_slug | upper | replace('-', '_') }}_FIELDS_DEFAULT` | Default fields to include (comma-separated) |
-| `{{ project_slug | upper | replace('-', '_') }}_LOG_LEVEL` | Log level (debug, info, warn, error) |
-| `{{ project_slug | upper | replace('-', '_') }}_COLOR` | Color mode (auto, always, never) |
+| `{{ package_slug | upper | replace('-', '_') }}_CONFIG` | Path to config file |
+| `{{ package_slug | upper | replace('-', '_') }}_MODE` | Execution mode (agent, human) |
+| `{{ package_slug | upper | replace('-', '_') }}_DEFAULT_FORMAT` | Default output format (toon, json, human) |
+| `{{ package_slug | upper | replace('-', '_') }}_TRUNCATION_LIMIT` | Maximum characters for content truncation |
+| `{{ package_slug | upper | replace('-', '_') }}_FIELDS_DEFAULT` | Default fields to include (comma-separated) |
+| `{{ package_slug | upper | replace('-', '_') }}_LOG_LEVEL` | Log level (debug, info, warn, error) |
+| `{{ package_slug | upper | replace('-', '_') }}_COLOR` | Color mode (auto, always, never) |
 | `NO_COLOR` | Disable colors (takes precedence over other color settings) |
 
 ## Exit Codes
@@ -366,9 +366,9 @@ The CLI respects the following environment variables:
 
 If you see "Config file not found" errors:
 
-1. Check the config path: `~/.config/{{ project_slug }}/config.toml`
-2. Run `{{ project_slug }} --install` to initialize config
-3. Specify config path explicitly: `{{ project_slug }} --config /path/to/config.toml`
+1. Check the config path: `~/.config/{{ package_slug }}/config.toml`
+2. Run `{{ package_slug }} --install` to initialize config
+3. Specify config path explicitly: `{{ package_slug }} --config /path/to/config.toml`
 
 ### Colors Not Working
 
@@ -382,7 +382,7 @@ If colors are not displaying:
 
 If shell completion is not working:
 
-1. Ensure completion is installed: `{{ project_slug }} --install`
+1. Ensure completion is installed: `{{ package_slug }} --install`
 2. Restart your shell
 3. Check your shell's completion initialization
 
@@ -411,15 +411,15 @@ If daemon mode is not supported on your platform:
 pytest
 
 # Run with coverage
-pytest --cov={{ project_slug }} --cov-report=html
+pytest --cov={{ package_slug }} --cov-report=html
 ```
 
 ### Project Structure
 
 ```
-{{ project_slug }}/
+{{ package_slug }}/
 ├── src/
-│   └── {{ project_slug }}/
+│   └── {{ package_slug }}/
 │       ├── __main__.py       # Main CLI entry point
 │       ├── config.py          # Configuration management
 │       ├── logging.py         # Logging configuration

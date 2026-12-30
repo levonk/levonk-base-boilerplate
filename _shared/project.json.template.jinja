@@ -1,5 +1,5 @@
 {
-  "name": "{{ project_name }}",
+  "name": "{{ package_name }}",
   "$schema": "../../node_modules/nx/schemas/project-schema.json",
   "sourceRoot": "{{ project_root }}",
   "projectType": "{% if is_library %}library{% else %}application{% endif %}",
@@ -7,17 +7,17 @@
     "build": {
       {% if project_type == "nodejs" %}"executor": "@nx/js:build",
       "options": {
-        "outputPath": "dist/{{ project_name }}",
+        "outputPath": "dist/{{ package_name }}",
         "main": "{projectRoot}/src/index.ts",
         "tsConfig": "{projectRoot}/tsconfig.json"
       }{% elif project_type == "docker" %}"executor": "@nx-tools/nx-container:build",
       "options": {
         "dockerfile": "{projectRoot}/Dockerfile",
         "context": "{projectRoot}",
-        "tags": ["{{ project_name }}:latest"]
+        "tags": ["{{ package_name }}:latest"]
       }{% elif project_type == "python" %}"executor": "@nxlv/python:build",
       "options": {
-        "outputPath": "dist/{{ project_name }}",
+        "outputPath": "dist/{{ package_name }}",
         "publish": false
       }{% else %}"executor": "nx:run-commands",
       "options": {
@@ -54,7 +54,7 @@
     "dev": {
       {% if project_type == "nodejs" %}"executor": "@nx/js:node",
       "options": {
-        "buildTarget": "{{ project_name }}:build",
+        "buildTarget": "{{ package_name }}:build",
         "watch": true
       }{% else %}"executor": "nx:run-commands",
       "options": {

@@ -3,5 +3,5 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    image: {{ project_slug }}:latest
-    command: ["./{{ project_slug }}", "--help"]
+    image: {{ package_slug }}:latest
+    command: ["./{{ package_slug }}", "--help"]

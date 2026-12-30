@@ -6,11 +6,11 @@
 # re-exec via devbox run if not, or fail with doctor diagnostic.
 _devbox target *args:
     #!/usr/bin/env bash
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     if [ "${DEVBOX_SHELL_ENABLED:-0}" = "1" ]; then
-        exec just "{{target}}" {{args}}
+        exec just "{% raw %}{{target}}{% endraw %}" {% raw %}{{args}}{% endraw %}
     elif command -v devbox >/dev/null 2>&1; then
-        exec devbox run -- just "{{target}}" {{args}}
+        exec devbox run -- just "{% raw %}{{target}}{% endraw %}" {% raw %}{{args}}{% endraw %}
     else
         log_error "devbox not found in PATH."
         log_warn "Running doctor to diagnose environment issues..."
@@ -49,7 +49,7 @@ bootstrap:
 bootstrap_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     log_info "Docker Test template bootstrap complete"
 
 # Health and diagnostics (REQUIRED)
@@ -68,7 +68,7 @@ doctor:
 dev_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     log_start "Starting Docker Test development mode"
     just build_impl
     just test_impl
@@ -79,7 +79,7 @@ dev_impl:
 build_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     log_start "Building Docker image"
     docker build -t test-template .
     log_end "Docker build complete"
@@ -89,7 +89,7 @@ build_impl:
 test_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     log_start "Running tests"
     docker run --rm test-template pytest
     log_end "Tests complete"
@@ -102,7 +102,7 @@ test-interactive:
 test-interactive_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     docker run -it --rm test-template /bin/bash
 
 # Clean up
@@ -110,7 +110,7 @@ test-interactive_impl:
 clean_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     log_start "Cleaning up"
     docker system prune -f
     log_end "Clean complete"
@@ -123,7 +123,7 @@ setup:
 setup_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     just bootstrap_impl
     log_end "Docker Test template development environment ready"
 
@@ -135,26 +135,26 @@ health:
 health_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     log_info "Docker Test template environment is ready"
 
 # Execute command in container
 exec command="/bin/bash":
-    @just _devbox exec_impl {{command}}
+    @just _devbox exec_impl {% raw %}{{command}}{% endraw %}
 
 [private]
 exec_impl command:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
-    docker run -it --rm test-template {{command}}
+    {% raw %}{{_log}}{% endraw %}
+    docker run -it --rm test-template {% raw %}{{command}}{% endraw %}
 
 # Lint Docker files
 [private]
 lint_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     log_start "Linting Docker files"
     hadolint Dockerfile
     log_end "Lint complete"
@@ -164,7 +164,7 @@ lint_impl:
 typecheck_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     log_info "Type checking not applicable for Docker Test template"
 
 # Package for distribution
@@ -175,7 +175,7 @@ package:
 package_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     log_start "Packaging for distribution"
     just build_impl
     just clean_impl
@@ -191,7 +191,7 @@ quality:
 quality_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     just lint_impl
     just test_impl
     just health_impl
@@ -204,5 +204,5 @@ logs:
 logs_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     docker logs -f $(docker ps -q --filter "name=test-template")

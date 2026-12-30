@@ -12,7 +12,7 @@ import (
 	"github.com/kardianos/service"
 	"github.com/spf13/viper"
 
-	"{{ project_slug }}/internal/idempotency"
+	"{{ package_slug }}/internal/idempotency"
 )
 
 // DaemonManager manages daemon process lifecycle and job queue
@@ -110,8 +110,8 @@ func (dm *DaemonManager) StartDaemon() error {
 		func() error {
 			// Configure service
 			svcConfig := &service.Config{
-				Name:        "{{ project_name }}",
-				DisplayName: "{{ project_name }} Daemon",
+				Name:        "{{ package_name }}",
+				DisplayName: "{{ package_name }} Daemon",
 				Description: "{{ description }}",
 			}
 

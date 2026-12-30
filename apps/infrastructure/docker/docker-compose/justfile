@@ -125,7 +125,7 @@ exec service="web" command="/bin/bash":
 
 # Run tests
 test:
-    pnpm exec varlock run -- docker-compose run --rm {{ _service_name_slug }} pytest
+    pnpm exec varlock run -- docker-compose run --rm {{ package_slug }} pytest
 
 # Lint Docker files
 lint:
@@ -141,7 +141,7 @@ package:
     @just build
     @just clean
     mkdir -p dist
-    docker save {{ _service_name_slug }}:latest > dist/{{ _service_name_slug }}.tar
+    docker save {{ package_slug }}:latest > dist/{{ package_slug }}.tar
 
 # Quality checks
 quality:
@@ -159,8 +159,8 @@ nx-build:
 
 nx-build-internal:
     @if [ "{{NX_AVAILABLE}}" = "true" ]; then \
-        echo "🔨 NX: Building {{ _service_name_slug }} with smart caching..."; \
-        {{NX_BIN}} run {{ _service_name_slug }}:docker:build; \
+        echo "🔨 NX: Building {{ package_slug }} with smart caching..."; \
+        {{NX_BIN}} run {{ package_slug }}:docker:build; \
     else \
         echo "⚠️  NX not installed. Falling back to pnpm exec varlock run -- docker-compose build..."; \
         pnpm exec varlock run -- docker-compose build; \
@@ -172,8 +172,8 @@ nx-up:
 
 nx-up-internal:
     @if [ "{{NX_AVAILABLE}}" = "true" ]; then \
-        echo "🚀 NX: Building and starting {{ _service_name_slug }}..."; \
-        {{NX_BIN}} run {{ _service_name_slug }}:docker:up; \
+        echo "🚀 NX: Building and starting {{ package_slug }}..."; \
+        {{NX_BIN}} run {{ package_slug }}:docker:up; \
     else \
         echo "⚠️  NX not installed. Using pnpm exec varlock run -- docker-compose directly..."; \
         pnpm exec varlock run -- docker-compose up -d; \

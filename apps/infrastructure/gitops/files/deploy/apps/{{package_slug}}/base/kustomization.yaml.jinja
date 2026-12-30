@@ -1,0 +1,126 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+metadata:
+  name: {{ package_name }}-base
+  annotations:
+    config.kubernetes.io/local-config: "true"
+
+resources:
+  # Include the Helm chart as a resource
+  - ../../charts/{{ package_slug }}/
+
+# Common labels and annotations
+commonLabels:
+  app.kubernetes.io/name: {{ package_name }}
+  app.kubernetes.io/component: {{ package_name }}
+  app.kubernetes.io/managed-by: kustomize
+
+commonAnnotations:
+  config.kubernetes.io/origin: {{ repo_url }}
+
+# Namespace configuration
+namespace: {{ package_name }}
+
+# Replicas configuration
+replicas:
+  - name: {{ package_name }}
+    count: 1
+
+# Images configuration
+images:
+  - name: {{ app_image }}
+    newTag: {{ app_version }}
+
+# ConfigMap generator
+configMapGenerator:
+  - name: {{ package_name }}-config
+    literals:
+      - LOG_LEVEL=info
+      - LOG_FORMAT=json
+      - APP_ENV=production
+
+# Secret generator (placeholder)
+secretGenerator:
+  - name: {{ package_name }}-secrets
+    literals:
+      - SECRET_KEY=change-me
+
+# Patches for common configurations
+patches:
+  # Patch for resource limits
+  - patch: |
+      apiVersion: apps/v1
+      kind: Deployment
+      metadata:
+        name: {{ package_name }}
+      spec:
+        template:
+          spec:
+            containers:
+              - name: {{ package_name }}
+                resources:
+                  limits:
+                    cpu: 500m
+                    memory: 512Mi
+                  requests:
+                    cpu: 250m
+                    memory: 256Mi
+    target:
+      kind: Deployment
+      name: {{ package_name }}
+
+# Strategic merge patches
+patchesStrategicMerge:
+  # Add any strategic merge patches here
+  # - deployment-patch.yaml
+  # - service-patch.yaml
+
+# JSON 6902 patches
+patchesJson6902:
+  # Add any JSON 6902 patches here
+  # - patch-with-json6902.yaml
+
+# Replacements
+replacements:
+  # Replace environment variables
+  - source:
+      kind: ConfigMap
+      name: {{ package_name }}-config
+      fieldPath: data.LOG_LEVEL
+    targets:
+      - select:
+          kind: Deployment
+          name: {{ package_name }}
+        fieldPaths:
+          - spec.template.spec.containers.[name={{ package_name }}].env.[name=LOG_LEVEL].value
+
+# Crds
+crds: []
+
+# Generators options
+generatorOptions:
+  disableNameSuffixHash: true
+
+# Helm chart configuration
+helmCharts:
+  - name: {{ package_name }}
+    releaseName: {{ package_name }}
+    namespace: {{ package_name }}
+    values:
+      replicaCount: 1
+      image:
+        repository: {{ app_image }}
+        tag: {{ app_version }}
+      service:
+        type: ClusterIP
+        port: {{ app_port }}
+      ingress:
+        enabled: false
+      resources:
+        limits:
+          cpu: 500m
+          memory: 512Mi
+        requests:
+          cpu: 250m
+          memory: 256Mi

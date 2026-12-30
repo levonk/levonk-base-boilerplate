@@ -7,9 +7,9 @@ RUN adduser -D appuser
 COPY Gemfile* /app/
 RUN bundle install --jobs=4 --retry=3
 
-COPY {{ project_slug }}.rb /app/{{ project_slug }}.rb
+COPY {{ package_slug }}.rb /app/{{ package_slug }}.rb
 
 USER appuser
 
-ENTRYPOINT ["ruby", "/app/{{ project_slug }}.rb"]
+ENTRYPOINT ["ruby", "/app/{{ package_slug }}.rb"]
 CMD ["--help"]

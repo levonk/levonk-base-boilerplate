@@ -1,10 +1,10 @@
 docker-scout: ## Run Docker Scout CVE report against the local image tag
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     log_start "Running Docker Scout (requires docker CLI plugin)"
     if command -v docker >/dev/null 2>&1 && docker scout version >/dev/null 2>&1; then
-        {{ SCOUT_BIN }} cves {{ SERVICE_NAME }}:latest
+        {% raw %}{{ SCOUT_BIN }}{% endraw %} cves {% raw %}{{ SERVICE_NAME }}{% endraw %}:latest
     else
         log_error "docker scout CLI not installed. Run 'docker scout install' first."
         exit 1
@@ -13,27 +13,27 @@ docker-scout: ## Run Docker Scout CVE report against the local image tag
 trivy: ## Run Trivy config/image scan (set TRIVY_IMAGE_TARGET=<image> to scan images)
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
-    mkdir -p {{ TRIVY_CACHE_DIR }}
-    if [ -z "{{ TRIVY_IMAGE_TARGET }}" ]; then
-        log_start "Running Trivy config scan (severity {{ TRIVY_SEVERITY }})"
-        docker run --rm -v {{ WORKDIR }}:/workspace -v {{ TRIVY_CACHE_DIR }}:/root/.cache/trivy -w /workspace --security-opt=no-new-privileges {{ TRIVY_IMAGE }} config --severity {{ TRIVY_SEVERITY }} --quiet .
+    {% raw %}{{_log}}{% endraw %}
+    mkdir -p {% raw %}{{ TRIVY_CACHE_DIR }}{% endraw %}
+    if [ -z "{% raw %}{{ TRIVY_IMAGE_TARGET }}{% endraw %}" ]; then
+        log_start "Running Trivy config scan (severity {% raw %}{{ TRIVY_SEVERITY }}{% endraw %})"
+        docker run --rm -v {% raw %}{{ WORKDIR }}{% endraw %}:/workspace -v {% raw %}{{ TRIVY_CACHE_DIR }}{% endraw %}:/root/.cache/trivy -w /workspace --security-opt=no-new-privileges {% raw %}{{ TRIVY_IMAGE }}{% endraw %} config --severity {% raw %}{{ TRIVY_SEVERITY }}{% endraw %} --quiet .
     else
-        log_start "Running Trivy image scan for {{ TRIVY_IMAGE_TARGET }} (severity {{ TRIVY_SEVERITY }})"
-        docker run --rm -v {{ TRIVY_CACHE_DIR }}:/root/.cache/trivy --security-opt=no-new-privileges {{ TRIVY_IMAGE }} image --severity {{ TRIVY_SEVERITY }} {{ TRIVY_IMAGE_TARGET }}
+        log_start "Running Trivy image scan for {% raw %}{{ TRIVY_IMAGE_TARGET }}{% endraw %} (severity {% raw %}{{ TRIVY_SEVERITY }}{% endraw %})"
+        docker run --rm -v {% raw %}{{ TRIVY_CACHE_DIR }}{% endraw %}:/root/.cache/trivy --security-opt=no-new-privileges {% raw %}{{ TRIVY_IMAGE }}{% endraw %} image --severity {% raw %}{{ TRIVY_SEVERITY }}{% endraw %} {% raw %}{{ TRIVY_IMAGE_TARGET }}{% endraw %}
     fi
 
 dockle: ## Run Dockle image linting (CIS benchmarks)
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
-    log_start "Running Dockle image scan for {{ DOCKLE_IMAGE_TARGET }}"
-    docker run --rm -v /var/run/docker.sock:/var/run/docker.sock --security-opt=no-new-privileges {{ DOCKLE_IMAGE }} --exit-code 1 {{ DOCKLE_IMAGE_TARGET }}
+    {% raw %}{{_log}}{% endraw %}
+    log_start "Running Dockle image scan for {% raw %}{{ DOCKLE_IMAGE_TARGET }}{% endraw %}"
+    docker run --rm -v /var/run/docker.sock:/var/run/docker.sock --security-opt=no-new-privileges {% raw %}{{ DOCKLE_IMAGE }}{% endraw %} --exit-code 1 {% raw %}{{ DOCKLE_IMAGE_TARGET }}{% endraw %}
 
 runtime-scan: ## Run Falco runtime security detector (requires kernel-level access)
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     log_start "Starting Falco runtime scan (requires root + BPF permissions)"
     docker run --rm \
         --cap-drop ALL \
@@ -42,13 +42,13 @@ runtime-scan: ## Run Falco runtime security detector (requires kernel-level acce
         -v /boot:/host/boot:ro \
         -v /lib/modules:/host/lib/modules:ro \
         -v /usr:/host/usr:ro \
-        {{ FALCO_IMAGE }} \
+        {% raw %}{{ FALCO_IMAGE }}{% endraw %} \
         falco --modern-bpf --pidfile /tmp/falco.pid --cri /run/containerd/containerd.sock
 
 audit: ## Run Docker Bench for Security against the local daemon
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     log_start "Running docker-bench-security (read-only host mounts)"
     docker run --rm \
         --net host --pid host --userns host \
@@ -58,12 +58,12 @@ audit: ## Run Docker Bench for Security against the local daemon
         -v /var/lib:/var/lib:ro \
         -v /var/run/docker.sock:/var/run/docker.sock:ro \
         -v /var/run/docker:/var/run/docker:ro \
-        {{ DOCKER_BENCH_IMAGE }}
+        {% raw %}{{ DOCKER_BENCH_IMAGE }}{% endraw %}
 
 security-scan: lint trivy dockle docker-scout ## Generate comprehensive security report bundle
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     log_start "Collecting additional scan artifacts"
     ./scripts/security-scan.sh
     log_end "Security scan completed"

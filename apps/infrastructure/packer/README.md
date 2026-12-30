@@ -21,7 +21,7 @@ my-packer-project/
 
 ## Inputs
 
-- `project_name`: Project name
+- `package_name`: Project name
 - `image_name`: Output image name
 - `builder`: Builder type (qemu, docker, amazon-ebs, vsphere-iso)
 - `author_name`, `author_email`: Author info

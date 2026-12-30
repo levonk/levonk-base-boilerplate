@@ -33,8 +33,8 @@ To create a new project from a boilerplate template:
 2. **Prepare copier answers**:
    ```bash
    cat > copier-answers.yml <<EOF
-   project_name: my-project
-   project_slug: my-project
+   package_name: my-project
+   package_slug: my-project
    description: "A project description"
    # Add other required variables for the template
    EOF
@@ -178,7 +178,7 @@ Nx target definitions live in `_shared/partials/nx-partials/` as composable part
 - **To change a language's targets across all templates**, edit the partial in `_shared/partials/nx-partials/` — do not edit individual template `project.json.jinja` files.
 - **When adding a new template**, include the appropriate target partials. If the language/tool doesn't have a partial yet, create one in `_shared/partials/nx-partials/` first.
 - **CLI templates** add a `run` target inline (it's 5 lines and CLI-specific).
-- **Package/library templates** use `projectType: library` and `{{ package_name }}`. CLI/application templates use `projectType: application` and `{{ project_name | default(...) }}`.
+- **Package/library templates** use `projectType: library` and `{{ package_name }}`. CLI/application templates use `projectType: application` and `{{ package_name }}`.
 
 ## Iron Proxy Egress Security
 

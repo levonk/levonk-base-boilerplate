@@ -18,7 +18,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.Callable;
 
-@Command(name = "{{ project_slug }}", mixinStandardHelpOptions = true, version = "{{ project_slug }} 1.0",
+@Command(name = "{{ package_slug }}", mixinStandardHelpOptions = true, version = "{{ package_slug }} 1.0",
          description = "{{ description }}")
 class {{ project_class_name }} implements Callable<Integer> {
 
@@ -63,12 +63,12 @@ class {{ project_class_name }} implements Callable<Integer> {
         setupLogging();
 
         // Set module name in MDC for logging
-        MDC.put("module", "{{ project_slug }}");
+        MDC.put("module", "{{ package_slug }}");
 
-        logger.info("Starting {} version 1.0", "{{ project_slug }}");
+        logger.info("Starting {} version 1.0", "{{ package_slug }}");
 
         if (config == null || config.isBlank()) {
-            String env = System.getenv("{{ project_slug | upper | replace('-', '_') }}_CONFIG");
+            String env = System.getenv("{{ package_slug | upper | replace('-', '_') }}_CONFIG");
             if (env != null && !env.isBlank()) {
                 config = env;
             } else {
@@ -76,7 +76,7 @@ class {{ project_class_name }} implements Callable<Integer> {
                 if (xdg == null || xdg.isBlank()) {
                     xdg = Paths.get(System.getProperty("user.home"), ".config").toString();
                 }
-                config = Paths.get(xdg, "{{ project_slug }}", "config.properties").toString();
+                config = Paths.get(xdg, "{{ package_slug }}", "config.properties").toString();
             }
         }
 

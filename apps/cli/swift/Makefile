@@ -14,8 +14,8 @@ help:
 materialize:
 	@rm -rf "$(OUTDIR)"
 	@copier copy --trust --defaults \
-		--data "project_name=$(PROJECT_NAME)" \
-		--data "project_slug=$(PROJECT_SLUG)" \
+		--data "package_name=$(PROJECT_NAME)" \
+		--data "package_slug=$(PROJECT_SLUG)" \
 		--data "description=$(DESCRIPTION)" \
 		"$(TEMPLATE_DIR)" "$(OUTDIR)"
 

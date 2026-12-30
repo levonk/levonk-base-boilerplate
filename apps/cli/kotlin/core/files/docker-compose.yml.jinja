@@ -3,7 +3,7 @@ version: '3.8'
 services:
   cli:
     build: .
-    image: {{ project_slug }}:latest
+    image: {{ package_slug }}:latest
     volumes:
       - .:/app
     # Keep container running if needed, or just run one-off

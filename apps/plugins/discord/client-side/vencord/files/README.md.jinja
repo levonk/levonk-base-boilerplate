@@ -136,8 +136,8 @@ detailed API reference.
 This project includes Nx integration. Available targets:
 
 ```bash
-npx nx build {{ project_name | default('vencord-plugin') }}
-npx nx test {{ project_name | default('vencord-plugin') }}
-npx nx lint {{ project_name | default('vencord-plugin') }}
-npx nx typecheck {{ project_name | default('vencord-plugin') }}
+npx nx build {{ package_name | default('vencord-plugin') }}
+npx nx test {{ package_name | default('vencord-plugin') }}
+npx nx lint {{ package_name | default('vencord-plugin') }}
+npx nx typecheck {{ package_name | default('vencord-plugin') }}
 ```

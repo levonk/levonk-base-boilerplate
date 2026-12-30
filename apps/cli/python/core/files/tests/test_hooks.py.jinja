@@ -3,7 +3,7 @@
 
 import pytest
 from pathlib import Path
-from {{project_slug}}.hooks.installer import (
+from {{package_slug}}.hooks.installer import (
     find_executable,
     get_current_executable,
     verify_hook_path,
@@ -11,12 +11,12 @@ from {{project_slug}}.hooks.installer import (
     install_hook,
     uninstall_hook,
 )
-from {{project_slug}}.hooks.claude import (
+from {{package_slug}}.hooks.claude import (
     install_claude_hook,
     uninstall_claude_hook,
     get_claude_hook_path,
 )
-from {{project_slug}}.hooks.codex import (
+from {{package_slug}}.hooks.codex import (
     install_codex_hook,
     uninstall_codex_hook,
     get_codex_hook_path,
@@ -168,11 +168,11 @@ def test_get_codex_hook_path():
 def test_install_claude_hook(tmp_path, monkeypatch):
     """Test installing Claude hook."""
     # Monkeypatch get_current_executable to return test path
-    monkeypatch.setattr("{{project_slug}}.hooks.installer.sys.executable", str(tmp_path / "python"))
-    monkeypatch.setattr("{{project_slug}}.hooks.installer.sys.argv", [str(tmp_path / "python")])
+    monkeypatch.setattr("{{package_slug}}.hooks.installer.sys.executable", str(tmp_path / "python"))
+    monkeypatch.setattr("{{package_slug}}.hooks.installer.sys.argv", [str(tmp_path / "python")])
 
     # Monkeypatch hook path to use tmp_path
-    monkeypatch.setattr("{{project_slug}}.hooks.claude.Path.home", lambda: tmp_path)
+    monkeypatch.setattr("{{package_slug}}.hooks.claude.Path.home", lambda: tmp_path)
 
     result = install_claude_hook()
 
@@ -182,11 +182,11 @@ def test_install_claude_hook(tmp_path, monkeypatch):
 def test_install_codex_hook(tmp_path, monkeypatch):
     """Test installing Codex hook."""
     # Monkeypatch get_current_executable to return test path
-    monkeypatch.setattr("{{project_slug}}.hooks.installer.sys.executable", str(tmp_path / "python"))
-    monkeypatch.setattr("{{project_slug}}.hooks.installer.sys.argv", [str(tmp_path / "python")])
+    monkeypatch.setattr("{{package_slug}}.hooks.installer.sys.executable", str(tmp_path / "python"))
+    monkeypatch.setattr("{{package_slug}}.hooks.installer.sys.argv", [str(tmp_path / "python")])
 
     # Monkeypatch hook path to use tmp_path
-    monkeypatch.setattr("{{project_slug}}.hooks.codex.Path.home", lambda: tmp_path)
+    monkeypatch.setattr("{{package_slug}}.hooks.codex.Path.home", lambda: tmp_path)
 
     result = install_codex_hook()
 

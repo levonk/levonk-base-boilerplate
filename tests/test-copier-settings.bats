@@ -110,7 +110,7 @@ setup() {
     [ -n "$pkg_files" ] || skip "no package.json.jinja files found"
 
     local failed=0
-    for f in $pkg_files; do
+    while IFS= read -r f; do
         # Only check lines inside dependencies/devDependencies blocks
         # Extract dependency blocks and check for "*" versions
         # Allow "workspace:*" and "catalog:" — only flag bare "*"
@@ -134,7 +134,7 @@ for m in re.finditer(r'\"((?:dependencies|devDependencies|peerDependencies|optio
             echo "$dep_lines" >&3
             failed=1
         fi
-    done
+    done <<< "$pkg_files"
     [ "$failed" -eq 0 ]
 }
 
@@ -265,6 +265,31 @@ for m in re.finditer(r'\"((?:dependencies|devDependencies|peerDependencies|optio
                 failed=1
             fi
         done
+    done
+    [ "$failed" -eq 0 ]
+}
+
+# Test 13: Post-copy validation must not treat GitHub Actions expressions as copier artifacts
+@test "post-copy validation excludes github actions expressions" {
+    local copier_files
+    copier_files=$(grep -l "Unrendered Jinja artifacts" \
+        $(find "$BATS_ROOT" -name "copier.y*ml" \
+            -not -path "*/node_modules/*" \
+            -not -path "*/experiments/*" \
+            -not -path "*/.git/*") 2>/dev/null)
+
+    [ -n "$copier_files" ] || skip "no post-copy validation tasks found"
+
+    local failed=0
+    for f in $copier_files; do
+        if grep -Fq '{{[[:space:]]*[^}]*}}' "$f"; then
+            echo "FAIL: $f uses a generic {{ ... }} matcher that flags non-copier template syntax" >&3
+            failed=1
+        fi
+        if ! grep -Fq '\${{' "$f"; then
+            echo "FAIL: $f does not explicitly exclude GitHub Actions \${{ ... }} expressions" >&3
+            failed=1
+        fi
     done
     [ "$failed" -eq 0 ]
 }

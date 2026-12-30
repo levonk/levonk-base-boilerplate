@@ -1,7 +1,7 @@
 bootstrap: ## Install dependencies and setup environment (Nix + direnv)
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     log_start "Bootstrapping environment"
     if ! command -v nix >/dev/null; then
         log_warn "Installing Nix..."

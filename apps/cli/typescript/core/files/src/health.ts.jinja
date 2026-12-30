@@ -165,7 +165,7 @@ export async function getHealthCheck(
       status: 'unhealthy',
       timestamp: new Date().toISOString(),
       uptime: process.uptime(),
-      version: '{{ project_version }}',
+      version: '{{ version }}',
       checks: [
         {
           name: 'health_check',
@@ -207,7 +207,7 @@ async function performHealthChecks(
     status: allPassed ? 'healthy' : 'unhealthy',
     timestamp: new Date().toISOString(),
     uptime: process.uptime(),
-    version: '{{ project_version }}',
+    version: '{{ version }}',
     checks,
   };
 }

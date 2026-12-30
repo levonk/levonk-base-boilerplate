@@ -6,7 +6,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	"{{ project_slug }}/internal/toon"
+	"{{ package_slug }}/internal/toon"
 )
 
 // Context represents session context information
@@ -98,8 +98,8 @@ func detectProjectType(wd string) string {
 func hasConfigFile(wd string) bool {
 	configFiles := []string{
 		"config.yaml", "config.yml", "config.json",
-		".{{ project_slug }}rc", ".{{ project_slug }}.yaml",
-		"{{ project_slug }}.conf", "{{ project_slug }}.toml",
+		".{{ package_slug }}rc", ".{{ package_slug }}.yaml",
+		"{{ package_slug }}.conf", "{{ package_slug }}.toml",
 	}
 	for _, cfg := range configFiles {
 		if _, err := os.Stat(filepath.Join(wd, cfg)); err == nil {
@@ -232,7 +232,7 @@ func FormatCompactContext() (string, error) {
 	}
 
 	// Add default help message
-	ctx.AddHelpMessage(fmt.Sprintf("Run %s --help for available commands", "{{ project_slug }}"))
+	ctx.AddHelpMessage(fmt.Sprintf("Run %s --help for available commands", "{{ package_slug }}"))
 
 	return encodeToTOON(ctx, opts)
 }

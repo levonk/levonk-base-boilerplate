@@ -3,21 +3,21 @@ lint: lint-yaml lint-md lint-docker lint-iac ## Run all linters (YAML, Markdown,
 lint-yaml:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     log_start "Running yamllint"
-    docker run --rm -v {{ WORKDIR }}:/workspace -w /workspace --security-opt=no-new-privileges {{ YAMLLINT_IMAGE }} {{ COMPOSE_FILE }}
+    docker run --rm -v {% raw %}{{ WORKDIR }}{% endraw %}:/workspace -w /workspace --security-opt=no-new-privileges {% raw %}{{ YAMLLINT_IMAGE }}{% endraw %} {% raw %}{{ COMPOSE_FILE }}{% endraw %}
 
 lint-md:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     log_start "Running markdownlint"
-    docker run --rm -v {{ WORKDIR }}:/workspace -w /workspace --security-opt=no-new-privileges {{ MARKDOWNLINT_IMAGE }} {{ MARKDOWN_LINT_TARGETS }} --ignore node_modules --ignore .git
+    docker run --rm -v {% raw %}{{ WORKDIR }}{% endraw %}:/workspace -w /workspace --security-opt=no-new-privileges {% raw %}{{ MARKDOWNLINT_IMAGE }}{% endraw %} {% raw %}{{ MARKDOWN_LINT_TARGETS }}{% endraw %} --ignore node_modules --ignore .git
 
 lint-iac:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     log_start "Running Checkov IaC scan"
-    mkdir -p {{ CHECKOV_CACHE_DIR }}
-    docker run --rm -v {{ WORKDIR }}:/project -v {{ CHECKOV_CACHE_DIR }}:/home/checkov/.cache -w /project --security-opt=no-new-privileges {{ CHECKOV_IMAGE }} -d /project
+    mkdir -p {% raw %}{{ CHECKOV_CACHE_DIR }}{% endraw %}
+    docker run --rm -v {% raw %}{{ WORKDIR }}{% endraw %}:/project -v {% raw %}{{ CHECKOV_CACHE_DIR }}{% endraw %}:/home/checkov/.cache -w /project --security-opt=no-new-privileges {% raw %}{{ CHECKOV_IMAGE }}{% endraw %} -d /project

@@ -1,6 +1,6 @@
 # Health Checks
 
-This document describes the health check system in {{ project_name }}, including health check endpoints, container orchestration support, and best practices.
+This document describes the health check system in {{ package_name }}, including health check endpoints, container orchestration support, and best practices.
 
 ## Overview
 
@@ -16,7 +16,7 @@ Health checks provide a way to monitor the operational status of the CLI tool, p
 ### Basic Usage
 
 ```bash
-{{ project_slug }} --health
+{{ package_slug }} --health
 ```
 
 This returns a JSON health check result:
@@ -111,14 +111,14 @@ Add to your `Dockerfile`:
 
 ```dockerfile
 HEALTHCHECK --interval=30s --timeout=5s --start-period=5s --retries=3 \
-  CMD {{ project_slug }} --health || exit 1
+  CMD {{ package_slug }} --health || exit 1
 ```
 
 Example with custom timeout:
 
 ```dockerfile
 HEALTHCHECK --interval=30s --timeout=5s --start-period=5s --retries=3 \
-  CMD {{ project_slug }} --health --health-timeout 50 || exit 1
+  CMD {{ package_slug }} --health --health-timeout 50 || exit 1
 ```
 
 ### Kubernetes Probes
@@ -129,7 +129,7 @@ HEALTHCHECK --interval=30s --timeout=5s --start-period=5s --retries=3 \
 livenessProbe:
   exec:
     command:
-    - {{ project_slug }}
+    - {{ package_slug }}
     - --health
   initialDelaySeconds: 5
   periodSeconds: 30
@@ -143,7 +143,7 @@ livenessProbe:
 readinessProbe:
   exec:
     command:
-    - {{ project_slug }}
+    - {{ package_slug }}
     - --health
   initialDelaySeconds: 5
   periodSeconds: 10
@@ -232,16 +232,16 @@ Health check CLI integration is tested in `src/index.test.ts`:
 
 ```bash
 # Basic health check
-{{ project_slug }} --health
+{{ package_slug }} --health
 
 # With custom timeout
-{{ project_slug }} --health --health-timeout 50
+{{ package_slug }} --health --health-timeout 50
 
 # With dependency checks
-{{ project_slug }} --health --health-include-deps
+{{ package_slug }} --health --health-include-deps
 
 # In Docker container
-docker run --rm my-image {{ project_slug }} --health
+docker run --rm my-image {{ package_slug }} --health
 ```
 
 ## Compliance

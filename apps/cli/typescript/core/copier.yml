@@ -1,3 +1,4 @@
+_min_copier_version: "9.17.1"
 package_name:
   type: str
   help: What is the project name?
@@ -6,7 +7,7 @@ package_name:
 package_slug:
   type: str
   help: What is the project slug? (e.g. my-tool)
-  default: "{{ project_name | lower | replace(' ', '-') }}"
+  default: "{{ package_name | lower | replace(' ', '-') }}"
 
 # REPO_ROOT is used by .envrc.jinja and the shared _shared/dot_envrc.jinja
 # partial as the project root path. At copy time the project root is the
@@ -89,9 +90,47 @@ config_path:
 
 _subdirectory: files
 _templates_suffix: .jinja
+
+_envops:
+  undefined: jinja2.StrictUndefined
 _templates:
   - nx.json.jinja
   - justfile.jinja
   - devbox.json.jinja
   - tsconfig.json.jinja
   - .pre-commit-config.yaml.jinja
+
+version:
+  type: str
+  help: "Version of the project"
+  default: "1.0.0"
+
+author_name:
+  type: str
+  help: "Author name"
+  default: "Your Name"
+
+license:
+  type: str
+  help: "License"
+  default: "MIT"
+
+homepage:
+  type: str
+  help: "Project homepage"
+  default: "https://example.com"
+
+repository_url:
+  type: str
+  help: "Repository URL"
+  default: "https://github.com/example/project"
+
+issues_url:
+  type: str
+  help: "Issues URL"
+  default: "https://github.com/example/project/issues"
+
+include_config:
+  type: bool
+  help: "Include config support?"
+  default: false

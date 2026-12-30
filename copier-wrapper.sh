@@ -32,14 +32,15 @@ echo "📋 Universal Copier Wrapper: Setting up shared partials..."
 
 # Function to ensure copier is available via devbox
 ensure_copier() {
+    if command -v copier >/dev/null 2>&1; then
+        return 0
+    fi
+
     # Check if we're already in a devbox environment
     if [ -n "$DEVBOX_SHELL_ENABLED" ]; then
-        if ! command -v copier >/dev/null 2>&1; then
-            echo "❌ copier not found in devbox environment"
-            echo "   Please ensure copier is added to devbox.json packages"
-            exit 1
-        fi
-        return 0
+        echo "❌ copier not found in devbox environment"
+        echo "   Please ensure copier is added to devbox.json packages"
+        exit 1
     fi
 
     # Check if devbox is available
@@ -190,7 +191,11 @@ ensure_copier
 # Runs on EXIT (covers success, failure, and signals) — see the `copier "$@"`
 # call below which intentionally does NOT use `exec` so this trap can fire.
 cleanup_partials_bak() {
-    find "$SCRIPT_DIR" -type d -name "partials.bak" -prune -exec rm -rf {} + 2>/dev/null || true
+    if [ -n "${template_path:-}" ]; then
+        rm -rf "$template_path/partials.bak" 2>/dev/null || true
+    else
+        find "$SCRIPT_DIR" -type d -name "partials.bak" -prune -exec rm -rf {} + 2>/dev/null || true
+    fi
 }
 trap cleanup_partials_bak EXIT
 

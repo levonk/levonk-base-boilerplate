@@ -11,7 +11,7 @@ source "{{ builder }}" "{{ image_name }}" {
   image       = "ubuntu:22.04"
   export_path = "output/{{ image_name }}.tar"
   {% elif builder == "amazon-ebs" %}
-  ami_name      = "{{ image_name }}-{{ timestamp }}"
+  ami_name      = "{{ image_name }}-{% raw %}{{ timestamp }}{% endraw %}"
   instance_type = "t3.micro"
   source_ami_filter {
     filters = {
@@ -30,7 +30,7 @@ source "{{ builder }}" "{{ image_name }}" {
   datastore      = var.datastore
   cluster        = var.cluster
   folder         = var.folder
-  vm_name        = "{{ image_name }}-{{ timestamp }}"
+  vm_name        = "{{ image_name }}-{% raw %}{{ timestamp }}{% endraw %}"
   guest_os_type  = "ubuntu64Guest"
   {% endif %}
 

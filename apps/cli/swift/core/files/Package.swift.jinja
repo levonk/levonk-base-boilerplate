@@ -2,19 +2,19 @@
 import PackageDescription
 
 let package = Package(
-  name: "{{ project_slug }}",
+  name: "{{ package_slug }}",
   products: [
-    .executable(name: "{{ project_slug }}", targets: ["{{ project_slug }}"])
+    .executable(name: "{{ package_slug }}", targets: ["{{ package_slug }}"])
   ],
   targets: [
     .executableTarget(
-      name: "{{ project_slug }}",
-      path: "Sources/{{ project_slug }}"
+      name: "{{ package_slug }}",
+      path: "Sources/{{ package_slug }}"
     ),
     .testTarget(
-      name: "{{ project_slug }}Tests",
-      dependencies: ["{{ project_slug }}"],
-      path: "Tests/{{ project_slug }}Tests"
+      name: "{{ package_slug }}Tests",
+      dependencies: ["{{ package_slug }}"],
+      path: "Tests/{{ package_slug }}Tests"
     )
   ]
 )

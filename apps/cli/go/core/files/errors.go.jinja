@@ -5,7 +5,7 @@ import (
 	"runtime"
 	"strings"
 
-	"{{ project_slug }}/internal/errors"
+	"{{ package_slug }}/internal/errors"
 )
 
 // Exit codes (legacy - use internal/errors package for new code)
@@ -138,7 +138,7 @@ func formatError(err *AppError) string {
 func GetSuggestionForError(errorType ErrorType, message string) string {
 	switch errorType {
 	case ErrorTypeConfig:
-		return "Check your configuration file at $HOME/.config/{{ project_slug }}/config.yaml"
+		return "Check your configuration file at $HOME/.config/{{ package_slug }}/config.yaml"
 	case ErrorTypeFile:
 		if strings.Contains(strings.ToLower(message), "permission") {
 			return "Check file permissions and ensure you have read/write access"
@@ -162,7 +162,7 @@ func GetSuggestionForError(errorType ErrorType, message string) string {
 // This function now uses the structured error system for better error handling
 func ExitWithError(err error) {
 	// Use the new structured error system
-	translator := errors.NewTranslator("{{ project_slug }}")
+	translator := errors.NewTranslator("{{ package_slug }}")
 	translator.WrapAndExit(err, errors.FormatTOON)
 }
 

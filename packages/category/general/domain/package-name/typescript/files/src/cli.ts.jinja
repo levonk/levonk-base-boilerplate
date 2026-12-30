@@ -2,7 +2,7 @@
 
 /**
  * CLI for {{ package_name }}
- * {{ description }}
+ * {{ package_description }}
  *
  * @author {{ author_name }} <{{ author_email }}>
  * @license {{ license }}
@@ -16,8 +16,8 @@ const program = new Command();
 
 program
   .name('{{ package_slug }}')
-  .description('{{ description }}')
-  .version('{{ now.year }}.{{ now.month }}.{{ now.day }}');
+  .description('{{ package_description }}')
+  .version('{{ now().year }}.{{ now().month }}.{{ now().day }}');
 
 program
   .command('hello')

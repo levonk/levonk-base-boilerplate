@@ -10,7 +10,7 @@ use tracing_subscriber::{
 };
 
 // Module name for environment variable prefix
-const ENV_PREFIX: &str = "{{ project_slug | upper }}";
+const ENV_PREFIX: &str = "{{ package_slug | upper }}";
 
 /// Log format options
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

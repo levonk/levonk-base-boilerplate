@@ -5,12 +5,12 @@ WORKDIR /app
 # Add non-root user for execution
 RUN adduser -D appuser
 
-COPY {{ project_slug }}.sh /app/
-RUN chmod +x /app/{{ project_slug }}.sh
+COPY {{ package_slug }}.sh /app/
+RUN chmod +x /app/{{ package_slug }}.sh
 
 USER appuser
 
-ENTRYPOINT ["/bin/bash", "/app/{{ project_slug }}.sh"]
+ENTRYPOINT ["/bin/bash", "/app/{{ package_slug }}.sh"]
 CMD ["--help"]
 
-{# vim: set ft=dockerfile: #}
+{% raw %}{# vim: set ft=dockerfile: #}{% endraw %}

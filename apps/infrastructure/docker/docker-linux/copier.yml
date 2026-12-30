@@ -1,3 +1,4 @@
+_min_copier_version: "9.17.1"
 # Docker Service Boilerplate - Linux (base-debian/base-alpine)
 # Generates secure, production-ready Docker services using standardized base images
 # Updated for daemonless Nix architecture with service-specific directories
@@ -15,6 +16,9 @@ base_os:
 _subdirectory: files
 _templates_suffix: .jinja
 
+_envops:
+  undefined: jinja2.StrictUndefined
+
 package_name:
   type: str
   help: Name of the service (used for container names, directories, etc.)
@@ -22,7 +26,7 @@ package_name:
 
 package_slug:
   type: str
-  default: "{{ _service_name | lower | replace(' ', '-') }}"
+  default: "{{ package_name | lower | replace(' ', '-') }}"
   help: Slug of service name used in directory and resource naming.
 
 # REPO_ROOT is used by .envrc.jinja and the shared _shared/dot_envrc.jinja
@@ -33,70 +37,70 @@ REPO_ROOT:
   help: "Project root path used inside .envrc (relative to the .envrc file)"
   default: "."
 
-_service_description:
+service_description:
   type: str
   help: Brief description of what this service does
   default: "A secure Docker service"
 
-_service_port:
+service_port:
   type: str
   help: Primary port the service listens on (e.g., "3880")
   default: "3880"
 
-_env_prefix:
+env_prefix:
   type: str
   help: Environment variable prefix in CATEGORY_SERVICE_SUB form (e.g., SECURITY_TUGTAINER_MAIN)
   default: "CATEGORY_SERVICE_SUB"
 
-_service_health_endpoint:
+service_health_endpoint:
   type: str
   help: Health check endpoint path (e.g., "/health", "/status")
   default: "/health"
 
-_include_tests:
+include_tests:
   type: bool
   help: Include test scripts and test targets in justfile
   default: true
 
-_include_ui:
+include_ui:
   type: bool
   help: Include web UI component (additional container)
   default: false
 
-_ui_port:
+ui_port:
   type: str
   help: Port for web UI (only used if include_ui is true)
   default: "3000"
 
 # Nix-specific options
-_inherits_from_nix_sidecar:
+inherits_from_nix_sidecar:
   type: bool
   help: Inherit core packages from nix-sidecar (for services extending nix-sidecar)
   default: false
 
-_include_maintenance:
+include_maintenance:
   type: bool
   help: Include maintenance tools like supercronic (for sidecar-like services)
   default: false
 
-_include_dev_tools:
+include_dev_tools:
   type: bool
   help: Include development utilities (git, vim, jq, curl)
   default: true
 
 # Nix daemon mode (deprecated - always daemonless now)
-_use_nix_daemon:
+use_nix_daemon:
   type: bool
   help: "DEPRECATED: All containers use daemonless Nix mode per ADR-20260109001"
   default: false
 
 # Build stage options
-_build_stage:
+build_stage:
   type: bool
   help: "Enable multi-stage build with separate build and runtime stages"
   default: false
 
-_build_language:
+build_language:
   type: str
   choices:
     - go
@@ -106,6 +110,21 @@ _build_language:
     - java
   help: "Programming language for build stage (only used if build_stage is enabled)"
   default: "go"
+
+use_traefik:
+  type: bool
+  help: "Include Traefik reverse proxy labels/configuration"
+  default: false
+
+enable_monitoring:
+  type: bool
+  help: "Include monitoring/metrics endpoints and Traefik metrics routing"
+  default: false
+
+domain:
+  type: str
+  help: "Base domain used for Traefik host rules"
+  default: "example.com"
 
 _templates:
   README.md.jinja: README.md

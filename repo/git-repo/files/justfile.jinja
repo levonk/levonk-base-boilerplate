@@ -5,11 +5,11 @@
 # re-exec via devbox run if not, or fail with doctor diagnostic.
 _devbox target *args:
     #!/usr/bin/env bash
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     if [ "${DEVBOX_SHELL_ENABLED:-0}" = "1" ]; then
-        exec just "{{target}}" {{args}}
+        exec just "{% raw %}{{target}}{% endraw %}" {% raw %}{{args}}{% endraw %}
     elif command -v devbox >/dev/null 2>&1; then
-        exec devbox run -- just "{{target}}" {{args}}
+        exec devbox run -- just "{% raw %}{{target}}{% endraw %}" {% raw %}{{args}}{% endraw %}
     else
         log_error "devbox not found in PATH."
         log_warn "Running doctor to diagnose environment issues..."
@@ -48,7 +48,7 @@ bootstrap:
 bootstrap_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     # Internal bootstrap logic called by devbox init_hook
     if ! command -v nix >/dev/null 2>&1; then
       log_info "Installing Nix..."
@@ -80,7 +80,7 @@ bootstrap_impl:
 build_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     log_info "No build target configured for generic git repository"
     log_info "Add language-specific build commands to your justfile if needed"
 
@@ -88,7 +88,7 @@ build_impl:
 test_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     log_info "No test target configured for generic git repository"
     log_info "Add language-specific test commands to your justfile if needed"
 
@@ -96,7 +96,7 @@ test_impl:
 lint_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     log_info "No lint target configured for generic git repository"
     log_info "Add language-specific lint commands to your justfile if needed"
 
@@ -104,7 +104,7 @@ lint_impl:
 typecheck_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     log_info "No typecheck target configured for generic git repository"
     log_info "Add language-specific typecheck commands to your justfile if needed"
 
@@ -112,7 +112,7 @@ typecheck_impl:
 dev_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     log_info "No dev target configured for generic git repository"
     log_info "Add language-specific dev commands to your justfile if needed"
 
@@ -154,7 +154,7 @@ setup:
 setup_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     # Project-specific setup
     # Configure versioned git hooks (submodule-integrity pre-commit check).
     # scripts/hooks/pre-commit prevents submodules from being tracked as
@@ -169,7 +169,7 @@ setup_impl:
 clean_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     log_start "Cleaning up"
     # Language-specific cleanup
     rm -rf build dist node_modules/.cache
@@ -183,7 +183,7 @@ clean-all:
 clean-all_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     log_start "Deep cleaning"
     rm -rf build dist node_modules .cache
     log_end "All build artifacts and dependencies removed"
@@ -196,7 +196,7 @@ init-repo:
 init-repo_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     log_start "Initializing git repository"
     git init
     log_end "Git repository initialized"
@@ -208,7 +208,7 @@ setup-remote:
 setup-remote_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     log_start "Setting up remote repository"
     if [ -z "$(git remote get-url origin 2>/dev/null)" ]; then \
         log_info "No remote configured. Add one with:"; \
@@ -226,12 +226,12 @@ create-gh-pages:
 create-gh-pages_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     log_start "Creating gh-pages branch"
     if ! git rev-parse --verify gh-pages >/dev/null 2>&1; then \
         git checkout --orphan gh-pages; \
         git rm -rf . 2>/dev/null || true; \
-        echo "# {{ project_name }} Documentation" > README.md; \
+        echo "# {{ package_name }} Documentation" > README.md; \
         git add README.md; \
         git commit -m "Initial gh-pages commit"; \
         git checkout main 2>/dev/null || git checkout -b main; \
@@ -247,7 +247,7 @@ check-git-hooks:
 check-git-hooks_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     log_start "Checking git hooks"
     if [ -d .git/hooks ]; then \
         find .git/hooks -name "*" -type f -exec echo "  - {}" \;; \
@@ -263,7 +263,7 @@ check-gitignore:
 check-gitignore_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     log_start "Checking .gitignore"
     if [ -f .gitignore ]; then \
         log_end ".gitignore found"; \

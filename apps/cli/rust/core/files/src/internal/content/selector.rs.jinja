@@ -51,7 +51,7 @@ impl ContentContext {
     fn detect_state(cwd: &str) -> bool {
         let path = Path::new(cwd);
         // Check for state files or directories
-        path.join(".{{ project_slug }}").exists()
+        path.join(".{{ package_slug }}").exists()
             || path.join("state").exists()
             || path.join("data").exists()
     }
@@ -83,22 +83,22 @@ impl ContentSelector {
         let mut suggestions = Vec::new();
         
         if self.context.in_git_repo {
-            suggestions.push("{{ project_slug }} status".to_string());
-            suggestions.push("{{ project_slug }} log --oneline -5".to_string());
+            suggestions.push("{{ package_slug }} status".to_string());
+            suggestions.push("{{ package_slug }} log --oneline -5".to_string());
         }
         
         if self.context.in_project_root {
-            suggestions.push("{{ project_slug }} doctor".to_string());
-            suggestions.push("{{ project_slug }} config --show".to_string());
+            suggestions.push("{{ package_slug }} doctor".to_string());
+            suggestions.push("{{ package_slug }} config --show".to_string());
         }
         
         if self.context.has_state {
-            suggestions.push("{{ project_slug }} list".to_string());
-            suggestions.push("{{ project_slug }} export --format toon".to_string());
+            suggestions.push("{{ package_slug }} list".to_string());
+            suggestions.push("{{ package_slug }} export --format toon".to_string());
         }
         
         // Always add help suggestion
-        suggestions.push("{{ project_slug }} --help".to_string());
+        suggestions.push("{{ package_slug }} --help".to_string());
         
         suggestions
     }

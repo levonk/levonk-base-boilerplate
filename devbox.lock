@@ -1,17 +1,53 @@
 {
   "lockfile_version": "1",
   "packages": {
-    "copier": {
-      "resolved": "github:NixOS/nixpkgs/293d6abedf0478e681a4dfcfcb35b30fc796a32f#copier",
-      "source": "nixpkg",
+    "copier@9.17.1": {
+      "last_modified": "2026-10-02T22:55:44Z",
+      "resolved": "github:NixOS/nixpkgs/55ba7f49ef2962b42cbd126522b7df5f95037679#copier",
+      "source": "devbox-search",
+      "version": "9.17.1",
       "systems": {
-        "x86_64-darwin": {
+        "aarch64-darwin": {
           "outputs": [
             {
-              "path": "/nix/store/jpwrmay2kg4ncf5y9cdig2imivxq7bag-python3.13-copier-9.15.1",
+              "name": "out",
+              "path": "/nix/store/g00z3w9462lra1h7dfxilixaskljszhm-python3.14-copier-9.17.1",
               "default": true
+            },
+            {
+              "name": "dist",
+              "path": "/nix/store/jzkyyhinvyri6nsxrha5nq8bf8iwd21p-python3.14-copier-9.17.1-dist"
             }
-          ]
+          ],
+          "store_path": "/nix/store/g00z3w9462lra1h7dfxilixaskljszhm-python3.14-copier-9.17.1"
+        },
+        "aarch64-linux": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/ni5nivvc30jggv4sayq73r2kdpl48889-python3.14-copier-9.17.1",
+              "default": true
+            },
+            {
+              "name": "dist",
+              "path": "/nix/store/s6f4xlpamagki7gj2xjv3lbzni0xr5nq-python3.14-copier-9.17.1-dist"
+            }
+          ],
+          "store_path": "/nix/store/ni5nivvc30jggv4sayq73r2kdpl48889-python3.14-copier-9.17.1"
+        },
+        "x86_64-linux": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/yljh2pz2i2aj2cwbdagdnr0apgqdvil0-python3.14-copier-9.17.1",
+              "default": true
+            },
+            {
+              "name": "dist",
+              "path": "/nix/store/2l8whwfx8gn07k3f8rkhgad9bcwckmfc-python3.14-copier-9.17.1-dist"
+            }
+          ],
+          "store_path": "/nix/store/yljh2pz2i2aj2cwbdagdnr0apgqdvil0-python3.14-copier-9.17.1"
         }
       }
     },

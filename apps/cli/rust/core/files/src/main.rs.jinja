@@ -67,7 +67,7 @@ use skill::handle_skill_command;
 use tui::{init_tui_mode, terminal_supports_tui};
 {% endif -%}
 
-const MODULE_NAME: &str = "{{ project_slug }}";
+const MODULE_NAME: &str = "{{ package_slug }}";
 
 /// Handle no-args invocation with content-first output
 fn handle_no_args(mode: Mode) -> Result<()> {
@@ -362,7 +362,7 @@ async fn main() -> Result<()> {
         };
 
         let current_exe = std::env::current_exe()
-            .unwrap_or_else(|_| PathBuf::from("{{ project_slug }}"));
+            .unwrap_or_else(|_| PathBuf::from("{{ package_slug }}"));
         let command = current_exe.to_string_lossy().to_string();
 
         match install_agent_hooks(platform, &command) {
@@ -928,7 +928,7 @@ async fn handle_subcommand(command: &Commands, cli: &Cli) -> Result<()> {
 
                 // Get the current executable path
                 let current_exe = std::env::current_exe()
-                    .unwrap_or_else(|_| PathBuf::from("{{ project_slug }}"));
+                    .unwrap_or_else(|_| PathBuf::from("{{ package_slug }}"));
                 let command = current_exe.to_string_lossy().to_string();
 
                 match install_agent_hooks(platform, &command) {
@@ -947,7 +947,7 @@ async fn handle_subcommand(command: &Commands, cli: &Cli) -> Result<()> {
                 let platform = HookPlatform::Claude; // Default to Claude for session-end hooks
                 
                 let current_exe = std::env::current_exe()
-                    .unwrap_or_else(|_| PathBuf::from("{{ project_slug }}"));
+                    .unwrap_or_else(|_| PathBuf::from("{{ package_slug }}"));
                 let command = current_exe.to_string_lossy().to_string();
 
                 match register_session_hook(platform, &command) {

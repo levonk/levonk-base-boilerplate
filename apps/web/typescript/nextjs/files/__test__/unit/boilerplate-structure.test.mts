@@ -166,7 +166,7 @@ describe('Boilerplate Structure Tests', () => {
       const copierPath = join(boilerplateRoot, 'copier.yml');
       const copierContent = readFileSync(copierPath, 'utf-8');
       
-      expect(copierContent).toContain('project_name');
+      expect(copierContent).toContain('package_name');
       expect(copierContent).toContain('project_description');
       expect(copierContent).toContain('author_name');
       expect(copierContent).toContain('author_email');

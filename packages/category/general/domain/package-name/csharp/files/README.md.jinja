@@ -32,7 +32,7 @@ dotnet build
 ## Usage
 
 ```csharp
-using {{package_name | pascal_case}};
+using {{package_name | title | replace('-', '') | replace('_', '')}};
 
 var service = new Service(logger);
 var result = await service.ProcessAsync("sample input");

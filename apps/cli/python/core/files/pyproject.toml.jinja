@@ -1,5 +1,5 @@
 [project]
-name = "{{ project_slug }}"
+name = "{{ package_slug }}"
 version = "0.1.0"
 description = "{{ description }}"
 authors = [{name = "Your Name", email = "your.email@example.com"}]
@@ -38,7 +38,7 @@ dev = [
 ]
 
 [project.scripts]
-{{ project_slug }} = "{{ project_slug }}.__main__:app"
+{{ package_slug }} = "{{ package_slug }}.__main__:app"
 
 [build-system]
 requires = ["hatchling"]

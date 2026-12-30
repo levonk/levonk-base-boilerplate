@@ -14,7 +14,7 @@ import {
 } from './processing.js';
 
 describe('ProcessingManager', () => {
-  const testDataDir = join(tmpdir(), '{{ project_slug }}-processing-test');
+  const testDataDir = join(tmpdir(), '{{ package_slug }}-processing-test');
   let processingManager: ReturnType<typeof getProcessingManager>;
 
   beforeEach(() => {

@@ -1,5 +1,5 @@
 {
-  "name": "{{ project_name | default('cli-tool') }}",
+  "name": "{{ package_name | default('cli-tool') }}",
   "$schema": "../../node_modules/nx/schemas/project-schema.json",
   "sourceRoot": "src",
   "projectType": "application",
@@ -10,7 +10,7 @@
         "platform": "node",
         "bundle": true,
         "main": "src/main.mts",
-        "outputPath": "dist/{{ project_name | default('cli-tool') }}",
+        "outputPath": "dist/{{ package_name | default('cli-tool') }}",
         "format": ["esm"],
         "target": "node20"
       },
@@ -43,7 +43,7 @@
     "run": {
       "executor": "nx:run-commands",
       "options": {
-        "command": "node dist/{{ project_name | default('cli-tool') }}/main.mjs",
+        "command": "node dist/{{ package_name | default('cli-tool') }}/main.mjs",
         "cwd": "{projectRoot}"
       }
     }

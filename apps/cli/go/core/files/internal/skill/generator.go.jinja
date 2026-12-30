@@ -31,7 +31,7 @@ func NewGenerator(projectName, projectSlug, description, version string, rootCmd
 // Generate generates SKILL.md content
 func (g *Generator) Generate() (string, error) {
 	// The template has already been processed by copier during materialization
-	// Jinja2 variables like {{ project_name }} have been replaced with actual values
+	// Jinja2 variables like {{ package_name }} have been replaced with actual values
 	content := skillTemplate
 
 	// Strip live state from generated content

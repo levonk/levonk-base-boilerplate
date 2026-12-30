@@ -7,7 +7,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	"{{ project_slug }}/internal/idempotency"
+	"{{ package_slug }}/internal/idempotency"
 )
 
 // Mode represents the CLI operation mode
@@ -67,7 +67,7 @@ func GetConfigPath() (string, error) {
 	if err != nil {
 		return "", fmt.Errorf("failed to get user config directory: %w", err)
 	}
-	configPath := filepath.Join(configDir, "{{ project_slug }}", "config.yaml")
+	configPath := filepath.Join(configDir, "{{ package_slug }}", "config.yaml")
 	return configPath, nil
 }
 
@@ -124,7 +124,7 @@ func CreateDefaultConfig(configPath string) error {
 
 	// Create a basic default config file
 	// This will be replaced with the full template in the next sub-task
-	defaultConfig := `# Default configuration for {{ project_name }}
+	defaultConfig := `# Default configuration for {{ package_name }}
 # All settings are commented out with their default values
 # Uncomment and modify as needed
 
@@ -295,17 +295,17 @@ func unquote(s string) string {
 }
 
 // GetLocalProjectConfigPath returns the path to a local project config file
-// This looks for .config/{project_slug}/config.yaml in the current directory or parent directories
+// This looks for .config/{package_slug}/config.yaml in the current directory or parent directories
 func GetLocalProjectConfigPath() (string, error) {
 	currentDir, err := os.Getwd()
 	if err != nil {
 		return "", fmt.Errorf("failed to get current directory: %w", err)
 	}
 
-	// Search for .config/{project_slug}/config.yaml in current directory and parents
+	// Search for .config/{package_slug}/config.yaml in current directory and parents
 	dir := currentDir
 	for {
-		configPath := filepath.Join(dir, ".config", "{{ project_slug }}", "config.yaml")
+		configPath := filepath.Join(dir, ".config", "{{ package_slug }}", "config.yaml")
 		if _, err := os.Stat(configPath); err == nil {
 			return configPath, nil
 		}
@@ -321,9 +321,9 @@ func GetLocalProjectConfigPath() (string, error) {
 }
 
 // GetSystemConfigPath returns the path to the system/enterprise config file
-// This is typically /etc/{project_slug}/config.yaml
+// This is typically /etc/{package_slug}/config.yaml
 func GetSystemConfigPath() (string, error) {
-	systemConfigPath := filepath.Join("/etc", "{{ project_slug }}", "config.yaml")
+	systemConfigPath := filepath.Join("/etc", "{{ package_slug }}", "config.yaml")
 	return systemConfigPath, nil
 }
 

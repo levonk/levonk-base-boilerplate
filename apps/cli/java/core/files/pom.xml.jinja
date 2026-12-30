@@ -3,10 +3,10 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
   <modelVersion>4.0.0</modelVersion>
   <groupId>com.example</groupId>
-  <artifactId>{{ project_slug }}</artifactId>
+  <artifactId>{{ package_slug }}</artifactId>
   <version>1.0.0</version>
   <packaging>jar</packaging>
-  <name>{{ project_slug }}</name>
+  <name>{{ package_slug }}</name>
   <properties>
     <maven.compiler.source>25</maven.compiler.source>
     <maven.compiler.target>25</maven.compiler.target>
@@ -44,7 +44,7 @@
     </dependency>
   </dependencies>
   <build>
-    <finalName>{{ project_slug }}</finalName>
+    <finalName>{{ package_slug }}</finalName>
     <sourceDirectory>${project.basedir}</sourceDirectory>
     <testSourceDirectory>${project.basedir}/tests</testSourceDirectory>
     <resources>
@@ -92,7 +92,7 @@
           <descriptorRefs>
             <descriptorRef>jar-with-dependencies</descriptorRef>
           </descriptorRefs>
-          <finalName>{{ project_slug }}</finalName>
+          <finalName>{{ package_slug }}</finalName>
           <archive>
             <manifest>
               <mainClass>{{ project_class_name }}</mainClass>

@@ -1,6 +1,6 @@
 # vim: set ft=python :
-from {{ project_slug }}.security import SecurityManager, mask_sensitive_data, is_sensitive_key
-from {{ project_slug }}.resource import ResourceMonitor, get_resource_monitor
+from {{ package_slug }}.security import SecurityManager, mask_sensitive_data, is_sensitive_key
+from {{ package_slug }}.resource import ResourceMonitor, get_resource_monitor
 from unittest.mock import patch, MagicMock
 import pytest
 
@@ -112,7 +112,7 @@ def test_get_resource_monitor():
 
 def test_store_credential_fallback():
     """Test credential storage fallback when keyring unavailable."""
-    with patch('{{ project_slug }}.security.SecurityManager._check_keyring_available', return_value=False):
+    with patch('{{ package_slug }}.security.SecurityManager._check_keyring_available', return_value=False):
         manager = SecurityManager()
         # This should use fallback (environment variable)
         result = manager.store_credential("test_service", "test_user", "test_pass")
@@ -122,7 +122,7 @@ def test_store_credential_fallback():
 
 def test_get_credential_fallback():
     """Test credential retrieval fallback when keyring unavailable."""
-    with patch('{{ project_slug }}.security.SecurityManager._check_keyring_available', return_value=False):
+    with patch('{{ package_slug }}.security.SecurityManager._check_keyring_available', return_value=False):
         manager = SecurityManager()
         # This should use fallback (environment variable)
         credential = manager.get_credential("test_service", "test_user")
@@ -132,7 +132,7 @@ def test_get_credential_fallback():
 
 def test_delete_credential():
     """Test credential deletion."""
-    with patch('{{ project_slug }}.security.SecurityManager._check_keyring_available', return_value=False):
+    with patch('{{ package_slug }}.security.SecurityManager._check_keyring_available', return_value=False):
         manager = SecurityManager()
         result = manager.delete_credential("test_service", "test_user")
         # Result depends on keyring availability

@@ -1,5 +1,9 @@
+_min_copier_version: "9.17.1"
 _subdirectory: files
 _templates_suffix: .jinja
+
+_envops:
+  undefined: jinja2.StrictUndefined
 
 package_name:
   type: str
@@ -9,7 +13,7 @@ package_name:
 package_slug:
   type: str
   help: What is the project slug? (e.g. my-tool)
-  default: "{{ project_name | lower | replace(' ', '_') | replace('-', '_') }}"
+  default: "{{ package_name | lower | replace(' ', '_') | replace('-', '_') }}"
 
 # REPO_ROOT is used by .envrc.jinja and the shared _shared/dot_envrc.jinja
 # partial as the project root path. At copy time the project root is the
@@ -109,3 +113,13 @@ include_audit:
   type: bool
   help: Include audit logging with retention?
   default: false
+
+author_name:
+  type: str
+  help: "Author name"
+  default: "Your Name"
+
+author_email:
+  type: str
+  help: "Author email"
+  default: "you@example.com"

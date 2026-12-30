@@ -1,5 +1,5 @@
 {
-  "name": "{{ project_name | default('simple-service') }}",
+  "name": "{{ package_name | default('simple-service') }}",
   "$schema": "../../node_modules/nx/schemas/project-schema.json",
   "sourceRoot": ".",
   "projectType": "application",
@@ -8,14 +8,14 @@
     "docker:run": {
       "executor": "nx:run-commands",
       "options": {
-        "command": "docker run -d --name {{ project_name | default('simple-service') }} {{ project_name | default('simple-service') }}:latest",
+        "command": "docker run -d --name {{ package_name | default('simple-service') }} {{ package_name | default('simple-service') }}:latest",
         "cwd": "{projectRoot}"
       }
     },
     "docker:stop": {
       "executor": "nx:run-commands",
       "options": {
-        "command": "docker stop {{ project_name | default('simple-service') }} && docker rm {{ project_name | default('simple-service') }}",
+        "command": "docker stop {{ package_name | default('simple-service') }} && docker rm {{ package_name | default('simple-service') }}",
         "cwd": "{projectRoot}"
       }
     }

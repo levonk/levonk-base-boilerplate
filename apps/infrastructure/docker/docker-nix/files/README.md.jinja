@@ -1,9 +1,9 @@
-# {{ _service_name | title }} - Nix-based Docker Service
+# {{ package_name | title }} - Nix-based Docker Service
 # Generated from boilerplate template
 
 ## Overview
 
-{{ _service_description }}
+{{ service_description }}
 
 This service is built using **Nix** to generate reproducible, minimal Docker images. It features a unique "Dual Image" workflow to solve the "distroless debugging" problem.
 
@@ -11,13 +11,13 @@ This service is built using **Nix** to generate reproducible, minimal Docker ima
 
 We generate two images from the same source:
 
-1.  **Production Image (`{{ _service_name_slug }}:latest`)**:
+1.  **Production Image (`{{ package_slug }}:latest`)**:
     *   **Content**: Contains *only* the application binary and its runtime dependencies (closure).
     *   **Size**: Extremely small.
     *   **Security**: Minimal attack surface (no shell, no package manager).
     *   **Use Case**: Production deployment.
 
-2.  **Debug Image (`{{ _service_name_slug }}-debug:latest`)**:
+2.  **Debug Image (`{{ package_slug }}-debug:latest`)**:
     *   **Content**: The *exact same* application layer, plus a layer of debugging tools (`zsh`, `curl`, `htop`, `strace`, `vim`, etc.).
     *   **Use Case**: Local development, troubleshooting, and debugging.
 
@@ -51,7 +51,7 @@ If you run into issues, build and run the debug image:
 make build-debug
 
 # 2. Run it interactively (example)
-docker run -it --rm {{ _service_name_slug }}-debug zsh
+docker run -it --rm {{ package_slug }}-debug zsh
 ```
 
 ## Configuration
@@ -60,8 +60,8 @@ docker run -it --rm {{ _service_name_slug }}-debug zsh
 
 | Variable | Description | Default |
 |----------|-------------|---------|
-| `SERVICE_NAME` | Service identifier | `{{ _service_name_slug }}` |
-| `SERVICE_PORT` | Port the service listens on | `{{ _service_port }}` |
+| `SERVICE_NAME` | Service identifier | `{{ package_slug }}` |
+| `SERVICE_PORT` | Port the service listens on | `{{ service_port }}` |
 | `NODE_ENV` | Environment | `production` |
 
 ## Build System
@@ -72,7 +72,7 @@ The `Makefile` wraps Nix commands for convenience:
 - `make build-debug`: Builds `.#docker-debug` and loads it into Docker.
 - `make up`: Runs `docker-compose up`.
 
-{% include "_partials/readme/lint-security.jinja" %}
+{% include "partials.bak/readme/lint-security.jinja" %}
 
 ## Project Structure
 

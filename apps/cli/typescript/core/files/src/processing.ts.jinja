@@ -134,7 +134,7 @@ class ProcessingManager {
 
   constructor(loggerOptions?: LoggerOptions) {
     this.logger = createLogger(loggerOptions || { quiet: false, verbose: false, color: 'auto', module: 'processing' });
-    this.dataDir = join(homedir(), '.{{ project_slug }}', 'data');
+    this.dataDir = join(homedir(), '.{{ package_slug }}', 'data');
 
     // Ensure data directory exists
     if (!existsSync(this.dataDir)) {

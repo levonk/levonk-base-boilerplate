@@ -1,10 +1,10 @@
 # Command Organization
 
-This document describes the hierarchical command structure of {{ project_name }}, following CLI Tool Standards ADR requirement #20.
+This document describes the hierarchical command structure of {{ package_name }}, following CLI Tool Standards ADR requirement #20.
 
 ## Overview
 
-{{ project_name }} uses a hierarchical command structure to improve discoverability and usability. Related commands are grouped under logical subcommands while maintaining backward compatibility with top-level flags.
+{{ package_name }} uses a hierarchical command structure to improve discoverability and usability. Related commands are grouped under logical subcommands while maintaining backward compatibility with top-level flags.
 
 ## Command Hierarchy
 
@@ -13,7 +13,7 @@ This document describes the hierarchical command structure of {{ project_name }}
 The main command accepts input files and global options:
 
 ```bash
-{{ project_slug }} [inputs...] [options]
+{{ package_slug }} [inputs...] [options]
 ```
 
 ### Subcommands
@@ -23,88 +23,88 @@ The main command accepts input files and global options:
 Manage shell completion scripts for bash, zsh, and fish.
 
 ```bash
-{{ project_slug }} completion --completion <shell>
-{{ project_slug }} completion --completion-install <shell>
+{{ package_slug }} completion --completion <shell>
+{{ package_slug }} completion --completion-install <shell>
 ```
 
 **Aliases**: `completions`
 
 **Examples**:
-- Generate bash completion: `{{ project_slug }} completion --completion bash`
-- Show zsh installation: `{{ project_slug }} completion --completion-install zsh`
+- Generate bash completion: `{{ package_slug }} completion --completion bash`
+- Show zsh installation: `{{ package_slug }} completion --completion-install zsh`
 
 #### man / manpage
 
 Manage man pages for the CLI.
 
 ```bash
-{{ project_slug }} man --man
-{{ project_slug }} man --man-install
+{{ package_slug }} man --man
+{{ package_slug }} man --man-install
 ```
 
 **Aliases**: `manpage`
 
 **Examples**:
-- Generate man page: `{{ project_slug }} man --man`
-- Show installation: `{{ project_slug }} man --man-install`
+- Generate man page: `{{ package_slug }} man --man`
+- Show installation: `{{ package_slug }} man --man-install`
 
 #### daemon / jobs
 
 Manage background daemon processes and jobs.
 
 ```bash
-{{ project_slug }} daemon --list-jobs
-{{ project_slug }} daemon --cancel-job <id>
+{{ package_slug }} daemon --list-jobs
+{{ package_slug }} daemon --cancel-job <id>
 ```
 
 **Aliases**: `jobs`
 
 **Examples**:
-- List jobs: `{{ project_slug }} daemon --list-jobs`
-- Cancel job: `{{ project_slug }} daemon --cancel-job abc123`
+- List jobs: `{{ package_slug }} daemon --list-jobs`
+- Cancel job: `{{ package_slug }} daemon --cancel-job abc123`
 
 #### health / status
 
 Perform health checks for container orchestration.
 
 ```bash
-{{ project_slug }} health
-{{ project_slug }} health --health-timeout <ms>
+{{ package_slug }} health
+{{ package_slug }} health --health-timeout <ms>
 ```
 
 **Aliases**: `status`
 
 **Examples**:
-- Basic health check: `{{ project_slug }} health`
-- Custom timeout: `{{ project_slug }} health --health-timeout 200`
+- Basic health check: `{{ package_slug }} health`
+- Custom timeout: `{{ package_slug }} health --health-timeout 200`
 
 #### audit / auditing
 
 Manage audit logging for sensitive operations.
 
 ```bash
-{{ project_slug }} audit --audit-verify
-{{ project_slug }} audit --audit-export <path>
+{{ package_slug }} audit --audit-verify
+{{ package_slug }} audit --audit-export <path>
 ```
 
 **Aliases**: `auditing`
 
 **Examples**:
-- Verify integrity: `{{ project_slug }} audit --audit-verify`
-- Export logs: `{{ project_slug }} audit --audit-export /tmp/audit.json`
+- Verify integrity: `{{ package_slug }} audit --audit-verify`
+- Export logs: `{{ package_slug }} audit --audit-export /tmp/audit.json`
 
 #### deprecation / deprecated
 
 Manage deprecation policy and status.
 
 ```bash
-{{ project_slug }} deprecation --deprecation-status
+{{ package_slug }} deprecation --deprecation-status
 ```
 
 **Aliases**: `deprecated`
 
 **Examples**:
-- Show status: `{{ project_slug }} deprecation --deprecation-status`
+- Show status: `{{ package_slug }} deprecation --deprecation-status`
 
 ## Backward Compatibility
 
@@ -112,16 +112,16 @@ For backward compatibility, most subcommand options are also available as top-le
 
 ```bash
 # Old way (still supported)
-{{ project_slug }} --completion bash
-{{ project_slug }} --man
-{{ project_slug }} --health
-{{ project_slug }} --deprecation-status
+{{ package_slug }} --completion bash
+{{ package_slug }} --man
+{{ package_slug }} --health
+{{ package_slug }} --deprecation-status
 
 # New way (recommended)
-{{ project_slug }} completion --completion bash
-{{ project_slug }} man --man
-{{ project_slug }} health
-{{ project_slug }} deprecation --deprecation-status
+{{ package_slug }} completion --completion bash
+{{ package_slug }} man --man
+{{ package_slug }} health
+{{ package_slug }} deprecation --deprecation-status
 ```
 
 Both approaches work identically. The subcommand structure is recommended for better discoverability.
@@ -132,13 +132,13 @@ To discover available commands:
 
 ```bash
 # List all subcommands
-{{ project_slug }} --help
+{{ package_slug }} --help
 
 # Get help for a specific subcommand
-{{ project_slug }} <subcommand> --help
+{{ package_slug }} <subcommand> --help
 
 # Example
-{{ project_slug }} completion --help
+{{ package_slug }} completion --help
 ```
 
 ## Design Principles

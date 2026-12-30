@@ -12,8 +12,8 @@ devbox run -- ./boilerplate/copier-wrapper.sh copy apps/cli/rust/core ./path/to/
 
 | Variable | Type | Description | Default |
 |----------|------|-------------|---------|
-| `project_name` | str | Project name (kebab-case) | `my-cli-tool` |
-| `project_slug` | str | Binary crate name | `{{ project_name \| lower \| replace(' ', '-') }}` |
+| `package_name` | str | Project name (kebab-case) | `my-cli-tool` |
+| `package_slug` | str | Binary crate name | `{{ package_name \| lower \| replace(' ', '-') }}` |
 | `description` | str | Short description | `A CLI tool` |
 | `rust_log_level` | str | Default RUST_LOG level | `info` |
 | `rust_backtrace` | str | Default RUST_BACKTRACE | `1` |

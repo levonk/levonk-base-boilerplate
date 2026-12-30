@@ -26,7 +26,7 @@ devbox run -- ./boilerplate/copier-wrapper.sh copy \
 
 ## Template Inputs
 
-- `project_name`: Project name (kebab-case, default: "paperclip")
+- `package_name`: Project name (kebab-case, default: "paperclip")
 - `service_name`: Service name for container names (default: "paperclip")
 - `service_description`: Brief description (default: "Open-source orchestration for zero-human companies")
 - `base_os`: Base OS - alpine or debian (default: alpine)

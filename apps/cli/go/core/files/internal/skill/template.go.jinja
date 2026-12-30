@@ -1,12 +1,12 @@
 package skill
 
 const skillTemplate = "---\n" +
-	"name: \"{{ project_name }}\"\n" +
+	"name: \"{{ package_name }}\"\n" +
 	"description: \"{{ description }}\"\n" +
 	"version: \"{{ version }}\"\n" +
 	"---\n" +
 	"\n" +
-	"# {{ project_name }}\n" +
+	"# {{ package_name }}\n" +
 	"\n" +
 	"{{ description }}\n" +
 	"\n" +
@@ -18,20 +18,20 @@ const skillTemplate = "---\n" +
 	"- Default for non-interactive environments\n" +
 	"- Automatically detected when no TTY or agent session is present\n" +
 	"- Optimized for automation and AI agent integration\n" +
-	"- Can be forced with {{ project_slug | upper }}_MODE=agent environment variable\n" +
+	"- Can be forced with {{ package_slug | upper }}_MODE=agent environment variable\n" +
 	"- Default output format: TOON (token-efficient for LLM contexts)\n" +
 	"\n" +
 	"### Human Mode\n" +
 	"- Interactive mode for human users\n" +
 	"- Automatically detected when TTY is present and no agent session\n" +
 	"- Can be forced with --human or --interactive flags\n" +
-	"- Can be forced with {{ project_slug | upper }}_MODE=human environment variable\n" +
+	"- Can be forced with {{ package_slug | upper }}_MODE=human environment variable\n" +
 	"- Can be set in config file with mode: human\n" +
 	"- Default output format: JSON (human-readable)\n" +
 	"\n" +
 	"### Mode Precedence (highest to lowest)\n" +
 	"1. CLI flags (--human, --interactive)\n" +
-	"2. Environment variables ({{ project_slug | upper }}_MODE)\n" +
+	"2. Environment variables ({{ package_slug | upper }}_MODE)\n" +
 	"3. Config file setting\n" +
 	"4. Auto-detection based on environment\n" +
 	"\n" +
@@ -121,7 +121,7 @@ const skillTemplate = "---\n" +
 	"\n" +
 	"### Error Structure (TOON)\n" +
 	"```\n" +
-	"error[type:config,message:Configuration file not found,suggestion:Run '{{ project_slug }} config init',exit_code:3]\n" +
+	"error[type:config,message:Configuration file not found,suggestion:Run '{{ package_slug }} config init',exit_code:3]\n" +
 	"```\n" +
 	"\n" +
 	"### Error Structure (JSON)\n" +
@@ -130,7 +130,7 @@ const skillTemplate = "---\n" +
 	"  \"error\": {\n" +
 	"    \"type\": \"config\",\n" +
 	"    \"message\": \"Configuration file not found\",\n" +
-	"    \"suggestion\": \"Run '{{ project_slug }} config init'\",\n" +
+	"    \"suggestion\": \"Run '{{ package_slug }} config init'\",\n" +
 	"    \"exit_code\": 3\n" +
 	"  }\n" +
 	"}\n" +
@@ -210,7 +210,7 @@ const skillTemplate = "---\n" +
 	"go run main.go file.txt --toon\n" +
 	"\n" +
 	"# Explicit agent mode\n" +
-	"{{ project_slug | upper }}_MODE=agent go run main.go file.txt\n" +
+	"{{ package_slug | upper }}_MODE=agent go run main.go file.txt\n" +
 	"```\n" +
 	"\n" +
 	"### Human Mode (Interactive)\n" +
@@ -219,7 +219,7 @@ const skillTemplate = "---\n" +
 	"go run main.go file.txt --human --json\n" +
 	"\n" +
 	"# Explicit human mode\n" +
-	"{{ project_slug | upper }}_MODE=human go run main.go file.txt\n" +
+	"{{ package_slug | upper }}_MODE=human go run main.go file.txt\n" +
 	"```\n" +
 	"\n" +
 	"### Field Selection\n" +

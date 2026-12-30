@@ -172,7 +172,7 @@ doctor:
     @echo "📦 Node environment:"
     @node --version
     @pnpm --version
-    @echo "📊 NX: {{ if NX_AVAILABLE }}$(nx --version){{ else }}not installed{{ endif }}"
+    @if [ "{{ NX_AVAILABLE }}" = "true" ]; then echo "📊 NX: $(nx --version 2>/dev/null || echo unknown)"; else echo "📊 NX: not installed"; fi
     @echo ""
     @echo "✅ Airflow Project environment is ready!"
 
@@ -327,7 +327,7 @@ package_impl:
     just build_impl
     just clean_impl
     mkdir -p dist
-    tar -czf dist/{{ project_name }}.tar.gz dags/ requirements.txt
+    tar -czf dist/{{ package_name }}.tar.gz dags/ requirements.txt
     log_end "Package complete"
 
 # Quality checks
@@ -353,7 +353,7 @@ docker-build_impl:
     set -euo pipefail
     {{_log}}
     log_start "Building Docker image"
-    docker build -t {{ project_name }} .
+    docker build -t {{ package_name }} .
     log_end "Docker build complete"
 
 docker-run:
@@ -365,7 +365,7 @@ docker-run_impl:
     set -euo pipefail
     {{_log}}
     log_start "Running Docker container"
-    docker run -p 8080:8080 {{ project_name }}
+    docker run -p 8080:8080 {{ package_name }}
     log_end "Docker run complete"
 
 # View logs

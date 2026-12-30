@@ -6,7 +6,7 @@ import { join } from 'path';
 import { homedir } from 'os';
 
 describe('DaemonManager', () => {
-  const stateDir = join(homedir(), '.{{ project_slug }}', 'daemon');
+  const stateDir = join(homedir(), '.{{ package_slug }}', 'daemon');
   const pidFile = join(stateDir, 'daemon.pid');
   const jobsFile = join(stateDir, 'jobs.json');
 

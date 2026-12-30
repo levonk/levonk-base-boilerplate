@@ -5,6 +5,6 @@ RUN dnf install -y \
     curl \
     && dnf clean all
 
-LABEL org.opencontainers.image.title="{{ project_name }}"
+LABEL org.opencontainers.image.title="{{ package_name }}"
 LABEL org.opencontainers.image.description="{{ description }}"
 LABEL org.opencontainers.image.authors="{{ author_name }} <{{ author_email }}>"

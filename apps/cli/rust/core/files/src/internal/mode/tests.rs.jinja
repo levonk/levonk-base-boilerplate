@@ -15,7 +15,7 @@ fn test_mode_detection_cli_flag_none() {
 
 #[test]
 fn test_mode_detection_env_var() {
-    let env_var_name = format!("{}_MODE", "{{ project_slug }}".to_uppercase().replace("-", "_"));
+    let env_var_name = format!("{}_MODE", "{{ package_slug }}".to_uppercase().replace("-", "_"));
     
     // Test environment variable precedence
     env::set_var(&env_var_name, "human");
@@ -45,7 +45,7 @@ fn test_mode_detection_config() {
 
 #[test]
 fn test_mode_detection_precedence_chain() {
-    let env_var_name = format!("{}_MODE", "{{ project_slug }}".to_uppercase().replace("-", "_"));
+    let env_var_name = format!("{}_MODE", "{{ package_slug }}".to_uppercase().replace("-", "_"));
     
     // CLI flag should override env var
     env::set_var(&env_var_name, "agent");
@@ -64,7 +64,7 @@ fn test_mode_detection_precedence_chain() {
 
 #[test]
 fn test_mode_detection_agent_session() {
-    let env_var_name = format!("{}_MODE", "{{ project_slug }}".to_uppercase().replace("-", "_"));
+    let env_var_name = format!("{}_MODE", "{{ package_slug }}".to_uppercase().replace("-", "_"));
     
     // Test agent session detection
     env::set_var("CLAUDE_SESSION", "test-session");
@@ -86,7 +86,7 @@ fn test_mode_detection_agent_session() {
 
 #[test]
 fn test_mode_detection_invalid_env_var() {
-    let env_var_name = format!("{}_MODE", "{{ project_slug }}".to_uppercase().replace("-", "_"));
+    let env_var_name = format!("{}_MODE", "{{ package_slug }}".to_uppercase().replace("-", "_"));
     
     // Test invalid environment variable value
     env::set_var(&env_var_name, "invalid");

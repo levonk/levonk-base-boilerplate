@@ -13,11 +13,11 @@ set shell := ["bash", "-euo", "pipefail"]
 # re-exec via devbox run if not, or fail with doctor diagnostic.
 _devbox target *args:
     #!/usr/bin/env bash
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     if [ "${DEVBOX_SHELL_ENABLED:-0}" = "1" ]; then
-        exec just "{{target}}" {{args}}
+        exec just "{% raw %}{{target}}{% endraw %}" {% raw %}{{args}}{% endraw %}
     elif command -v devbox >/dev/null 2>&1; then
-        exec devbox run -- just "{{target}}" {{args}}
+        exec devbox run -- just "{% raw %}{{target}}{% endraw %}" {% raw %}{{args}}{% endraw %}
     else
         log_error "devbox not found in PATH."
         log_warn "Running doctor to diagnose environment issues..."
@@ -81,7 +81,7 @@ quality:
 
 # Search internal-docs for a keyword.
 doc-search query:
-    @just _devbox doc-search_impl "{{query}}"
+    @just _devbox doc-search_impl "{% raw %}{{query}}{% endraw %}"
 
 # List available tasks (this file + Nx targets).
 tasks:
@@ -143,7 +143,7 @@ setup:
 bootstrap_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     # Install dependencies synchronously so eslint/prettier are available
     # in node_modules/.bin before any quality checks run.
     if [ ! -d node_modules/ ]; then
@@ -197,7 +197,7 @@ bootstrap_impl:
 prime_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     log_start "Updating repository"
     git fetch || log_warn "git fetch failed (check remote connectivity)"
 
@@ -290,7 +290,7 @@ doctor_impl:
 clean_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     rm -rf .next out dist .nx/cache
     log_end "Build artifacts removed"
 
@@ -322,7 +322,7 @@ release_impl:
 deploy_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     log_warn "No deploy target configured for pnpm monorepo — wire per environment in CI/CD."
     exit 1
 
@@ -350,7 +350,7 @@ test-coverage_impl:
 clean-hard_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     rm -rf .next out dist .nx/cache node_modules
     log_end "Hard clean: removed build artifacts and node_modules"
 
@@ -370,7 +370,7 @@ nx-clear-cache_impl:
 quality_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     just lint_impl
     just test_impl
     just typecheck_impl
@@ -380,10 +380,10 @@ doc-search_impl query:
     #!/usr/bin/env bash
     set -euo pipefail
     if command -v qmd >/dev/null 2>&1; then
-        qmd search "{{query}}" | head -20
+        qmd search "{% raw %}{{query}}{% endraw %}" | head -20
     else
         echo "qmd not found - falling back to ripgrep..."
-        rg --type md "{{query}}" docs/ internal-docs/ memory/ || true
+        rg --type md "{% raw %}{{query}}{% endraw %}" docs/ internal-docs/ memory/ || true
     fi
 
 [private]
@@ -410,7 +410,7 @@ task-ready_impl:
 task-start_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     if command -v tkr >/dev/null 2>&1; then
         task_id=$(tkr ready | head -1 | cut -d' ' -f1)
         if [ -n "$task_id" ]; then
@@ -427,7 +427,7 @@ task-start_impl:
 setup_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     just bootstrap_impl
     # Configure versioned git hooks (submodule-integrity pre-commit check).
     # scripts/hooks/pre-commit prevents submodules from being tracked as

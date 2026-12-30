@@ -4,7 +4,7 @@
     "commit": "293d6abedf0478e681a4dfcfcb35b30fc796a32f"
   },
 {% endif %}
-  "name": "{{ project_name | default('rust-cli-app') }}",
+  "name": "{{ package_name | default('rust-cli-app') }}",
   "version": "0.1.0",
   "description": "{{ description | default('A Rust CLI application') }}",
   "packages": {
@@ -48,10 +48,10 @@
     "RUST_LOG": "{{ rust_log_level | default('info') }}",
     "RUST_BACKTRACE": "{{ rust_backtrace | default('1') }}"
     {%- if include_postgres -%},
-    "DATABASE_URL": "postgresql://localhost/{{ project_name | default('rust-cli-app') }}"
+    "DATABASE_URL": "postgresql://localhost/{{ package_name | default('rust-cli-app') }}"
     {%- endif -%}
     {%- if include_sqlite -%},
-    "DATABASE_URL": "sqlite:./{{ project_name | default('rust-cli-app') }}.db"
+    "DATABASE_URL": "sqlite:./{{ package_name | default('rust-cli-app') }}.db"
     {%- endif -%}
     {%- if include_redis -%},
     "REDIS_URL": "redis://localhost:6379"

@@ -21,8 +21,8 @@ Scaffolds a production-ready Kotlin CLI application with modern tooling and best
 ```bash
 # Create an answers file
 cat > copier-answers.yml <<EOF
-project_name: my-tool
-project_slug: my-tool
+package_name: my-tool
+package_slug: my-tool
 description: "A useful CLI tool"
 kotlin_version: "1.9.22"
 group_id: "com.example"
@@ -72,8 +72,8 @@ just doctor
 
 ## Template Variables
 
-- `project_name`: Human-readable project name
-- `project_slug`: Kebab-case identifier (default: lowercased project_name)
+- `package_name`: Human-readable project name
+- `package_slug`: Kebab-case identifier (default: lowercased package_name)
 - `description`: Short project description
 - `kotlin_version`: Kotlin version (default: "1.9.22")
 - `group_id`: Maven group ID (default: "com.example")

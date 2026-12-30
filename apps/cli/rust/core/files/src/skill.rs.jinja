@@ -32,13 +32,13 @@ pub fn handle_skill_command(cmd: &Commands) -> Result<()> {
 /// Handle skill generation
 fn handle_generate(output: Option<&PathBuf>) -> Result<()> {
     let config = SkillConfig::new(
-        "{{ project_name }}".to_string(),
-        "{{ project_slug }}".to_string(),
+        "{{ package_name }}".to_string(),
+        "{{ package_slug }}".to_string(),
         "{{ description }}".to_string(),
         vec![
-            "{{ project_slug }} file1.txt".to_string(),
-            "{{ project_slug }} --format toon file1.txt".to_string(),
-            "{{ project_slug }} --session-context".to_string(),
+            "{{ package_slug }} file1.txt".to_string(),
+            "{{ package_slug }} --format toon file1.txt".to_string(),
+            "{{ package_slug }} --session-context".to_string(),
         ],
     );
 
@@ -67,12 +67,12 @@ fn handle_check() -> Result<()> {
         }
         crate::internal::skill::ValidationResult::Stale { reason } => {
             eprintln!("✗ Skill is stale: {}", reason);
-            eprintln!("Run: {{ project_slug }} skill generate --output SKILL.md");
+            eprintln!("Run: {{ package_slug }} skill generate --output SKILL.md");
             std::process::exit(1);
         }
         crate::internal::skill::ValidationResult::NotFound => {
             eprintln!("✗ Skill file not found: {}", skill_path);
-            eprintln!("Run: {{ project_slug }} skill generate --output SKILL.md");
+            eprintln!("Run: {{ package_slug }} skill generate --output SKILL.md");
             std::process::exit(1);
         }
         crate::internal::skill::ValidationResult::Error(err) => {

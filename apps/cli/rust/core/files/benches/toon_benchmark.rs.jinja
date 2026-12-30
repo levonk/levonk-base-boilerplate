@@ -4,7 +4,7 @@
 //! to validate the ~40% token savings claim and measure encoding overhead.
 
 use criterion::{black_box, criterion_group, criterion_main, Criterion, BenchmarkId};
-use {{ project_slug }}::internal::toon::{ToonValue, to_string};
+use {{ package_slug }}::internal::toon::{ToonValue, to_string};
 use std::collections::BTreeMap;
 
 fn create_test_object(size: usize) -> ToonValue {

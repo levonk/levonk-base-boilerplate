@@ -1,6 +1,6 @@
 # Structured Error Usage Guide
 
-This guide shows how to use the structured error system in {{ project_slug }} CLI commands.
+This guide shows how to use the structured error system in {{ package_slug }} CLI commands.
 
 ## Overview
 
@@ -32,7 +32,7 @@ let error_with_context = error.with_context("Command: create");
 
 ```rust
 // Create a suggestion generator
-let generator = SuggestionGenerator::new("{{ project_slug }}")
+let generator = SuggestionGenerator::new("{{ package_slug }}")
     .with_command("create");
 
 // Create context for the error
@@ -81,7 +81,7 @@ match validator.validate(&provided_flags) {
 use crate::internal::errors::ErrorTranslator;
 
 // Create a translator
-let translator = ErrorTranslator::new("{{ project_slug }}");
+let translator = ErrorTranslator::new("{{ package_slug }}");
 
 // Translate a raw error from a dependency
 let raw_error = "Connection refused: could not connect to server";
@@ -142,7 +142,7 @@ pub fn execute_create(args: &CreateArgs, output_handler: &OutputHandler) -> Resu
     match validator.validate(&provided_flags) {
         ValidationResult::Ok => {}
         ValidationResult::Error(error) => {
-            let generator = SuggestionGenerator::new("{{ project_slug }}").with_command("create");
+            let generator = SuggestionGenerator::new("{{ package_slug }}").with_command("create");
             let context = SuggestionContext::new()
                 .with_missing_flag("--title")
                 .with_optional_flags(vec!["--body".to_string()]);
@@ -162,12 +162,12 @@ pub fn execute_create(args: &CreateArgs, output_handler: &OutputHandler) -> Resu
         }
         Err(e) => {
             // Step 3: Translate and format the error
-            let translator = ErrorTranslator::new("{{ project_slug }}");
+            let translator = ErrorTranslator::new("{{ package_slug }}");
             let raw_error = e.to_string();
             let structured_error = translator.translate(&raw_error);
 
             // Step 4: Generate suggestions
-            let generator = SuggestionGenerator::new("{{ project_slug }}").with_command("create");
+            let generator = SuggestionGenerator::new("{{ package_slug }}").with_command("create");
             let context = SuggestionContext::new();
             let suggestions = generator.generate(&structured_error.code.parse().unwrap(), &context);
 
@@ -220,7 +220,7 @@ cargo test internal::errors
 ### TOON Format (Agent Mode)
 ```
 error[1]{code,message}: "MISSING_REQUIRED_FLAG","--title is required"
-help[1]: "{{ project_slug }} create --title \"...\""
+help[1]: "{{ package_slug }} create --title \"...\""
 ```
 
 ### JSON Format
@@ -230,7 +230,7 @@ help[1]: "{{ project_slug }} create --title \"...\""
     "code": "MISSING_REQUIRED_FLAG",
     "message": "--title is required"
   },
-  "help": ["{{ project_slug }} create --title \"...\""]
+  "help": ["{{ package_slug }} create --title \"...\""]
 }
 ```
 
@@ -238,5 +238,5 @@ help[1]: "{{ project_slug }} create --title \"...\""
 ```
 Error: --title is required
 
-Suggestion: {{ project_slug }} create --title "..."
+Suggestion: {{ package_slug }} create --title "..."
 ```

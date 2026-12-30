@@ -1,12 +1,12 @@
-# Environment configuration for {{ project_name }}
+# Environment configuration for {{ package_name }}
 # This file is loaded by direnv when entering the directory
 
 # Exit on any error
 set -euo pipefail
 
 # Project information
-export PROJECT_NAME="{{ project_name }}"
-export PROJECT_SLUG="{{ project_slug }}"
+export PROJECT_NAME="{{ package_name }}"
+export PROJECT_SLUG="{{ package_slug }}"
 export PROJECT_DESCRIPTION="{{ project_description }}"
 export APP_NAME="{{ app_name }}"
 export APP_IMAGE="{{ app_image }}"
@@ -26,7 +26,7 @@ export LICENSE="{{ license }}"
 export KUBECONFIG="${HOME}/.kube/config"
 export KUBECONFIG_DIR="${HOME}/.kube"
 export KUBECONFIG_CONTEXT="${KUBECONFIG_CONTEXT:-docker-desktop}"
-export KUBECONFIG_NAMESPACE="${KUBECONFIG_NAMESPACE:-{{ project_name }}-dev}"
+export KUBECONFIG_NAMESPACE="${KUBECONFIG_NAMESPACE:-{{ package_name }}-dev}"
 
 # Helm configuration
 export HELM_CACHE_HOME="${HOME}/.cache/helm"
@@ -72,17 +72,17 @@ fi
 # Environment-specific configuration
 case "${ENVIRONMENT:-dev}" in
     dev)
-        export KUBECONFIG_NAMESPACE="{{ project_name }}-dev"
+        export KUBECONFIG_NAMESPACE="{{ package_name }}-dev"
         export LOG_LEVEL="debug"
         export DEBUG_MODE="true"
         ;;
     staging)
-        export KUBECONFIG_NAMESPACE="{{ project_name }}-staging"
+        export KUBECONFIG_NAMESPACE="{{ package_name }}-staging"
         export LOG_LEVEL="info"
         export DEBUG_MODE="false"
         ;;
     prod)
-        export KUBECONFIG_NAMESPACE="{{ project_name }}-prod"
+        export KUBECONFIG_NAMESPACE="{{ package_name }}-prod"
         export LOG_LEVEL="warn"
         export DEBUG_MODE="false"
         ;;
@@ -124,9 +124,9 @@ alias ht="helm template"
 alias hp="helm package"
 
 # Kustomize aliases
-alias kbd="kustomize build deploy/apps/{{ project_slug }}/overlays/dev"
-alias kbs="kustomize build deploy/apps/{{ project_slug }}/overlays/staging"
-alias kbp="kustomize build deploy/apps/{{ project_slug }}/overlays/prod"
+alias kbd="kustomize build deploy/apps/{{ package_slug }}/overlays/dev"
+alias kbs="kustomize build deploy/apps/{{ package_slug }}/overlays/staging"
+alias kbp="kustomize build deploy/apps/{{ package_slug }}/overlays/prod"
 
 # ArgoCD aliases
 alias argo="argocd"
@@ -159,15 +159,15 @@ kpf() {
 # Validation functions
 validate_k8s() {
     echo "Validating Kubernetes manifests..."
-    kubeval --strict deploy/apps/{{ project_slug }}/base/kustomization.yaml
-    kubeconform --strict deploy/apps/{{ project_slug }}/base/kustomization.yaml
-    kube-score score deploy/apps/{{ project_slug }}/base/kustomization.yaml
+    kubeval --strict deploy/apps/{{ package_slug }}/base/kustomization.yaml
+    kubeconform --strict deploy/apps/{{ package_slug }}/base/kustomization.yaml
+    kube-score score deploy/apps/{{ package_slug }}/base/kustomization.yaml
 }
 
 validate_helm() {
     echo "Validating Helm chart..."
-    helm lint deploy/charts/{{ project_slug }}/
-    helm template {{ project_name }}-test deploy/charts/{{ project_slug }}/ --dry-run --validate
+    helm lint deploy/charts/{{ package_slug }}/
+    helm template {{ package_name }}-test deploy/charts/{{ package_slug }}/ --dry-run --validate
 }
 
 validate_all() {
@@ -187,7 +187,7 @@ dev_setup() {
 
 dev_deploy() {
     echo "Deploying to development environment..."
-    kubectl apply -k deploy/apps/{{ project_slug }}/overlays/dev
+    kubectl apply -k deploy/apps/{{ package_slug }}/overlays/dev
     echo "Development deployment complete!"
 }
 
@@ -199,8 +199,8 @@ dev_status() {
 }
 
 # Welcome message
-echo "🚀 {{ project_name }} environment loaded"
-echo "📋 Project: {{ project_name }}"
+echo "🚀 {{ package_name }} environment loaded"
+echo "📋 Project: {{ package_name }}"
 echo "👤 Author: {{ author_name }} ({{ author_email }})"
 echo "🔧 Environment: ${ENVIRONMENT:-dev}"
 echo "🌐 Namespace: ${KUBECONFIG_NAMESPACE}"

@@ -9,7 +9,7 @@ use std::time::Duration;
 /// # Content-First Behavior
 ///
 /// Running the CLI with no arguments shows the most relevant live content instead of a usage manual:
-///   {{ project_slug }}  # Shows state summary and contextual suggestions
+///   {{ package_slug }}  # Shows state summary and contextual suggestions
 ///
 /// This enables agents to see actual state immediately and act without a second call.
 /// Detailed help remains available via the --help flag.
@@ -18,53 +18,53 @@ use std::time::Duration;
 ///
 {% if include_http_server -%}
 /// Start HTTP server:
-///   {{ project_slug }} serve
-///   {{ project_slug }} serve --port 3000
+///   {{ package_slug }} serve
+///   {{ package_slug }} serve --port 3000
 ///
 {% endif -%}
 /// Process files:
-///   {{ project_slug }} file1.txt file2.txt
+///   {{ package_slug }} file1.txt file2.txt
 ///
 /// Use glob patterns:
-///   {{ project_slug }} "**/*.txt"
+///   {{ package_slug }} "**/*.txt"
 ///
 /// Read from stdin:
-///   {{ project_slug }} -
+///   {{ package_slug }} -
 ///
 /// Manage configuration:
-///   {{ project_slug }} config --show
-///   {{ project_slug }} config --validate
+///   {{ package_slug }} config --show
+///   {{ package_slug }} config --validate
 ///
 /// Manage daemon:
-///   {{ project_slug }} daemon --start
-///   {{ project_slug }} daemon --list-jobs running
+///   {{ package_slug }} daemon --start
+///   {{ package_slug }} daemon --list-jobs running
 ///
 /// Generate completions:
-///   {{ project_slug }} completion bash
+///   {{ package_slug }} completion bash
 ///
 /// Run diagnostics:
-///   {{ project_slug }} doctor --all
+///   {{ package_slug }} doctor --all
 ///
 {% if include_http_server -%}
 /// Start HTTP server:
-///   {{ project_slug }} serve
-///   {{ project_slug }} serve --port 3000
+///   {{ package_slug }} serve
+///   {{ package_slug }} serve --port 3000
 ///
 {% endif -%}
 /// # Mode Selection
 ///
 /// The CLI automatically detects the execution mode (agent vs human) based on:
 /// - Explicit flags (--human, --interactive)
-/// - Environment variables ({{ project_slug | upper | replace('-', '_') }}_MODE)
+/// - Environment variables ({{ package_slug | upper | replace('-', '_') }}_MODE)
 /// - Config file settings
 /// - Auto-detection (TTY presence, agent session detection)
 ///
 /// Force human mode:
-///   {{ project_slug }} --human file1.txt
-///   {{ project_slug }} --interactive file1.txt
+///   {{ package_slug }} --human file1.txt
+///   {{ package_slug }} --interactive file1.txt
 ///
 /// Force agent mode via environment:
-///   {{ project_slug | upper | replace('-', '_') }}_MODE=agent {{ project_slug }} file1.txt
+///   {{ package_slug | upper | replace('-', '_') }}_MODE=agent {{ package_slug }} file1.txt
 ///
 /// # Prompt Behavior
 ///
@@ -75,8 +75,8 @@ use std::time::Duration;
 /// - --dry-run: Suppresses destructive confirmation prompts (preview only)
 ///
 /// Force bypass of confirmation prompts:
-///   {{ project_slug }} --force file1.txt
-///   {{ project_slug }} --force --interactive file1.txt
+///   {{ package_slug }} --force file1.txt
+///   {{ package_slug }} --force --interactive file1.txt
 ///
 /// # Output Format
 ///
@@ -90,12 +90,12 @@ use std::time::Duration;
 /// - Human mode defaults to human-readable output
 ///
 /// Override format:
-///   {{ project_slug }} --format toon file1.txt
-///   {{ project_slug }} --format json file1.txt
-///   {{ project_slug }} --format human file1.txt
+///   {{ package_slug }} --format toon file1.txt
+///   {{ package_slug }} --format json file1.txt
+///   {{ package_slug }} --format human file1.txt
 ///
 /// Quick TOON output:
-///   {{ project_slug }} --toon file1.txt
+///   {{ package_slug }} --toon file1.txt
 ///
 /// # Content Truncation
 ///
@@ -103,7 +103,7 @@ use std::time::Duration;
 /// Default truncation limit is 1000 characters (configurable via truncation_limit in config file).
 ///
 /// Show full content without truncation:
-///   {{ project_slug }} --full file1.txt
+///   {{ package_slug }} --full file1.txt
 ///
 /// Truncation metadata includes:
 /// - Original content size
@@ -129,8 +129,8 @@ use std::time::Duration;
 /// - Presence: Tool availability in PATH and version
 ///
 /// Get session context:
-///   {{ project_slug }} --session-context
-///   {{ project_slug }} session context
+///   {{ package_slug }} --session-context
+///   {{ package_slug }} session context
 ///
 /// Session context is output in compact TOON format for token efficiency.
 ///
@@ -142,12 +142,12 @@ use std::time::Duration;
 /// - Command paths are resolved to absolute paths when in PATH
 ///
 /// Install hooks for Claude Code:
-///   {{ project_slug }} --install-agent-hooks claude
-///   {{ project_slug }} session install-hooks claude
+///   {{ package_slug }} --install-agent-hooks claude
+///   {{ package_slug }} session install-hooks claude
 ///
 /// Install hooks for Codex:
-///   {{ project_slug }} --install-agent-hooks codex
-///   {{ project_slug }} session install-hooks codex
+///   {{ package_slug }} --install-agent-hooks codex
+///   {{ package_slug }} session install-hooks codex
 ///
 /// # Agent Skill
 ///
@@ -158,7 +158,7 @@ use std::time::Duration;
 /// - Skill includes trigger-shaped frontmatter for agent discovery
 ///
 /// Generate skill:
-///   {{ project_slug }} skill generate --output SKILL.md
+///   {{ package_slug }} skill generate --output SKILL.md
 ///
 /// # Contextual Suggestions
 ///
@@ -172,7 +172,7 @@ use std::time::Duration;
 /// This enables agents to discover CLI capabilities without additional documentation calls.
 ///
 /// Check skill freshness:
-///   {{ project_slug }} skill check
+///   {{ package_slug }} skill check
 ///
 /// **Note**: You only need to use **one** integration method:
 /// - Use **agent hooks** for session context and lifecycle integration
@@ -227,19 +227,19 @@ use std::time::Duration;
 /// - Non-zero exit codes are reserved for situations where the intent cannot be satisfied
 ///
 /// Idempotent behavior examples:
-///   {{ project_slug }} --install  # Already installed: "Completions already installed at /path/to/completion"
-///   {{ project_slug }} --uninstall  # Already uninstalled: "Completions already uninstalled (file not found)"
+///   {{ package_slug }} --install  # Already installed: "Completions already installed at /path/to/completion"
+///   {{ package_slug }} --uninstall  # Already uninstalled: "Completions already uninstalled (file not found)"
 ///
 /// This enables agents to safely repeat operations without causing errors when the desired state is already achieved.
 #[derive(Parser)]
-#[command(name = "{{ project_slug }}", version, about = "{{ description }}", long_about = None)]
+#[command(name = "{{ package_slug }}", version, about = "{{ description }}", long_about = None)]
 pub struct Cli {
     /// Input files or glob patterns. Use "-" for stdin.
     #[arg(value_name = "INPUTS")]
     pub inputs: Vec<String>,
 
     /// Override config file
-    #[arg(long, env = "{{ project_slug | upper | replace('-', '_') }}_CONFIG")]
+    #[arg(long, env = "{{ package_slug | upper | replace('-', '_') }}_CONFIG")]
     pub config: Option<PathBuf>,
 
     /// Output as JSON
@@ -356,13 +356,13 @@ pub enum Commands {
     /// # Examples
     ///
     /// Show current configuration:
-    ///   {{ project_slug }} config --show
+    ///   {{ package_slug }} config --show
     ///
     /// Reset to defaults:
-    ///   {{ project_slug }} config --reset
+    ///   {{ package_slug }} config --reset
     ///
     /// Validate configuration:
-    ///   {{ project_slug }} config --validate
+    ///   {{ package_slug }} config --validate
     Config {
         /// Show current configuration
         #[arg(long, help = "Display current configuration settings")]
@@ -382,13 +382,13 @@ pub enum Commands {
     /// # Examples
     ///
     /// Start daemon:
-    ///   {{ project_slug }} daemon --start
+    ///   {{ package_slug }} daemon --start
     ///
     /// List running jobs:
-    ///   {{ project_slug }} daemon --list-jobs running
+    ///   {{ package_slug }} daemon --list-jobs running
     ///
     /// Cancel a job:
-    ///   {{ project_slug }} daemon --cancel-job <job-id>
+    ///   {{ package_slug }} daemon --cancel-job <job-id>
     Daemon {
         /// Start daemon in background
         #[arg(long, help = "Start daemon process in background")]
@@ -420,10 +420,10 @@ pub enum Commands {
     /// # Examples
     ///
     /// Generate bash completions:
-    ///   {{ project_slug }} completion bash > ~/.local/share/bash-completion/completions/{{ project_slug }}
+    ///   {{ package_slug }} completion bash > ~/.local/share/bash-completion/completions/{{ package_slug }}
     ///
     /// Generate zsh completions:
-    ///   {{ project_slug }} completion zsh > ~/.local/share/zsh/site-functions/_{{ project_slug }}
+    ///   {{ package_slug }} completion zsh > ~/.local/share/zsh/site-functions/_{{ package_slug }}
     Completion {
         /// Shell type (bash, zsh, fish, elvish, powershell)
         #[arg(value_name = "SHELL", help = "Shell type for completion script")]
@@ -435,10 +435,10 @@ pub enum Commands {
     /// # Examples
     ///
     /// Run all diagnostics:
-    ///   {{ project_slug }} doctor --all
+    ///   {{ package_slug }} doctor --all
     ///
     /// Check specific components:
-    ///   {{ project_slug }} doctor --config --terminal
+    ///   {{ package_slug }} doctor --config --terminal
     Doctor {
         /// Run all diagnostic checks
         #[arg(long, help = "Run all diagnostic checks")]
@@ -462,10 +462,10 @@ pub enum Commands {
     /// # Examples
     ///
     /// Export to JSON:
-    ///   {{ project_slug }} export --format json --output data.json
+    ///   {{ package_slug }} export --format json --output data.json
     ///
     /// Export to CSV:
-    ///   {{ project_slug }} export --format csv --output data.csv
+    ///   {{ package_slug }} export --format csv --output data.csv
     Export {
         /// Export format (json, csv, yaml)
         #[arg(long, value_name = "FORMAT", help = "Export format (json, csv, yaml)")]
@@ -489,13 +489,13 @@ pub enum Commands {
     /// # Examples
     ///
     /// Get session context:
-    ///   {{ project_slug }} session context
+    ///   {{ package_slug }} session context
     ///
     /// Install agent hooks:
-    ///   {{ project_slug }} session install-hooks claude
+    ///   {{ package_slug }} session install-hooks claude
     ///
     /// Install hooks for specific platform:
-    ///   {{ project_slug }} session install-hooks codex
+    ///   {{ package_slug }} session install-hooks codex
     Session {
         /// Get session context in compact TOON format
         #[arg(long, help = "Output session context in compact TOON format")]
@@ -515,10 +515,10 @@ pub enum Commands {
     /// # Examples
     ///
     /// Analyze data:
-    ///   {{ project_slug }} process --input data.json --operation analyze
+    ///   {{ package_slug }} process --input data.json --operation analyze
     ///
     /// Filter data:
-    ///   {{ project_slug }} process --input data.json --operation filter --filter-config '{"record_type": "test"}'
+    ///   {{ package_slug }} process --input data.json --operation filter --filter-config '{"record_type": "test"}'
     Process {
         /// Input data file path
         #[arg(long, value_name = "PATH", help = "Input data file path")]
@@ -542,10 +542,10 @@ pub enum Commands {
     /// # Examples
     ///
     /// Generate skill:
-    ///   {{ project_slug }} skill generate --output SKILL.md
+    ///   {{ package_slug }} skill generate --output SKILL.md
     ///
     /// Check skill freshness:
-    ///   {{ project_slug }} skill check
+    ///   {{ package_slug }} skill check
     Skill {
         /// Generate SKILL.md content
         #[arg(long, help = "Generate SKILL.md content")]
@@ -566,13 +566,13 @@ pub enum Commands {
     /// # Examples
     ///
     /// Start server on default port:
-    ///   {{ project_slug }} serve
+    ///   {{ package_slug }} serve
     ///
     /// Start server on custom port:
-    ///   {{ project_slug }} serve --port 3000
+    ///   {{ package_slug }} serve --port 3000
     ///
     /// Start server on specific host:
-    ///   {{ project_slug }} serve --host 127.0.0.1
+    ///   {{ package_slug }} serve --host 127.0.0.1
     Serve {
         /// Port to listen on
         #[arg(long, value_name = "PORT", help = "Port to listen on")]

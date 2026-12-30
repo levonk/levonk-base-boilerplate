@@ -1,7 +1,7 @@
 # vim: set ft=python :
 from typer.testing import CliRunner
-from {{ project_slug }}.__main__ import app
-from {{ project_slug }}.health import HealthChecker, perform_health_check
+from {{ package_slug }}.__main__ import app
+from {{ package_slug }}.health import HealthChecker, perform_health_check
 import pytest
 
 runner = CliRunner()

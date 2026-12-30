@@ -1,5 +1,5 @@
 # vim: set ft=python :
-from {{ project_slug }}.mode import (
+from {{ package_slug }}.mode import (
     Mode, DetectionMethod, is_tty, detect_agent_session,
     detect_agent_parent_process, auto_detect_mode, get_mode_from_env,
     get_mode_from_config, determine_mode, is_agent_mode, is_human_mode
@@ -63,7 +63,7 @@ def test_auto_detect_mode():
 
 def test_get_mode_from_env():
     """Test getting mode from environment variable."""
-    env_var = "{{ project_slug|upper|replace('-', '_') }}_MODE"
+    env_var = "{{ package_slug|upper|replace('-', '_') }}_MODE"
     original = os.environ.get(env_var)
     try:
         os.environ[env_var] = "agent"
@@ -78,7 +78,7 @@ def test_get_mode_from_env():
 
 def test_get_mode_from_env_human():
     """Test getting human mode from environment variable."""
-    env_var = "{{ project_slug|upper|replace('-', '_') }}_MODE"
+    env_var = "{{ package_slug|upper|replace('-', '_') }}_MODE"
     original = os.environ.get(env_var)
     try:
         os.environ[env_var] = "human"
@@ -93,7 +93,7 @@ def test_get_mode_from_env_human():
 
 def test_get_mode_from_env_invalid():
     """Test getting mode from environment variable with invalid value."""
-    env_var = "{{ project_slug|upper|replace('-', '_') }}_MODE"
+    env_var = "{{ package_slug|upper|replace('-', '_') }}_MODE"
     original = os.environ.get(env_var)
     try:
         os.environ[env_var] = "invalid"
@@ -108,7 +108,7 @@ def test_get_mode_from_env_invalid():
 
 def test_get_mode_from_env_not_set():
     """Test getting mode from environment variable when not set."""
-    env_var = "{{ project_slug|upper|replace('-', '_') }}_MODE"
+    env_var = "{{ package_slug|upper|replace('-', '_') }}_MODE"
     original = os.environ.get(env_var)
     try:
         os.environ.pop(env_var, None)
@@ -152,7 +152,7 @@ def test_determine_mode_cli_flag():
 
 def test_determine_mode_env_var():
     """Test mode determination with environment variable."""
-    env_var = "{{ project_slug|upper|replace('-', '_') }}_MODE"
+    env_var = "{{ package_slug|upper|replace('-', '_') }}_MODE"
     original = os.environ.get(env_var)
     try:
         os.environ[env_var] = "human"
@@ -182,7 +182,7 @@ def test_determine_mode_auto_detect():
 
 def test_determine_mode_precedence():
     """Test mode determination precedence chain."""
-    env_var = "{{ project_slug|upper|replace('-', '_') }}_MODE"
+    env_var = "{{ package_slug|upper|replace('-', '_') }}_MODE"
     original = os.environ.get(env_var)
     try:
         os.environ[env_var] = "human"

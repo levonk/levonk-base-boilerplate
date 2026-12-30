@@ -236,7 +236,7 @@ func TestDefaultConfigTemplate(t *testing.T) {
 	}
 
 	// Test that template contains project name placeholder
-	if !strings.Contains(templateContent, "{{ project_name }}") {
+	if !strings.Contains(templateContent, "{{ package_name }}") {
 		t.Errorf("Default config template missing project name placeholder")
 	}
 
@@ -324,7 +324,7 @@ func TestCreateDefaultConfig(t *testing.T) {
 func TestGetLocalProjectConfigPath(t *testing.T) {
 	// Test finding local config in current directory
 	tempDir := t.TempDir()
-	configDir := filepath.Join(tempDir, ".config", "{{ project_slug }}")
+	configDir := filepath.Join(tempDir, ".config", "{{ package_slug }}")
 	if err := os.MkdirAll(configDir, 0755); err != nil {
 		t.Fatalf("Failed to create config directory: %v", err)
 	}
@@ -357,7 +357,7 @@ func TestGetSystemConfigPath(t *testing.T) {
 	if err != nil {
 		t.Fatalf("GetSystemConfigPath failed: %v", err)
 	}
-	expected := filepath.Join("/etc", "{{ project_slug }}", "config.yaml")
+	expected := filepath.Join("/etc", "{{ package_slug }}", "config.yaml")
 	if path != expected {
 		t.Errorf("GetSystemConfigPath returned %s, expected %s", path, expected)
 	}
@@ -375,7 +375,7 @@ func TestGetConfigPrecedence(t *testing.T) {
 
 	// Test with system config
 	tempDir := t.TempDir()
-	systemConfigDir := filepath.Join(tempDir, "etc", "{{ project_slug }}")
+	systemConfigDir := filepath.Join(tempDir, "etc", "{{ package_slug }}")
 	if err := os.MkdirAll(systemConfigDir, 0755); err != nil {
 		t.Fatalf("Failed to create system config directory: %v", err)
 	}

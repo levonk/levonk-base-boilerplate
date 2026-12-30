@@ -1,4 +1,4 @@
-# {{ project_name }}
+# {{ package_name }}
 
 {{ description }}
 
@@ -25,7 +25,7 @@ just dev
 Preview changes without executing them:
 
 ```bash
-{{ project_slug }} --dry-run input.txt
+{{ package_slug }} --dry-run input.txt
 ```
 
 Dry run mode shows what would happen without making any changes. Output includes:
@@ -56,7 +56,7 @@ When a destructive operation is detected, you'll see:
 Use the `--force` flag to bypass confirmation prompts:
 
 ```bash
-{{ project_slug }} --force delete important_file.txt
+{{ package_slug }} --force delete important_file.txt
 ```
 
 **Note:** Use `--force` with caution, especially in automation scripts.
@@ -66,7 +66,7 @@ Use the `--force` flag to bypass confirmation prompts:
 Dry run mode automatically bypasses confirmation prompts since no changes are made:
 
 ```bash
-{{ project_slug }} --dry-run delete important_file.txt
+{{ package_slug }} --dry-run delete important_file.txt
 ```
 
 ### Output Formats and Field Selection
@@ -85,12 +85,12 @@ Format selection is automatic based on mode:
 
 ```bash
 # Override format
-{{ project_slug }} --format toon input.txt
-{{ project_slug }} --format json input.txt
-{{ project_slug }} --format human input.txt
+{{ package_slug }} --format toon input.txt
+{{ package_slug }} --format json input.txt
+{{ package_slug }} --format human input.txt
 
 # Quick TOON output
-{{ project_slug }} --toon input.txt
+{{ package_slug }} --toon input.txt
 ```
 
 #### Field Selection
@@ -99,10 +99,10 @@ In agent mode, the CLI uses minimal default schemas to reduce token consumption.
 
 ```bash
 # Select specific fields (comma-separated)
-{{ project_slug }} --fields id,name,status input.txt
+{{ package_slug }} --fields id,name,status input.txt
 
 # Combine with format selection
-{{ project_slug }} --format toon --fields id,name input.txt
+{{ package_slug }} --format toon --fields id,name input.txt
 ```
 
 Default schemas include 3-4 essential fields (identifier, title, status) while excluding long-form content (descriptions, bodies) from list views. Use `--fields` to request additional fields when needed.
@@ -117,10 +117,10 @@ You can view the man page in two ways:
 
 ```bash
 # Using the --man flag
-{{ project_slug }} --man
+{{ package_slug }} --man
 
 # Using the system man command (after installation)
-man {{ project_slug }}
+man {{ package_slug }}
 ```
 
 #### Installing Man Pages
@@ -128,10 +128,10 @@ man {{ project_slug }}
 Man pages are automatically installed when you run the install command:
 
 ```bash
-{{ project_slug }} --install
+{{ package_slug }} --install
 ```
 
-This installs the man page to `~/.local/share/man/man1/{{ project_slug }}.1` (or `$XDG_DATA_HOME/man/man1/` if set).
+This installs the man page to `~/.local/share/man/man1/{{ package_slug }}.1` (or `$XDG_DATA_HOME/man/man1/` if set).
 
 #### Generating Man Pages
 
@@ -174,10 +174,10 @@ The man page includes the following sections:
 The CLI supports multiple configuration sources with the following precedence (highest to lowest):
 
 1. Command-line arguments
-2. Environment variables (`{{ PROJECT_SLUG }}_*`)
-3. Local config (`.config/{{ project_slug }}/config.toml`)
-4. User config (`~/.config/myorg/{{ project_slug }}/config.toml`)
-5. System config (`/etc/{{ project_slug }}/config.toml`)
+2. Environment variables (`{{ package_slug | upper | replace('-', '_') }}_*`)
+3. Local config (`.config/{{ package_slug }}/config.toml`)
+4. User config (`~/.config/myorg/{{ package_slug }}/config.toml`)
+5. System config (`/etc/{{ package_slug }}/config.toml`)
 6. Default values
 
 ### AXI (Agent eXperience Interface) Configuration
@@ -209,13 +209,13 @@ The CLI supports field selection to reduce output size in agent mode. Use the `-
 
 ```bash
 # Default output (minimal schema: id, title, status)
-{{ project_slug }} list-items
+{{ package_slug }} list-items
 
 # Select specific fields
-{{ project_slug }} list-items --fields id,title,created_at
+{{ package_slug }} list-items --fields id,title,created_at
 
 # Select all available fields
-{{ project_slug }} list-items --fields id,title,status,created_at,updated_at,body
+{{ package_slug }} list-items --fields id,title,status,created_at,updated_at,body
 ```
 
 **Available fields vary by command.** Use `--fields` with an invalid field name to see available fields for the current command.
@@ -291,7 +291,7 @@ The CLI uses structured error formatting to provide consistent, machine-readable
 **TOON Format (Agent Mode)**
 ```
 error[1]{code,message}: "MISSING_REQUIRED_FLAG","--title is required"
-help[1]: "{{ project_slug }} create --title \"...\""
+help[1]: "{{ package_slug }} create --title \"...\""
 ```
 
 **JSON Format**
@@ -301,7 +301,7 @@ help[1]: "{{ project_slug }} create --title \"...\""
     "code": "MISSING_REQUIRED_FLAG",
     "message": "--title is required"
   },
-  "help": ["{{ project_slug }} create --title \"...\""]
+  "help": ["{{ package_slug }} create --title \"...\""]
 }
 ```
 
@@ -309,7 +309,7 @@ help[1]: "{{ project_slug }} create --title \"...\""
 ```
 Error: --title is required
 
-Suggestion: {{ project_slug }} create --title "..."
+Suggestion: {{ package_slug }} create --title "..."
 ```
 
 ### Error Codes
@@ -418,11 +418,11 @@ The `--force` flag bypasses confirmation prompts in human mode:
 
 ```bash
 # Without --force (prompts for confirmation)
-{{ project_slug }} delete important_file.txt
+{{ package_slug }} delete important_file.txt
 # Output: ⚠️  This will delete file: important_file.txt [y/N]:
 
 # With --force (auto-confirms)
-{{ project_slug }} delete --force important_file.txt
+{{ package_slug }} delete --force important_file.txt
 # Output: Deleting file: important_file.txt
 ```
 
@@ -432,15 +432,15 @@ The `--force` flag bypasses confirmation prompts in human mode:
 
 **Agent Mode (fail immediately)**
 ```bash
-{{ project_slug }} create
+{{ package_slug }} create
 # Output: error[2]{code,message}: "MISSING_REQUIRED_FLAG","--title is required"
-#         help[1]: "{{ project_slug }} create --title \"...\""
+#         help[1]: "{{ package_slug }} create --title \"...\""
 # Exit code: 2
 ```
 
 **Human Mode (prompt for input)**
 ```bash
-{{ project_slug }} create
+{{ package_slug }} create
 # Output: Enter title: [prompt for input]
 ```
 
@@ -453,7 +453,7 @@ The CLI supports session hooks for ambient context injection in AI agents.
 Outputs compact session context in TOON format for agent consumption:
 
 ```bash
-{{ project_slug }} --session-context
+{{ package_slug }} --session-context
 ```
 
 **Output:**
@@ -471,7 +471,7 @@ session_id: "abc123"
 Registers session hooks for Claude Code and Codex:
 
 ```bash
-{{ project_slug }} --install-agent-hooks
+{{ package_slug }} --install-agent-hooks
 ```
 
 This command:
@@ -491,7 +491,7 @@ The CLI supports agent skill generation for discoverability via agentskills.io.
 Generates a SKILL.md file for agent discoverability:
 
 ```bash
-{{ project_slug }} --generate-skill > SKILL.md
+{{ package_slug }} --generate-skill > SKILL.md
 ```
 
 The generated skill:
@@ -505,7 +505,7 @@ The generated skill:
 Validates that the committed SKILL.md is not stale:
 
 ```bash
-{{ project_slug }} --check-skill
+{{ package_slug }} --check-skill
 ```
 
 This command is intended for CI/CD pipelines and fails if the skill content differs from the current CLI implementation.
@@ -519,7 +519,7 @@ You can integrate the CLI with AI agents using two methods:
 Install session hooks for automatic context injection:
 
 ```bash
-{{ project_slug }} --install-agent-hooks
+{{ package_slug }} --install-agent-hooks
 ```
 
 **Pros**: Automatic context injection, no manual configuration
@@ -530,7 +530,7 @@ Install session hooks for automatic context injection:
 Generate and publish SKILL.md for agent discoverability:
 
 ```bash
-{{ project_slug }} --generate-skill > SKILL.md
+{{ package_slug }} --generate-skill > SKILL.md
 ```
 
 **Pros**: No installation required, works with agentskills.io
@@ -557,8 +557,8 @@ Current State:
 - Repository: main branch
 
 Suggestions:
-- {{ project_slug }} list --toon
-- {{ project_slug }} create --title "..."
+- {{ package_slug }} list --toon
+- {{ package_slug }} create --title "..."
 ```
 
 **Detailed Help**
@@ -566,21 +566,21 @@ Suggestions:
 For detailed usage information, use the `--help` flag:
 
 ```bash
-{{ project_slug }} --help
+{{ package_slug }} --help
 ```
 
 **Example:**
 ```bash
 # Agent mode with default fields (minimal output)
-{{ project_slug }} --toon list-items
+{{ package_slug }} --toon list-items
 # Output: id,title,status for each item
 
 # Agent mode with custom fields
-{{ project_slug }} --toon list-items --fields id,title,created_at
+{{ package_slug }} --toon list-items --fields id,title,created_at
 # Output: id,title,created_at for each item
 
 # Human mode with JSON output
-{{ project_slug }} --json list-items
+{{ package_slug }} --json list-items
 # Output: All fields in JSON format
 ```
 

@@ -3,7 +3,7 @@ use predicates::prelude::*;
 
 #[test]
 fn test_cli_help_shows_subcommands() {
-    let mut cmd = Command::cargo_bin("{{ project_slug }}").unwrap();
+    let mut cmd = Command::cargo_bin("{{ package_slug }}").unwrap();
     cmd.arg("--help");
 
     cmd.assert()
@@ -16,7 +16,7 @@ fn test_cli_help_shows_subcommands() {
 
 #[test]
 fn test_config_subcommand_help() {
-    let mut cmd = Command::cargo_bin("{{ project_slug }}").unwrap();
+    let mut cmd = Command::cargo_bin("{{ package_slug }}").unwrap();
     cmd.args(["config", "--help"]);
 
     cmd.assert()
@@ -29,7 +29,7 @@ fn test_config_subcommand_help() {
 
 #[test]
 fn test_daemon_subcommand_help() {
-    let mut cmd = Command::cargo_bin("{{ project_slug }}").unwrap();
+    let mut cmd = Command::cargo_bin("{{ package_slug }}").unwrap();
     cmd.args(["daemon", "--help"]);
 
     cmd.assert()
@@ -45,7 +45,7 @@ fn test_daemon_subcommand_help() {
 
 #[test]
 fn test_completion_subcommand_help() {
-    let mut cmd = Command::cargo_bin("{{ project_slug }}").unwrap();
+    let mut cmd = Command::cargo_bin("{{ package_slug }}").unwrap();
     cmd.args(["completion", "--help"]);
 
     cmd.assert()
@@ -56,7 +56,7 @@ fn test_completion_subcommand_help() {
 
 #[test]
 fn test_doctor_subcommand_help() {
-    let mut cmd = Command::cargo_bin("{{ project_slug }}").unwrap();
+    let mut cmd = Command::cargo_bin("{{ package_slug }}").unwrap();
     cmd.args(["doctor", "--help"]);
 
     cmd.assert()
@@ -70,7 +70,7 @@ fn test_doctor_subcommand_help() {
 
 #[test]
 fn test_config_show_requires_no_args() {
-    let mut cmd = Command::cargo_bin("{{ project_slug }}").unwrap();
+    let mut cmd = Command::cargo_bin("{{ package_slug }}").unwrap();
     cmd.args(["config", "--show"]);
 
     // Should not fail even if config doesn't exist (graceful handling)
@@ -79,7 +79,7 @@ fn test_config_show_requires_no_args() {
 
 #[test]
 fn test_completion_requires_shell_arg() {
-    let mut cmd = Command::cargo_bin("{{ project_slug }}").unwrap();
+    let mut cmd = Command::cargo_bin("{{ package_slug }}").unwrap();
     cmd.arg("completion");
 
     cmd.assert()
@@ -90,7 +90,7 @@ fn test_completion_requires_shell_arg() {
 #[test]
 fn test_completion_accepts_valid_shells() {
     for shell in ["bash", "zsh", "fish", "elvish", "powershell"] {
-        let mut cmd = Command::cargo_bin("{{ project_slug }}").unwrap();
+        let mut cmd = Command::cargo_bin("{{ package_slug }}").unwrap();
         cmd.args(["completion", shell]);
 
         cmd.assert().success();
@@ -99,7 +99,7 @@ fn test_completion_accepts_valid_shells() {
 
 #[test]
 fn test_completion_rejects_invalid_shell() {
-    let mut cmd = Command::cargo_bin("{{ project_slug }}").unwrap();
+    let mut cmd = Command::cargo_bin("{{ package_slug }}").unwrap();
     cmd.args(["completion", "invalid-shell"]);
 
     cmd.assert()
@@ -109,7 +109,7 @@ fn test_completion_rejects_invalid_shell() {
 
 #[test]
 fn test_doctor_all_flag() {
-    let mut cmd = Command::cargo_bin("{{ project_slug }}").unwrap();
+    let mut cmd = Command::cargo_bin("{{ package_slug }}").unwrap();
     cmd.args(["doctor", "--all"]);
 
     cmd.assert()
@@ -119,7 +119,7 @@ fn test_doctor_all_flag() {
 
 #[test]
 fn test_doctor_specific_checks() {
-    let mut cmd = Command::cargo_bin("{{ project_slug }}").unwrap();
+    let mut cmd = Command::cargo_bin("{{ package_slug }}").unwrap();
     cmd.args(["doctor", "--config", "--terminal"]);
 
     cmd.assert()
@@ -129,7 +129,7 @@ fn test_doctor_specific_checks() {
 
 #[test]
 fn test_daemon_list_jobs_with_filter() {
-    let mut cmd = Command::cargo_bin("{{ project_slug }}").unwrap();
+    let mut cmd = Command::cargo_bin("{{ package_slug }}").unwrap();
     cmd.args(["daemon", "--list-jobs", "running"]);
 
     // Should succeed even if no jobs exist
@@ -138,7 +138,7 @@ fn test_daemon_list_jobs_with_filter() {
 
 #[test]
 fn test_daemon_cancel_job_requires_id() {
-    let mut cmd = Command::cargo_bin("{{ project_slug }}").unwrap();
+    let mut cmd = Command::cargo_bin("{{ package_slug }}").unwrap();
     cmd.args(["daemon", "--cancel-job"]);
 
     cmd.assert()
@@ -148,19 +148,19 @@ fn test_daemon_cancel_job_requires_id() {
 
 #[test]
 fn test_version_flag_works() {
-    let mut cmd = Command::cargo_bin("{{ project_slug }}").unwrap();
+    let mut cmd = Command::cargo_bin("{{ package_slug }}").unwrap();
     cmd.arg("--version");
 
     cmd.assert()
         .success()
-        .stdout(predicate::str::contains("{{ project_slug }}"));
+        .stdout(predicate::str::contains("{{ package_slug }}"));
 }
 
 #[test]
 fn test_subcommands_mutually_exclusive_with_daemon_flag() {
     // When using subcommands, the --daemon flag should not be used
     // This test verifies the CLI structure allows both but they're handled separately
-    let mut cmd = Command::cargo_bin("{{ project_slug }}").unwrap();
+    let mut cmd = Command::cargo_bin("{{ package_slug }}").unwrap();
     cmd.args(["--daemon", "config", "--show"]);
 
     // The daemon flag should be processed before subcommands

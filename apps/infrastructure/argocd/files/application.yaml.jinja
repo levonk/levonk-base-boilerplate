@@ -4,7 +4,7 @@ metadata:
   name: {{ app_name }}
   namespace: argocd
 spec:
-  project: {{ project_name }}
+  project: {{ package_name }}
   source:
     repoURL: {{ repo_url }}
     targetRevision: HEAD

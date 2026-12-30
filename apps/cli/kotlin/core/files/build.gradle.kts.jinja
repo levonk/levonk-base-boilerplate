@@ -50,5 +50,5 @@ kotlin {
 }
 
 application {
-    mainClass.set("{{ group_id }}.{{ project_slug | replace('-', '_') }}.MainKt")
+    mainClass.set("{{ group_id }}.{{ package_slug | replace('-', '_') }}.MainKt")
 }

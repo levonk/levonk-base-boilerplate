@@ -1,5 +1,5 @@
 use anyhow::{Context, Result};
-use secrecy::{Secret, ExposeSecret};
+use secrecy::{ExposeSecret, SecretString};
 use std::fs;
 use std::os::unix::fs::PermissionsExt;
 use std::path::Path;
@@ -228,14 +228,14 @@ impl SecurityUtils {
 /// Secure string wrapper that automatically zeros on drop
 #[derive(Clone)]
 pub struct SecureString {
-    inner: Secret<String>,
+    inner: SecretString,
 }
 
 impl SecureString {
     /// Create a new secure string
     pub fn new(s: String) -> Self {
         Self {
-            inner: Secret::new(s),
+            inner: s.into(),
         }
     }
 
@@ -257,7 +257,7 @@ impl SecureString {
 
 impl Drop for SecureString {
     fn drop(&mut self) {
-        // The Secret type handles zeroization automatically
+        // The SecretString type handles zeroization automatically
     }
 }
 

@@ -13,7 +13,7 @@ impl ManHandler {
         if !man_page.exists() {
             // If man page file doesn't exist, try to display it via the man command
             // assuming it's installed system-wide
-            Self::display_via_man_command("{{ project_slug }}")?;
+            Self::display_via_man_command("{{ package_slug }}")?;
             return Ok(());
         }
 
@@ -26,12 +26,12 @@ impl ManHandler {
         // Check multiple possible locations for the man page
         let possible_paths = vec![
             // Development location (after generation)
-            format!("target/man/{{ project_slug }}.1"),
+            format!("target/man/{{ package_slug }}.1"),
             // System installation location
-            format!("/usr/local/share/man/man1/{{ project_slug }}.1"),
-            format!("/usr/share/man/man1/{{ project_slug }}.1"),
+            format!("/usr/local/share/man/man1/{{ package_slug }}.1"),
+            format!("/usr/share/man/man1/{{ package_slug }}.1"),
             // Package-relative location
-            format!("docs/man/{{ project_slug }}.1"),
+            format!("docs/man/{{ package_slug }}.1"),
         ];
 
         for path_str in possible_paths {
@@ -42,7 +42,7 @@ impl ManHandler {
         }
 
         // Return the first path as default (will trigger fallback to man command)
-        Ok(PathBuf::from("target/man/{{ project_slug }}.1"))
+        Ok(PathBuf::from("target/man/{{ package_slug }}.1"))
     }
 
     /// Display man page using the system man command

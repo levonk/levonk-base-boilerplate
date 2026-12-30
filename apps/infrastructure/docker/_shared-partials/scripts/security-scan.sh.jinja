@@ -1,11 +1,11 @@
 #!/bin/bash
-# {{ _service_name | title }} Security Scan Script
+# {{ package_name | title }} Security Scan Script
 # Runs comprehensive security scans on the service
 
 set -euo pipefail
 
 # Configuration
-SERVICE_NAME="{{ _service_name }}"
+SERVICE_NAME="{{ package_name }}"
 SCAN_DIR="./security-scans"
 TIMESTAMP=$(date +"%Y%m%d_%H%M%S")
 SCAN_NAME="${SERVICE_NAME}_security_scan_${TIMESTAMP}"

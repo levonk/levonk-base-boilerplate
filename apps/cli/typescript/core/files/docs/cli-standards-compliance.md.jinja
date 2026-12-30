@@ -1,10 +1,10 @@
 # CLI Standards Compliance
 
-This document validates that {{ project_name }} complies with all CLI Tool Standards ADR requirements.
+This document validates that {{ package_name }} complies with all CLI Tool Standards ADR requirements.
 
 ## Compliance Summary
 
-{{ project_name }} implements 100% of the CLI Tool Standards ADR requirements across 9 phases of development.
+{{ package_name }} implements 100% of the CLI Tool Standards ADR requirements across 9 phases of development.
 
 ## Standards Compliance Matrix
 
@@ -106,10 +106,10 @@ This document validates that {{ project_name }} complies with all CLI Tool Stand
 
 ### Configuration Precedence
 1. CLI arguments (highest)
-2. Environment variables ({{ PROJECT_SLUG }}_*)
-3. Local project config (./.{{ project_slug }}/config.toml)
-4. User config (~/.config/{{ project_slug }}/config.toml)
-5. System config (/etc/{{ project_slug }}/config.toml)
+2. Environment variables ({{ package_slug | upper | replace('-', '_') }}_*)
+3. Local project config (./.{{ package_slug }}/config.toml)
+4. User config (~/.config/{{ package_slug }}/config.toml)
+5. System config (/etc/{{ package_slug }}/config.toml)
 6. Hardcoded defaults (lowest)
 
 ### Logging Modes

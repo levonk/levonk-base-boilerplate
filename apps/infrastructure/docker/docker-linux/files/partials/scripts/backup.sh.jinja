@@ -1,11 +1,11 @@
 #!/bin/bash
-# {{ _service_name | title }} Backup Script
+# {{ package_name | title }} Backup Script
 # Creates secure backups of service data and configuration
 
 set -euo pipefail
 
 # Configuration
-SERVICE_NAME="{{ _service_name }}"
+SERVICE_NAME="{{ package_name }}"
 BACKUP_DIR="./backups"
 TIMESTAMP=$(date +"%Y%m%d_%H%M%S")
 BACKUP_NAME="${SERVICE_NAME}_backup_${TIMESTAMP}"

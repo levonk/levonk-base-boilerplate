@@ -8,9 +8,9 @@ use anyhow::Result;
 #[derive(Debug, Clone)]
 pub struct SkillConfig {
     /// Project name
-    pub project_name: String,
+    pub package_name: String,
     /// Project slug (kebab-case)
-    pub project_slug: String,
+    pub package_slug: String,
     /// Project description
     pub description: String,
     /// CLI command examples
@@ -20,14 +20,14 @@ pub struct SkillConfig {
 impl SkillConfig {
     /// Create a new skill configuration
     pub fn new(
-        project_name: String,
-        project_slug: String,
+        package_name: String,
+        package_slug: String,
         description: String,
         examples: Vec<String>,
     ) -> Self {
         Self {
-            project_name,
-            project_slug,
+            package_name,
+            package_slug,
             description,
             examples,
         }
@@ -51,13 +51,13 @@ impl SkillGenerator {
 
         // YAML frontmatter
         content.push_str("---\n");
-        content.push_str(&format!("name: {}\n", self.config.project_slug));
+        content.push_str(&format!("name: {}\n", self.config.package_slug));
         content.push_str("description: >\n");
         content.push_str(&format!("  {}\n", self.config.description));
         content.push_str("---\n\n");
 
         // Main content from CLI help
-        content.push_str(&format!("# {}\n\n", self.config.project_name));
+        content.push_str(&format!("# {}\n\n", self.config.package_name));
         content.push_str(&self.config.description);
         content.push_str("\n\n");
 

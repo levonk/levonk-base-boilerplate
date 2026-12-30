@@ -1,7 +1,7 @@
 {% if license == "MIT" %}
 MIT License
 
-Copyright (c) {{ now.year }} {{ author_name }}
+Copyright (c) {{ now().year }} {{ author_name }}
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -196,7 +196,7 @@ such Contributor by reason of your accepting any such warranty or support.
 
 END OF TERMS AND CONDITIONS
 
-Copyright {{ now.year }} {{ author_name }}
+Copyright {{ now().year }} {{ author_name }}
 
 Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
@@ -213,7 +213,7 @@ limitations under the License.
 GNU AFFERO GENERAL PUBLIC LICENSE
 Version 3, 19 November 2007
 
-Copyright (C) {{ now.year }} {{ author_name }}
+Copyright (C) {{ now().year }} {{ author_name }}
 
 This program is free software: you can redistribute it and/or modify
 it under the terms of the GNU Affero General Public License as published
@@ -464,5 +464,5 @@ the provisions above, a recipient may use your version of this file
 under either the MPL or the [___] License."
 ```
 
-Copyright {{ now.year }} {{ author_name }}
+Copyright {{ now().year }} {{ author_name }}
 {% endif %}

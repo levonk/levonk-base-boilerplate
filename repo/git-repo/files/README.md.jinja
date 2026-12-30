@@ -1,4 +1,4 @@
-# {{ project_name }}
+# {{ package_name }}
 
 {{ project_description }}
 
@@ -14,8 +14,8 @@
 
 ```bash
 # Clone and enter project directory
-git clone <repository-url> {{ project_name }}
-cd {{ project_name }}
+git clone <repository-url> {{ package_name }}
+cd {{ package_name }}
 
 # Bootstrap automatically (direnv activates devbox, which runs bootstrap-internal)
 just bootstrap
@@ -69,7 +69,7 @@ devbox run test   # Calls just test-internal directly
 ### Project Structure
 
 ```
-{{ project_name }}/
+{{ package_name }}/
 ├── justfile           # Command recipes (replaces Makefile)
 ├── devbox.json        # Development environment configuration
 ├── .envrc            # direnv configuration (auto-activates devbox)

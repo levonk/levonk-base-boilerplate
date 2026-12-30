@@ -3,7 +3,7 @@ use predicates::prelude::*;
 
 #[test]
 fn test_exit_code_success() {
-    let mut cmd = Command::cargo_bin("{{ project_slug }}").unwrap();
+    let mut cmd = Command::cargo_bin("{{ package_slug }}").unwrap();
     cmd.arg("--help")
         .assert()
         .success();
@@ -11,7 +11,7 @@ fn test_exit_code_success() {
 
 #[test]
 fn test_exit_code_failure_invalid_arg() {
-    let mut cmd = Command::cargo_bin("{{ project_slug }}").unwrap();
+    let mut cmd = Command::cargo_bin("{{ package_slug }}").unwrap();
     cmd.arg("--invalid-arg")
         .assert()
         .failure();
@@ -19,14 +19,14 @@ fn test_exit_code_failure_invalid_arg() {
 
 #[test]
 fn test_exit_code_no_input() {
-    let mut cmd = Command::cargo_bin("{{ project_slug }}").unwrap();
+    let mut cmd = Command::cargo_bin("{{ package_slug }}").unwrap();
     cmd.assert()
         .failure(); // Should fail when no input provided
 }
 
 #[test]
 fn test_exit_code_stdin_success() {
-    let mut cmd = Command::cargo_bin("{{ project_slug }}").unwrap();
+    let mut cmd = Command::cargo_bin("{{ package_slug }}").unwrap();
     cmd.arg("-")
         .write_stdin("test content")
         .assert()

@@ -76,7 +76,7 @@ doctor:
     @echo "📦 Node environment:"
     @node --version
     @pnpm --version
-    @echo "📊 NX: {{ if NX_AVAILABLE }}$(nx --version){{ else }}not installed{{ endif }}"
+    @if [ "{{ NX_AVAILABLE }}" = "true" ]; then echo "📊 NX: $(nx --version 2>/dev/null || echo unknown)"; else echo "📊 NX: not installed"; fi
     @echo ""
     @echo "✅ Docker Nix environment is ready!"
 

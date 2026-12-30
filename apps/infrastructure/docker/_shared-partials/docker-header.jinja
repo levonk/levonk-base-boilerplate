@@ -1,7 +1,7 @@
 # Docker Configuration Header
 # This partial is shared across all Docker templates
 
-# {{ project_name | default('Docker Project') }}
+# {{ package_name | default('Docker Project') }}
 Environment: {{ environment | default('development') }}
 Generated: {{ now() }}
 

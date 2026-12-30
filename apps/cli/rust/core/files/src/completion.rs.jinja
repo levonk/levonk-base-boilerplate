@@ -19,7 +19,7 @@ use std::io;
 /// # Examples
 ///
 /// ```no_run
-/// use {{ project_slug }}::completion::generate_completion;
+/// use {{ package_slug }}::completion::generate_completion;
 /// use clap::Command;
 ///
 /// let mut cmd = Command::new("myapp");
@@ -72,7 +72,7 @@ pub fn get_completion_path(shell: &str) -> Option<String> {
         "bash" => {
             // XDG: ~/.local/share/bash-completion/completions/
             if let Ok(home) = std::env::var("HOME") {
-                Some(format!("{}/.local/share/bash-completion/completions/{{ project_slug }}", home))
+                Some(format!("{}/.local/share/bash-completion/completions/{{ package_slug }}", home))
             } else {
                 None
             }
@@ -80,7 +80,7 @@ pub fn get_completion_path(shell: &str) -> Option<String> {
         "zsh" => {
             // Standard: ~/.local/share/zsh/site-functions/_<app>
             if let Ok(home) = std::env::var("HOME") {
-                Some(format!("{}/.local/share/zsh/site-functions/_{{ project_slug }}", home))
+                Some(format!("{}/.local/share/zsh/site-functions/_{{ package_slug }}", home))
             } else {
                 None
             }
@@ -88,7 +88,7 @@ pub fn get_completion_path(shell: &str) -> Option<String> {
         "fish" => {
             // Standard: ~/.local/share/fish/completions/<app>.fish
             if let Ok(home) = std::env::var("HOME") {
-                Some(format!("{}/.local/share/fish/completions/{{ project_slug }}.fish", home))
+                Some(format!("{}/.local/share/fish/completions/{{ package_slug }}.fish", home))
             } else {
                 None
             }
@@ -96,7 +96,7 @@ pub fn get_completion_path(shell: &str) -> Option<String> {
         "elvish" => {
             // Standard: ~/.local/share/elvish/lib/<app>.elv
             if let Ok(home) = std::env::var("HOME") {
-                Some(format!("{}/.local/share/elvish/lib/{{ project_slug }}.elv", home))
+                Some(format!("{}/.local/share/elvish/lib/{{ package_slug }}.elv", home))
             } else {
                 None
             }
@@ -105,10 +105,10 @@ pub fn get_completion_path(shell: &str) -> Option<String> {
             // PowerShell: Use PowerShell profile directory
             if let Ok(home) = std::env::var("HOME") {
                 // On Unix-like systems, PowerShell uses ~/.config/powershell/
-                Some(format!("{}/.config/powershell/completions/{{ project_slug }}.ps1", home))
+                Some(format!("{}/.config/powershell/completions/{{ package_slug }}.ps1", home))
             } else if let Ok(localappdata) = std::env::var("LOCALAPPDATA") {
                 // On Windows: %LOCALAPPDATA%\PowerShell\Scripts\
-                Some(format!("{}/PowerShell/Scripts/{{ project_slug }}.ps1", localappdata))
+                Some(format!("{}/PowerShell/Scripts/{{ package_slug }}.ps1", localappdata))
             } else {
                 None
             }

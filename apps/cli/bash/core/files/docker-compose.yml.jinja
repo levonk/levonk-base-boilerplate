@@ -3,8 +3,8 @@ version: '3.8'
 services:
   cli:
     build: .
-    image: {{ project_slug }}:latest
-    entrypoint: ["/bin/bash", "/app/{{ project_slug }}.sh"]
+    image: {{ package_slug }}:latest
+    entrypoint: ["/bin/bash", "/app/{{ package_slug }}.sh"]
     user: "1000:1000"
     security_opt:
       - no-new-privileges:true

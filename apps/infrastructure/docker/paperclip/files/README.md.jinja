@@ -1,4 +1,4 @@
-# {{ project_name }}
+# {{ package_name }}
 
 {{ service_description }}
 
@@ -58,7 +58,7 @@ This deployment uses Paperclip's embedded PostgreSQL database. For production us
 ### Building the Image
 
 ```bash
-docker build -t {{ project_name }}:latest .
+docker build -t {{ package_name }}:latest .
 ```
 
 ### Running the Container
@@ -70,7 +70,7 @@ docker run -d \
 {% if include_postgres %}
   -e DATABASE_URL=postgresql://user:pass@host:{{ postgres_port }}/db \
 {% endif %}
-  {{ project_name }}:latest
+  {{ package_name }}:latest
 ```
 
 ## Maintenance

@@ -10,7 +10,7 @@ copier copy ./boilerplate/apps/infrastructure/airflow-project ./out/airflow-proj
 
 Inputs:
 
-- `project_name`: output folder and display name
+- `package_name`: output folder and display name
 - `dag_id`: DAG id to create under `dags/`
 - `ollama_base_url`: default base URL for LLM calls (optional)
 - `ollama_model`: model name (optional)

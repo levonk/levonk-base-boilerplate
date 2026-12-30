@@ -1,30 +1,30 @@
 # Configuration Management
 
-This document describes how to configure {{ project_name }} and manage configuration changes at runtime.
+This document describes how to configure {{ package_name }} and manage configuration changes at runtime.
 
 ## Configuration File Locations
 
-{{ project_name }} searches for configuration files in the following order (highest to lowest precedence):
+{{ package_name }} searches for configuration files in the following order (highest to lowest precedence):
 
 1. **CLI Arguments** - Command-line flags override all other sources
-2. **Environment Variables** - `{{ PROJECT_SLUG }}_*` environment variables
-3. **Local Project Config** - `./.{{ project_slug }}/config.toml` (in current working directory)
-4. **User Config** - `~/.config/{{ project_slug }}/config.toml` (XDG config home)
-5. **System Config** - `/etc/{{ project_slug }}/config.toml` (system-wide)
+2. **Environment Variables** - `{{ package_slug | upper | replace('-', '_') }}_*` environment variables
+3. **Local Project Config** - `./.{{ package_slug }}/config.toml` (in current working directory)
+4. **User Config** - `~/.config/{{ package_slug }}/config.toml` (XDG config home)
+5. **System Config** - `/etc/{{ package_slug }}/config.toml` (system-wide)
 6. **Hardcoded Defaults** - Built-in default values
 
 ### Environment Variables
 
-Environment variables use the `{{ PROJECT_SLUG }}_` prefix:
+Environment variables use the `{{ package_slug | upper | replace('-', '_') }}_` prefix:
 
-- `{{ PROJECT_SLUG }}_LOG_LEVEL` - Log level (`debug`, `info`, `warn`, `error`)
-- `{{ PROJECT_SLUG }}_QUIET` - Suppress all output except errors (`true`/`false`)
-- `{{ PROJECT_SLUG }}_VERBOSE` - Enable verbose output (`true`/`false`)
-- `{{ PROJECT_SLUG }}_DEBUG` - Enable debug mode (`true`/`false`)
-- `{{ PROJECT_SLUG }}_COLOR` - Color mode (`auto`, `always`, `never`)
-- `{{ PROJECT_SLUG }}_LOG_FORMAT` - Log format (`text`, `json`)
-- `{{ PROJECT_SLUG }}_JSON` - Output results as JSON (`true`/`false`)
-- `{{ PROJECT_SLUG }}_CONFIG` - Custom config file path
+- `{{ package_slug | upper | replace('-', '_') }}_LOG_LEVEL` - Log level (`debug`, `info`, `warn`, `error`)
+- `{{ package_slug | upper | replace('-', '_') }}_QUIET` - Suppress all output except errors (`true`/`false`)
+- `{{ package_slug | upper | replace('-', '_') }}_VERBOSE` - Enable verbose output (`true`/`false`)
+- `{{ package_slug | upper | replace('-', '_') }}_DEBUG` - Enable debug mode (`true`/`false`)
+- `{{ package_slug | upper | replace('-', '_') }}_COLOR` - Color mode (`auto`, `always`, `never`)
+- `{{ package_slug | upper | replace('-', '_') }}_LOG_FORMAT` - Log format (`text`, `json`)
+- `{{ package_slug | upper | replace('-', '_') }}_JSON` - Output results as JSON (`true`/`false`)
+- `{{ package_slug | upper | replace('-', '_') }}_CONFIG` - Custom config file path
 
 ## Configuration File Format
 
@@ -72,14 +72,14 @@ If you have:
 1. System config: `log_level = "info"`
 2. User config: `log_level = "warn"`
 3. Project config: `log_level = "debug"`
-4. Environment: `{{ PROJECT_SLUG }}_LOG_LEVEL=error`
+4. Environment: `{{ package_slug | upper | replace('-', '_') }}_LOG_LEVEL=error`
 5. CLI argument: `--log-level fatal`
 
 The final value will be `fatal` (from CLI argument).
 
 ## Runtime Configuration Reload
 
-{{ project_name }} supports runtime configuration reload without restart using the SIGHUP signal.
+{{ package_name }} supports runtime configuration reload without restart using the SIGHUP signal.
 
 ### How to Reload Configuration
 
@@ -87,7 +87,7 @@ On Unix-like systems (Linux, macOS):
 
 ```bash
 # Find the process ID
-pgrep {{ project_slug }}
+pgrep {{ package_slug }}
 
 # Send SIGHUP to reload config
 kill -HUP <pid>
@@ -115,13 +115,13 @@ In verbose mode, configuration changes are logged:
 
 ```bash
 # Enable verbose mode to see config changes
-{{ project_slug }} --verbose
+{{ package_slug }} --verbose
 ```
 
 Example output:
 ```
 [config] Received SIGHUP signal, reloading configuration...
-[config] Successfully reloaded config from ~/.config/{{ project_slug }}/config.toml
+[config] Successfully reloaded config from ~/.config/{{ package_slug }}/config.toml
 [config] Config changes:
 [config]   log_level: "info" -> "debug"
 [config]   verbose: false -> true
@@ -146,7 +146,7 @@ The old configuration remains active, ensuring the process continues to work cor
 
 ## Configuration Validation
 
-{{ project_name }} validates configuration against a schema to ensure correctness.
+{{ package_name }} validates configuration against a schema to ensure correctness.
 
 ### Validation Rules
 
@@ -173,7 +173,7 @@ Configuration validation failed:
 
 ## Configuration Migration
 
-{{ project_name }} automatically migrates legacy configuration files to the current format.
+{{ package_name }} automatically migrates legacy configuration files to the current format.
 
 ### Migration Process
 
@@ -197,7 +197,7 @@ When a legacy config is migrated, a warning is displayed:
 
 ### Security
 
-- Set restrictive permissions on config files: `chmod 600 ~/.config/{{ project_slug }}/config.toml`
+- Set restrictive permissions on config files: `chmod 600 ~/.config/{{ package_slug }}/config.toml`
 - Never store secrets in config files (use keyring or environment variables)
 - Never commit config files with secrets to version control
 
@@ -211,7 +211,7 @@ When a legacy config is migrated, a warning is displayed:
 
 ### Version Control
 
-- Commit project config (`.{{ project_slug }}/config.toml`) to version control
+- Commit project config (`.{{ package_slug }}/config.toml`) to version control
 - Add user config to `.gitignore`
 - Document required configuration in README
 - Provide example config files
@@ -248,7 +248,7 @@ When a legacy config is migrated, a warning is displayed:
 
 ### Reload Not Working
 
-1. Verify process is running: `pgrep {{ project_slug }}`
+1. Verify process is running: `pgrep {{ package_slug }}`
 2. Check process logs for reload errors
 3. Verify config file is valid
 4. On Windows, consider restarting the process

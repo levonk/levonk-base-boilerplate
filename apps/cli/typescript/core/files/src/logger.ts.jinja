@@ -126,7 +126,7 @@ export class Logger {
       debug: isDevelopment || options.debug,
       color: 'auto',
       logFormat,
-      module: '{{ project_slug }}',
+      module: '{{ package_slug }}',
       privacy: false,
       ...options,
     };
@@ -165,7 +165,7 @@ export class Logger {
     message: string,
     extra?: Record<string, unknown>
   ): string {
-    const module = this.options.module || '{{ project_slug }}';
+    const module = this.options.module || '{{ package_slug }}';
 
     // Redact secrets from message and extra data
     let redactedMessage = this.redactSecrets(message);

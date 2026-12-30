@@ -137,7 +137,7 @@ describe('CLI', () => {
     });
 
     describe('Config Initialization', () => {
-        const testConfigDir = path.join(os.tmpdir(), 'test-config-{{ project_slug }}');
+        const testConfigDir = path.join(os.tmpdir(), 'test-config-{{ package_slug }}');
         const testConfigPath = path.join(testConfigDir, 'config.toml');
 
         beforeEach(async () => {
@@ -213,7 +213,7 @@ describe('CLI', () => {
 
         it('should load config from environment variables', async () => {
             const customXDG = testConfigDir;
-            const prefix = '{{ project_slug | upper | replace("-", "_") }}';
+            const prefix = '{{ package_slug | upper | replace("-", "_") }}';
             const { stdout } = await execAsync(
                 `${prefix}_LOG_LEVEL=debug XDG_CONFIG_HOME="${customXDG}" node dist/index.js --help`
             );
@@ -239,7 +239,7 @@ describe('CLI', () => {
     });
 
     describe('Completion Scripts', () => {
-        const testCompletionsDir = path.join(os.tmpdir(), 'test-completions-{{ project_slug }}');
+        const testCompletionsDir = path.join(os.tmpdir(), 'test-completions-{{ package_slug }}');
 
         beforeEach(async () => {
             // Clean up test directory before each test
@@ -264,7 +264,7 @@ describe('CLI', () => {
                 `node dist/index.js --completion bash --output-dir "${testCompletionsDir}"`
             );
 
-            const bashScript = path.join(testCompletionsDir, '{{ project_slug }}.bash');
+            const bashScript = path.join(testCompletionsDir, '{{ package_slug }}.bash');
             const exists = await fs.access(bashScript).then(() => true).catch(() => false);
             expect(exists).toBe(true);
 
@@ -278,12 +278,12 @@ describe('CLI', () => {
                 `node dist/index.js --completion zsh --output-dir "${testCompletionsDir}"`
             );
 
-            const zshScript = path.join(testCompletionsDir, '{{ project_slug }}.zsh');
+            const zshScript = path.join(testCompletionsDir, '{{ package_slug }}.zsh');
             const exists = await fs.access(zshScript).then(() => true).catch(() => false);
             expect(exists).toBe(true);
 
             const content = await fs.readFile(zshScript, 'utf-8');
-            expect(content).toContain('#compdef {{ project_slug }}');
+            expect(content).toContain('#compdef {{ package_slug }}');
         });
 
         it('should generate fish completion script', async () => {
@@ -291,7 +291,7 @@ describe('CLI', () => {
                 `node dist/index.js --completion fish --output-dir "${testCompletionsDir}"`
             );
 
-            const fishScript = path.join(testCompletionsDir, '{{ project_slug }}.fish');
+            const fishScript = path.join(testCompletionsDir, '{{ package_slug }}.fish');
             const exists = await fs.access(fishScript).then(() => true).catch(() => false);
             expect(exists).toBe(true);
 
@@ -319,7 +319,7 @@ describe('CLI', () => {
     });
 
     describe('Man Pages', () => {
-        const testManDir = path.join(os.tmpdir(), 'test-man-{{ project_slug }}');
+        const testManDir = path.join(os.tmpdir(), 'test-man-{{ package_slug }}');
 
         beforeEach(async () => {
             // Clean up test directory before each test
@@ -344,14 +344,14 @@ describe('CLI', () => {
                 `node dist/index.js --man --man-output-dir "${testManDir}"`
             );
 
-            const manFile = path.join(testManDir, '{{ project_slug }}.1');
+            const manFile = path.join(testManDir, '{{ package_slug }}.1');
             const exists = await fs.access(manFile).then(() => true).catch(() => false);
             expect(exists).toBe(true);
 
             const content = await fs.readFile(manFile, 'utf-8');
             expect(content).toContain('.TH');
             expect(content).toContain('.SH NAME');
-            expect(content).toContain('{{ project_slug }}');
+            expect(content).toContain('{{ package_slug }}');
         });
 
         it('should output man page to stdout with --stdout flag', async () => {
@@ -361,7 +361,7 @@ describe('CLI', () => {
 
             expect(stdout).toContain('.TH');
             expect(stdout).toContain('.SH NAME');
-            expect(stdout).toContain('{{ project_slug }}');
+            expect(stdout).toContain('{{ package_slug }}');
         });
 
         it('should show man page installation instructions', async () => {
@@ -446,7 +446,7 @@ describe('CLI', () => {
     });
 
     describe('Install/Uninstall Workflow', () => {
-        const testConfigDir = path.join(os.tmpdir(), 'test-config-{{ project_slug }}');
+        const testConfigDir = path.join(os.tmpdir(), 'test-config-{{ package_slug }}');
 
         beforeEach(async () => {
             // Clean up test directory before each test
@@ -1058,7 +1058,7 @@ describe('CLI', () => {
     });
 
     describe('Config Reload', () => {
-        const testConfigDir = path.join(os.tmpdir(), 'test-config-reload-{{ project_slug }}');
+        const testConfigDir = path.join(os.tmpdir(), 'test-config-reload-{{ package_slug }}');
         const testConfigPath = path.join(testConfigDir, 'config.toml');
 
         beforeEach(async () => {
@@ -1147,7 +1147,7 @@ describe('CLI', () => {
     });
 
     describe('Collection vs Processing Separation', () => {
-        const testDataDir = path.join(os.tmpdir(), '{{ project_slug }}-collection-test');
+        const testDataDir = path.join(os.tmpdir(), '{{ package_slug }}-collection-test');
 
         beforeEach(async () => {
             // Ensure test directory exists

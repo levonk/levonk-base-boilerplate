@@ -45,7 +45,7 @@ impl HookPlatform {
             HookPlatform::Generic => {
                 // Generic hooks directory
                 let home = std::env::var("HOME").unwrap_or_else(|_| ".".to_string());
-                PathBuf::from(home).join(".config").join("{{ project_name }}")
+                PathBuf::from(home).join(".config").join("{{ package_name }}")
             }
         }
     }

@@ -12,7 +12,7 @@
   "shell": {
     "init_hook": [
       "echo '\ud83c\udf2a\ufe0f Airflow Project environment initialized'",
-      "echo '\ud83d\udce6 Project: {{ project_name }}'",
+      "echo '\ud83d\udce6 Project: {{ package_name }}'",
       "echo '\ud83d\udee0\ufe0f  Use: just dev && just airflow'",
       "just bootstrap-internal"
     ]

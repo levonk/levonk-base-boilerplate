@@ -5,14 +5,14 @@ use std::path::Path;
 
 #[test]
 fn test_man_flag_exists() {
-    let mut cmd = Command::cargo_bin("{{ project_slug }}").unwrap();
+    let mut cmd = Command::cargo_bin("{{ package_slug }}").unwrap();
     cmd.arg("--help");
     cmd.assert().success().stdout(predicate::str::contains("--man"));
 }
 
 #[test]
 fn test_man_flag_help_text() {
-    let mut cmd = Command::cargo_bin("{{ project_slug }}").unwrap();
+    let mut cmd = Command::cargo_bin("{{ package_slug }}").unwrap();
     cmd.arg("--help");
     cmd.assert()
         .success()
@@ -21,7 +21,7 @@ fn test_man_flag_help_text() {
 
 #[test]
 fn test_man_flag_without_man_page() {
-    let mut cmd = Command::cargo_bin("{{ project_slug }}").unwrap();
+    let mut cmd = Command::cargo_bin("{{ package_slug }}").unwrap();
     cmd.arg("--man");
     // Should fail gracefully when man page doesn't exist
     cmd.assert()
@@ -31,7 +31,7 @@ fn test_man_flag_without_man_page() {
 
 #[test]
 fn test_man_page_template_exists() {
-    let man_template_path = "docs/man/{{ project_slug }}.1.jinja";
+    let man_template_path = "docs/man/{{ package_slug }}.1.jinja";
     assert!(
         Path::new(man_template_path).exists(),
         "Man page template should exist at {}",
@@ -41,7 +41,7 @@ fn test_man_page_template_exists() {
 
 #[test]
 fn test_man_page_template_content() {
-    let man_template_path = "docs/man/{{ project_slug }}.1.jinja";
+    let man_template_path = "docs/man/{{ package_slug }}.1.jinja";
     let content = fs::read_to_string(man_template_path)
         .expect("Should be able to read man page template");
     
@@ -56,16 +56,16 @@ fn test_man_page_template_content() {
 
 #[test]
 fn test_man_page_template_has_project_slug() {
-    let man_template_path = "docs/man/{{ project_slug }}.1.jinja";
+    let man_template_path = "docs/man/{{ package_slug }}.1.jinja";
     let content = fs::read_to_string(man_template_path)
         .expect("Should be able to read man page template");
     
-    assert!(content.contains("{{ project_slug }}"), "Should contain project_slug template variable");
+    assert!(content.contains("{{ package_slug }}"), "Should contain package_slug template variable");
 }
 
 #[test]
 fn test_man_page_template_has_description() {
-    let man_template_path = "docs/man/{{ project_slug }}.1.jinja";
+    let man_template_path = "docs/man/{{ package_slug }}.1.jinja";
     let content = fs::read_to_string(man_template_path)
         .expect("Should be able to read man page template");
     
@@ -74,7 +74,7 @@ fn test_man_page_template_has_description() {
 
 #[test]
 fn test_man_page_template_standard_format() {
-    let man_template_path = "docs/man/{{ project_slug }}.1.jinja";
+    let man_template_path = "docs/man/{{ package_slug }}.1.jinja";
     let content = fs::read_to_string(man_template_path)
         .expect("Should be able to read man page template");
     
@@ -87,7 +87,7 @@ fn test_man_page_template_standard_format() {
 
 #[test]
 fn test_man_page_template_exit_codes() {
-    let man_template_path = "docs/man/{{ project_slug }}.1.jinja";
+    let man_template_path = "docs/man/{{ package_slug }}.1.jinja";
     let content = fs::read_to_string(man_template_path)
         .expect("Should be able to read man page template");
     
@@ -99,18 +99,18 @@ fn test_man_page_template_exit_codes() {
 
 #[test]
 fn test_man_page_template_environment_variables() {
-    let man_template_path = "docs/man/{{ project_slug }}.1.jinja";
+    let man_template_path = "docs/man/{{ package_slug }}.1.jinja";
     let content = fs::read_to_string(man_template_path)
         .expect("Should be able to read man page template");
     
     // Check for environment variables section
     assert!(content.contains(".SH ENVIRONMENT"), "Should have ENVIRONMENT section");
-    assert!(content.contains("{{ project_slug | upper }}"), "Should reference environment variables");
+    assert!(content.contains("{{ package_slug | upper }}"), "Should reference environment variables");
 }
 
 #[test]
 fn test_man_page_template_see_also() {
-    let man_template_path = "docs/man/{{ project_slug }}.1.jinja";
+    let man_template_path = "docs/man/{{ package_slug }}.1.jinja";
     let content = fs::read_to_string(man_template_path)
         .expect("Should be able to read man page template");
     
@@ -120,7 +120,7 @@ fn test_man_page_template_see_also() {
 
 #[test]
 fn test_man_page_template_bugs_section() {
-    let man_template_path = "docs/man/{{ project_slug }}.1.jinja";
+    let man_template_path = "docs/man/{{ package_slug }}.1.jinja";
     let content = fs::read_to_string(man_template_path)
         .expect("Should be able to read man page template");
     

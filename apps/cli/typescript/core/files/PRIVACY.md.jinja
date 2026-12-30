@@ -1,14 +1,14 @@
-# Privacy Policy for {{ project_name }}
+# Privacy Policy for {{ package_name }}
 
 ## Overview
 
-{{ project_name }} is designed with privacy by default. This document explains how the CLI handles your data, what data is collected, and how you can control data collection through privacy mode.
+{{ package_name }} is designed with privacy by default. This document explains how the CLI handles your data, what data is collected, and how you can control data collection through privacy mode.
 
 ## Data Collection
 
 ### Default Behavior
 
-By default, {{ project_name }} may collect the following types of data:
+By default, {{ package_name }} may collect the following types of data:
 
 - **Log Output**: Standard application logs including timestamps, log levels, and module names
 - **File Paths**: Paths to files being processed (for error messages and debugging)
@@ -33,12 +33,12 @@ When privacy mode is enabled (via `--privacy` flag or `privacy = true` in config
 ### Command Line Flag
 
 ```bash
-{{ project_slug }} --privacy [other options]
+{{ package_slug }} --privacy [other options]
 ```
 
 ### Configuration File
 
-Add to your config file (`~/.config/{{ project_slug }}/config.toml`):
+Add to your config file (`~/.config/{{ package_slug }}/config.toml`):
 
 ```toml
 privacy = true
@@ -47,8 +47,8 @@ privacy = true
 ### Environment Variable
 
 ```bash
-export {{ PROJECT_SLUG }}_PRIVACY=true
-{{ project_slug }} [other options]
+export {{ package_slug | upper | replace('-', '_') }}_PRIVACY=true
+{{ package_slug }} [other options]
 ```
 
 ## Privacy Configuration Options
@@ -90,7 +90,7 @@ Any identifier matching these patterns will be completely ignored (not logged or
 
 ## Unknown vs Anonymous Data
 
-{{ project_name }} distinguishes between two types of data privacy:
+{{ package_name }} distinguishes between two types of data privacy:
 
 ### Unknown Data
 
@@ -102,11 +102,11 @@ Data that is completely ignored and never logged or processed. This is controlle
 
 ## Data Retention
 
-{{ project_name }} does not retain any data beyond the current session. All logs are output to stdout/stderr and are not stored by the application itself.
+{{ package_name }} does not retain any data beyond the current session. All logs are output to stdout/stderr and are not stored by the application itself.
 
 ## Third-Party Services
 
-{{ project_name }} does not send any data to third-party services. All data processing happens locally on your machine.
+{{ package_name }} does not send any data to third-party services. All data processing happens locally on your machine.
 
 ## Your Rights
 
@@ -123,11 +123,11 @@ All data redaction happens locally before any output is generated. Sensitive dat
 
 ## Changes to This Policy
 
-This privacy policy may be updated to reflect changes in {{ project_name }} functionality. Users will be notified of significant changes through release notes.
+This privacy policy may be updated to reflect changes in {{ package_name }} functionality. Users will be notified of significant changes through release notes.
 
 ## Contact
 
-For questions or concerns about privacy in {{ project_name }}, please refer to the project's issue tracker or documentation.
+For questions or concerns about privacy in {{ package_name }}, please refer to the project's issue tracker or documentation.
 
 ## Compliance
 
@@ -138,4 +138,4 @@ This privacy policy is designed to comply with:
 
 ## Version
 
-This privacy policy applies to {{ project_name }} version 1.0.0 and later.
+This privacy policy applies to {{ package_name }} version 1.0.0 and later.

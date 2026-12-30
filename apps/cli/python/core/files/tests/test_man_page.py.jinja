@@ -1,5 +1,5 @@
 # vim: set ft=python :
-from {{ project_slug }}.man_page import generate_man_page, get_man_page_dir, install_man_page, uninstall_man_page, print_man_page
+from {{ package_slug }}.man_page import generate_man_page, get_man_page_dir, install_man_page, uninstall_man_page, print_man_page
 from pathlib import Path
 import tempfile
 import pytest
@@ -12,7 +12,7 @@ def test_generate_man_page():
     assert isinstance(man_content, str)
     assert ".TH" in man_content
     assert ".SH NAME" in man_content
-    assert "{{ project_slug }}" in man_content
+    assert "{{ package_slug }}" in man_content
 
 
 def test_get_man_page_dir():

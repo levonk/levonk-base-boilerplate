@@ -1,24 +1,24 @@
-# {{ project_name }} - User Guide
+# {{ package_name }} - User Guide
 
-This guide helps users get started with {{ project_name }} and covers common use cases.
+This guide helps users get started with {{ package_name }} and covers common use cases.
 
 ## Getting Started
 
 ### First-Time Setup
 
-1. **Install {{ project_name }}**
+1. **Install {{ package_name }}**
    ```bash
-   {{ project_slug }} --install
+   {{ package_slug }} --install
    ```
 
 2. **Verify Installation**
    ```bash
-   {{ project_slug }} --help
+   {{ package_slug }} --help
    ```
 
 3. **Process Your First File**
    ```bash
-   {{ project_slug }} /path/to/file.txt
+   {{ package_slug }} /path/to/file.txt
    ```
 
 ## Common Workflows
@@ -27,13 +27,13 @@ This guide helps users get started with {{ project_name }} and covers common use
 
 ```bash
 # Process multiple files
-{{ project_slug }} file1.txt file2.txt file3.txt
+{{ package_slug }} file1.txt file2.txt file3.txt
 
 # Process all files in a directory
-{{ project_slug }} /path/to/directory/*.txt
+{{ package_slug }} /path/to/directory/*.txt
 
 # Use glob patterns
-{{ project_slug }} **/*.log
+{{ package_slug }} **/*.log
 ```
 
 ### Using Dry-Run Mode
@@ -41,7 +41,7 @@ This guide helps users get started with {{ project_name }} and covers common use
 Preview changes before executing:
 
 ```bash
-{{ project_slug }} --dry-run file.txt
+{{ package_slug }} --dry-run file.txt
 ```
 
 Dry-run mode shows what would happen without making changes.
@@ -52,20 +52,20 @@ Get more detailed output:
 
 ```bash
 # Verbose mode
-{{ project_slug }} --verbose file.txt
+{{ package_slug }} --verbose file.txt
 
 # Debug mode (most detailed)
-{{ project_slug }} --debug file.txt
+{{ package_slug }} --debug file.txt
 
 # Quiet mode (minimal output)
-{{ project_slug }} --quiet file.txt
+{{ package_slug }} --quiet file.txt
 ```
 
 ### Configuration
 
 #### Using Config File
 
-Edit your config file at `~/.config/{{ project_slug }}/config.toml`:
+Edit your config file at `~/.config/{{ package_slug }}/config.toml`:
 
 ```toml
 # Logging configuration
@@ -83,15 +83,15 @@ max_cpu = 75
 #### Using Environment Variables
 
 ```bash
-export {{ project_slug | upper | replace("-", "_") }}_LOG_LEVEL=debug
-export {{ project_slug | upper | replace("-", "_") }}_LOG_FORMAT=json
-{{ project_slug }} file.txt
+export {{ package_slug | upper | replace("-", "_") }}_LOG_LEVEL=debug
+export {{ package_slug | upper | replace("-", "_") }}_LOG_FORMAT=json
+{{ package_slug }} file.txt
 ```
 
 #### Using CLI Flags
 
 ```bash
-{{ project_slug }} --log-level=debug --log-format=json file.txt
+{{ package_slug }} --log-level=debug --log-format=json file.txt
 ```
 
 ### Color Control
@@ -100,16 +100,16 @@ Control color output:
 
 ```bash
 # Auto-detect (default)
-{{ project_slug }} --color=auto file.txt
+{{ package_slug }} --color=auto file.txt
 
 # Always enable color
-{{ project_slug }} --color=always file.txt
+{{ package_slug }} --color=always file.txt
 
 # Never use color
-{{ project_slug }} --color=never file.txt
+{{ package_slug }} --color=never file.txt
 
 # Use NO_COLOR environment variable
-NO_COLOR=1 {{ project_slug }} file.txt
+NO_COLOR=1 {{ package_slug }} file.txt
 ```
 
 ### Shell Completions
@@ -118,19 +118,19 @@ Enable tab completion for your shell:
 
 **Bash:**
 ```bash
-{{ project_slug }} --completion-install bash
+{{ package_slug }} --completion-install bash
 source ~/.bashrc
 ```
 
 **Zsh:**
 ```bash
-{{ project_slug }} --completion-install zsh
+{{ package_slug }} --completion-install zsh
 source ~/.zshrc
 ```
 
 **Fish:**
 ```bash
-{{ project_slug }} --completion-install fish
+{{ package_slug }} --completion-install fish
 ```
 
 ### Man Pages
@@ -139,10 +139,10 @@ Access manual pages:
 
 ```bash
 # Install man pages
-{{ project_slug }} --man-install
+{{ package_slug }} --man-install
 
 # View man page
-man {{ project_slug }}
+man {{ package_slug }}
 ```
 
 ## Advanced Usage
@@ -152,7 +152,7 @@ man {{ project_slug }}
 Control memory and CPU usage:
 
 ```bash
-{{ project_slug }} --max-memory 512MB --max-cpu 50 file.txt
+{{ package_slug }} --max-memory 512MB --max-cpu 50 file.txt
 ```
 
 ### Privacy Mode
@@ -160,7 +160,7 @@ Control memory and CPU usage:
 Enable privacy mode to anonymize data:
 
 ```bash
-{{ project_slug }} --privacy file.txt
+{{ package_slug }} --privacy file.txt
 ```
 
 Configure ignore lists in your config file:
@@ -176,9 +176,9 @@ ignore_fields = ["email", "phone", "ip_address"]
 Run as a background daemon:
 
 ```bash
-{{ project_slug }} --daemon start
-{{ project_slug }} --daemon status
-{{ project_slug }} --daemon stop
+{{ package_slug }} --daemon start
+{{ package_slug }} --daemon status
+{{ package_slug }} --daemon stop
 ```
 
 ### TUI Mode
@@ -186,9 +186,9 @@ Run as a background daemon:
 Launch the interactive terminal user interface:
 
 ```bash
-{{ project_slug }} --interactive
+{{ package_slug }} --interactive
 # or
-{{ project_slug }} --tui
+{{ package_slug }} --tui
 ```
 
 Note: TUI mode requires a TTY terminal. Falls back to CLI mode in non-TTY environments.
@@ -212,20 +212,20 @@ chmod 644 file.txt
 **Issue: Config file not loading**
 ```bash
 # Solution: Check config file location
-ls -la ~/.config/{{ project_slug }}/
+ls -la ~/.config/{{ package_slug }}/
 ```
 
 **Issue: Colors not displaying**
 ```bash
 # Solution: Force color mode
-{{ project_slug }} --color=always file.txt
+{{ package_slug }} --color=always file.txt
 ```
 
 ### Getting Help
 
-- Use `--help` flag: `{{ project_slug }} --help`
+- Use `--help` flag: `{{ package_slug }} --help`
 - Use `--verbose` for detailed output
-- Check logs in `~/.local/state/{{ project_slug }}/`
+- Check logs in `~/.local/state/{{ package_slug }}/`
 - Report issues at: {{ repository_url }}/issues
 
 ## Best Practices

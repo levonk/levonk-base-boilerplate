@@ -2,11 +2,11 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 
 metadata:
-  name: {{ project_name }}-staging-cluster
+  name: {{ package_name }}-staging-cluster
   annotations:
     config.kubernetes.io/local-config: "true"
 
-namespace: {{ project_name }}-staging
+namespace: {{ package_name }}-staging
 
 resources:
   # Add cluster-specific resources
@@ -47,7 +47,7 @@ generatorOptions:
 
 # ConfigMaps for cluster configuration
 configMapGenerator:
-  - name: {{ project_name }}-staging-cluster-config
+  - name: {{ package_name }}-staging-cluster-config
     literals:
       - CLUSTER_NAME=staging
       - CLUSTER_TYPE=staging
@@ -58,12 +58,12 @@ configMapGenerator:
 
 # Secrets for cluster configuration
 secretGenerator:
-  - name: {{ project_name }}-staging-cluster-secrets
+  - name: {{ package_name }}-staging-cluster-secrets
     literals:
       - CLUSTER_SECRET_KEY=staging-cluster-secret-change-me
 
 # Namespace configuration
-namespace: {{ project_name }}-staging
+namespace: {{ package_name }}-staging
 
 # Resources for staging cluster
 resources:
@@ -89,8 +89,8 @@ replacements:
 helmCharts:
   # Add cluster-specific Helm charts here
   # - name: cluster-config
-  #   releaseName: {{ project_name }}-staging-cluster
-  #   namespace: {{ project_name }}-staging
+  #   releaseName: {{ package_name }}-staging-cluster
+  #   namespace: {{ package_name }}-staging
   #   values:
   #     clusterName: staging
   #     clusterType: staging

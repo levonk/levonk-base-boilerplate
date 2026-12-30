@@ -2,11 +2,11 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 
 metadata:
-  name: {{ project_name }}-prod-cluster
+  name: {{ package_name }}-prod-cluster
   annotations:
     config.kubernetes.io/local-config: "true"
 
-namespace: {{ project_name }}-prod
+namespace: {{ package_name }}-prod
 
 resources:
   # Add cluster-specific resources
@@ -51,7 +51,7 @@ generatorOptions:
 
 # ConfigMaps for cluster configuration
 configMapGenerator:
-  - name: {{ project_name }}-prod-cluster-config
+  - name: {{ package_name }}-prod-cluster-config
     literals:
       - CLUSTER_NAME=prod
       - CLUSTER_TYPE=production
@@ -64,12 +64,12 @@ configMapGenerator:
 
 # Secrets for cluster configuration
 secretGenerator:
-  - name: {{ project_name }}-prod-cluster-secrets
+  - name: {{ package_name }}-prod-cluster-secrets
     literals:
       - CLUSTER_SECRET_KEY=prod-cluster-secret-change-me
 
 # Namespace configuration
-namespace: {{ project_name }}-prod
+namespace: {{ package_name }}-prod
 
 # Resources for production cluster
 resources:
@@ -99,8 +99,8 @@ replacements:
 helmCharts:
   # Add cluster-specific Helm charts here
   # - name: cluster-config
-  #   releaseName: {{ project_name }}-prod-cluster
-  #   namespace: {{ project_name }}-prod
+  #   releaseName: {{ package_name }}-prod-cluster
+  #   namespace: {{ package_name }}-prod
   #   values:
   #     clusterName: prod
   #     clusterType: production

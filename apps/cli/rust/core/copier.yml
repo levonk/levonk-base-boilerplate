@@ -2,6 +2,9 @@ _min_copier_version: "9.17.1"
 _subdirectory: files
 _templates_suffix: .jinja
 
+_envops:
+  undefined: jinja2.StrictUndefined
+
 package_name:
   type: str
   help: What is the project name?
@@ -10,7 +13,7 @@ package_name:
 package_slug:
   type: str
   help: What is the project slug? (e.g. my-tool)
-  default: "{{ project_name | lower | replace(' ', '-') }}"
+  default: "{{ package_name | lower | replace(' ', '-') }}"
 
 # REPO_ROOT is used by .envrc.jinja and the shared _shared/dot_envrc.jinja
 # partial as the project root path. At copy time the project root is the
@@ -25,6 +28,26 @@ description:
   help: Short description of the project
   default: "A CLI tool"
 
+author_name:
+  type: str
+  help: Author or maintainer name
+  default: "Your Name"
+
+author_email:
+  type: str
+  help: Author or maintainer email
+  default: "your.email@example.com"
+
+repository_url:
+  type: str
+  help: Source repository URL
+  default: "https://github.com/yourusername/{{ package_slug }}"
+
+documentation_url:
+  type: str
+  help: Documentation URL
+  default: "{{ repository_url }}/blob/main/README.md"
+
 rust_log_level:
   type: str
   help: Rust log level for development
@@ -34,6 +57,16 @@ rust_backtrace:
   type: str
   help: Rust backtrace setting for development
   default: "1"
+
+use_lib:
+  type: bool
+  help: Generate library crate exports alongside the CLI binary?
+  default: true
+
+enable_tui:
+  type: bool
+  help: Enable optional terminal user interface support?
+  default: false
 
 include_openssl:
   type: bool

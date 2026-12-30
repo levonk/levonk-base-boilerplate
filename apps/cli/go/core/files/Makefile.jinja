@@ -1,6 +1,6 @@
 .PHONY: doctor bootstrap profile help clean clean-inner build build-inner build-release build-release-inner debug debug-inner run run-inner run-debug run-debug-inner deploy deploy-inner lint lint-inner test test-inner test-integration test-integration-inner coverage coverage-inner docker-build docker-run
 
-PROJECT_SLUG := {{ project_slug }}
+PROJECT_SLUG := {{ package_slug }}
 NIX := $(shell if [ -x /nix/var/nix/profiles/default/bin/nix ]; then echo /nix/var/nix/profiles/default/bin/nix; else echo nix; fi)
 NIX_DEV := $(NIX) develop -c
 
@@ -41,26 +41,26 @@ clean: doctor ## Clean build artifacts (via nix dev shell)
 
 clean-inner: ## Clean build artifacts
 	go clean
-	rm -f {{ project_slug }}
+	rm -f {{ package_slug }}
 
 
 build: doctor bootstrap ## Build the project in release mode (via nix dev shell)
 	@$(NIX_DEV) $(MAKE) build-inner
 
 build-inner: ## Build the project in release mode
-	go build -ldflags="-s -w" -o {{ project_slug }} .
+	go build -ldflags="-s -w" -o {{ package_slug }} .
 
 build-release: doctor bootstrap ## Build the project in release mode (via nix dev shell)
 	@$(NIX_DEV) $(MAKE) build-release-inner
 
 build-release-inner: ## Build the project in release mode
-	go build -ldflags="-s -w" -o {{ project_slug }} .
+	go build -ldflags="-s -w" -o {{ package_slug }} .
 
 debug: doctor bootstrap ## Build the project in debug mode (via nix dev shell)
 	@$(NIX_DEV) $(MAKE) debug-inner
 
 debug-inner: ## Build the project in debug mode
-	go build -o {{ project_slug }}-debug .
+	go build -o {{ package_slug }}-debug .
 
 
 run-debug: doctor bootstrap ## Run the application in debug mode (use ARGS="..." to pass arguments) (via nix dev shell)
@@ -74,8 +74,8 @@ deploy: doctor bootstrap ## Deploy the release binary to $${XDG_BIN_HOME:-$$HOME
 
 deploy-inner: ## Deploy the release binary to $${XDG_BIN_HOME:-$$HOME/.local/bin}
 	mkdir -p "${XDG_BIN_HOME:-$$HOME/.local/bin}"
-	cp {{ project_slug }} "${XDG_BIN_HOME:-$$HOME/.local/bin}/"
-	@echo "Deployed {{ project_slug }} to ${XDG_BIN_HOME:-$$HOME/.local/bin}/{{ project_slug }}"
+	cp {{ package_slug }} "${XDG_BIN_HOME:-$$HOME/.local/bin}/"
+	@echo "Deployed {{ package_slug }} to ${XDG_BIN_HOME:-$$HOME/.local/bin}/{{ package_slug }}"
 
 
 lint: doctor bootstrap ## Lint the code (via nix dev shell)

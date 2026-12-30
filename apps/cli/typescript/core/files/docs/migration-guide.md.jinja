@@ -1,6 +1,6 @@
 # Migration Guide
 
-This guide helps users migrate from previous versions of {{ project_name }} to the current version.
+This guide helps users migrate from previous versions of {{ package_name }} to the current version.
 
 ## Version 1.0.0 → 2.0.0
 
@@ -10,12 +10,12 @@ This guide helps users migrate from previous versions of {{ project_name }} to t
 
 **Old:**
 ```bash
-{{ project_slug }} --nocolor
+{{ package_slug }} --nocolor
 ```
 
 **New:**
 ```bash
-{{ project_slug }} --color=never
+{{ package_slug }} --color=never
 ```
 
 **Migration:** Replace `--nocolor` with `--color=never`. The old flag will show a deprecation warning but continues to work for one release cycle.
@@ -40,9 +40,9 @@ Exit codes have been standardized according to CLI Tool Standards ADR:
 
 #### 3. Configuration File Location
 
-**Old:** `~/.{{ project_slug }}/config.toml`
+**Old:** `~/.{{ package_slug }}/config.toml`
 
-**New:** `~/.config/{{ project_slug }}/config.toml` (XDG Base Directory compliant)
+**New:** `~/.config/{{ package_slug }}/config.toml` (XDG Base Directory compliant)
 
 **Migration:** The CLI will automatically migrate your config file on first run. No manual action required.
 
@@ -50,7 +50,7 @@ Exit codes have been standardized according to CLI Tool Standards ADR:
 
 **Old:** No prefix or inconsistent prefixes
 
-**New:** All environment variables now use `{{ project_slug | upper | replace("-", "_") }}_` prefix
+**New:** All environment variables now use `{{ package_slug | upper | replace("-", "_") }}_` prefix
 
 **Migration:** Update your environment variables:
 
@@ -60,8 +60,8 @@ LOG_LEVEL=debug
 CONFIG_PATH=/path/to/config
 
 # New
-{{ project_slug | upper | replace("-", "_") }}_LOG_LEVEL=debug
-{{ project_slug | upper | replace("-", "_") }}_CONFIG_PATH=/path/to/config
+{{ package_slug | upper | replace("-", "_") }}_LOG_LEVEL=debug
+{{ package_slug | upper | replace("-", "_") }}_CONFIG_PATH=/path/to/config
 ```
 
 ### New Features
@@ -72,14 +72,14 @@ New logging modes and formats:
 
 ```bash
 # Log formats
-{{ project_slug }} --log-format=text    # Human-readable (default)
-{{ project_slug }} --log-format=json    # Machine-readable
+{{ package_slug }} --log-format=text    # Human-readable (default)
+{{ package_slug }} --log-format=json    # Machine-readable
 
 # Log levels
-{{ project_slug }} --log-level=debug
-{{ project_slug }} --log-level=info
-{{ project_slug }} --log-level=warn
-{{ project_slug }} --log-level=error
+{{ package_slug }} --log-level=debug
+{{ package_slug }} --log-level=info
+{{ package_slug }} --log-level=warn
+{{ package_slug }} --log-level=error
 ```
 
 #### 2. Structured Logging
@@ -88,14 +88,14 @@ Auto-detection based on environment:
 
 - `NODE_ENV=production` → JSON format, warn level
 - `LOG_LEVEL` environment variable respected
-- `{{ project_slug | upper | replace("-", "_") }}_LOG_LEVEL` takes precedence
+- `{{ package_slug | upper | replace("-", "_") }}_LOG_LEVEL` takes precedence
 
 #### 3. Privacy Mode
 
 New privacy mode for anonymizing data:
 
 ```bash
-{{ project_slug }} --privacy file.txt
+{{ package_slug }} --privacy file.txt
 ```
 
 Configure in config file:
@@ -111,8 +111,8 @@ ignore_fields = ["email", "phone", "ip_address"]
 Append-only audit trail for compliance:
 
 ```bash
-{{ project_slug }} --audit-enable
-{{ project_slug }} --audit-export /path/to/export.json
+{{ package_slug }} --audit-enable
+{{ package_slug }} --audit-export /path/to/export.json
 ```
 
 #### 5. Health Checks
@@ -120,7 +120,7 @@ Append-only audit trail for compliance:
 Container health check endpoints:
 
 ```bash
-{{ project_slug }} --health-check
+{{ package_slug }} --health-check
 ```
 
 #### 6. Resource Limits
@@ -128,7 +128,7 @@ Container health check endpoints:
 Control memory and CPU usage:
 
 ```bash
-{{ project_slug }} --max-memory 1GB --max-cpu 75 file.txt
+{{ package_slug }} --max-memory 1GB --max-cpu 75 file.txt
 ```
 
 #### 7. Signal-Based Config Reload
@@ -136,7 +136,7 @@ Control memory and CPU usage:
 Reload config without restart:
 
 ```bash
-kill -HUP $(pgrep {{ project_slug }})
+kill -HUP $(pgrep {{ package_slug }})
 ```
 
 ### Configuration Migration
@@ -155,13 +155,13 @@ If automatic migration fails, manually migrate your config:
 
 ```bash
 # Backup old config
-cp ~/.{{ project_slug }}/config.toml ~/.{{ project_slug }}/config.toml.backup
+cp ~/.{{ package_slug }}/config.toml ~/.{{ package_slug }}/config.toml.backup
 
 # Create new directory
-mkdir -p ~/.config/{{ project_slug }}
+mkdir -p ~/.config/{{ package_slug }}
 
 # Copy and update config
-cp ~/.{{ project_slug }}/config.toml ~/.config/{{ project_slug }}/config.toml
+cp ~/.{{ package_slug }}/config.toml ~/.config/{{ package_slug }}/config.toml
 
 # Update any deprecated options
 # See below for deprecated options
@@ -184,14 +184,14 @@ If you have shell completions installed, regenerate them:
 
 ```bash
 # Remove old completions
-rm ~/.local/share/bash-completion/completions/{{ project_slug }}
-rm ~/.local/share/zsh/completions/_{{ project_slug }}
-rm ~/.local/share/fish/completions/{{ project_slug }}.fish
+rm ~/.local/share/bash-completion/completions/{{ package_slug }}
+rm ~/.local/share/zsh/completions/_{{ package_slug }}
+rm ~/.local/share/fish/completions/{{ package_slug }}.fish
 
 # Install new completions
-{{ project_slug }} --completion-install bash
-{{ project_slug }} --completion-install zsh
-{{ project_slug }} --completion-install fish
+{{ package_slug }} --completion-install bash
+{{ package_slug }} --completion-install zsh
+{{ package_slug }} --completion-install fish
 ```
 
 ### Man Page Migration
@@ -199,17 +199,17 @@ rm ~/.local/share/fish/completions/{{ project_slug }}.fish
 Regenerate man pages to get updated documentation:
 
 ```bash
-{{ project_slug }} --man-install
+{{ package_slug }} --man-install
 ```
 
 ### Script Migration
 
-If you have scripts using {{ project_name }}, update them:
+If you have scripts using {{ package_name }}, update them:
 
 **Before:**
 ```bash
 #!/bin/bash
-{{ project_slug }} --nocolor --verbose-logging file.txt
+{{ package_slug }} --nocolor --verbose-logging file.txt
 EXIT_CODE=$?
 if [ $EXIT_CODE -ne 0 ]; then
   echo "Error occurred"
@@ -219,7 +219,7 @@ fi
 **After:**
 ```bash
 #!/bin/bash
-{{ project_slug }} --color=never --log-level=debug file.txt
+{{ package_slug }} --color=never --log-level=debug file.txt
 EXIT_CODE=$?
 case $EXIT_CODE in
   0) echo "Success" ;;
@@ -236,18 +236,18 @@ After upgrading, test your workflow:
 
 1. **Test basic functionality:**
    ```bash
-   {{ project_slug }} --help
-   {{ project_slug }} --version
+   {{ package_slug }} --help
+   {{ package_slug }} --version
    ```
 
 2. **Test with your typical files:**
    ```bash
-   {{ project_slug }} your-typical-file.txt
+   {{ package_slug }} your-typical-file.txt
    ```
 
 3. **Test configuration:**
    ```bash
-   {{ project_slug }} --verbose your-file.txt
+   {{ package_slug }} --verbose your-file.txt
    # Check that config is loaded correctly
    ```
 
@@ -259,7 +259,7 @@ After upgrading, test your workflow:
 
 5. **Check for deprecation warnings:**
    ```bash
-   {{ project_slug }} your-file.txt 2>&1 | grep -i deprecation
+   {{ package_slug }} your-file.txt 2>&1 | grep -i deprecation
    ```
 
 ### Rollback Plan
@@ -268,17 +268,17 @@ If you encounter issues after migration:
 
 1. **Restore old version:**
    ```bash
-   npm install -g {{ project_slug }}@1.0.0
+   npm install -g {{ package_slug }}@1.0.0
    ```
 
 2. **Restore old config:**
    ```bash
-   cp ~/.{{ project_slug }}/config.toml.backup ~/.config/{{ project_slug }}/config.toml
+   cp ~/.{{ package_slug }}/config.toml.backup ~/.config/{{ package_slug }}/config.toml
    ```
 
 3. **Report issues:**
    - GitHub Issues: {{ repository_url }}/issues
-   - Include version: `{{ project_slug }} --version`
+   - Include version: `{{ package_slug }} --version`
    - Include error messages and reproduction steps
 
 ### Support
