@@ -1,6 +1,6 @@
 .PHONY: doctor bootstrap profile help clean clean-inner build build-inner build-release build-release-inner debug debug-inner run run-inner run-debug run-debug-inner deploy deploy-inner lint lint-inner test test-inner docker-build docker-run
 
-PROJECT_SLUG := {{ project_slug }}
+PROJECT_SLUG := {{ package_slug }}
 NIX := $(shell if [ -x /nix/var/nix/profiles/default/bin/nix ]; then echo /nix/var/nix/profiles/default/bin/nix; else echo nix; fi)
 NIX_DEV := $(NIX) develop -c
 
@@ -76,11 +76,11 @@ deploy: doctor bootstrap ## Deploy the release binary to $${XDG_BIN_HOME:-$$HOME
 deploy-inner: ## Deploy the release binary to $${XDG_BIN_HOME:-$$HOME/.local/bin}
 	mkdir -p "${XDG_BIN_HOME:-$$HOME/.local/bin}"
 	@if [ -f dist/index.js ]; then \
-		cp dist/index.js "${XDG_BIN_HOME:-$$HOME/.local/bin}/{{ project_slug }}"; \
-		echo "Deployed {{ project_slug }} to ${XDG_BIN_HOME:-$$HOME/.local/bin}/{{ project_slug }}"; \
-	elif [ -f dist/{{ project_slug }} ]; then \
-		cp dist/{{ project_slug }} "${XDG_BIN_HOME:-$$HOME/.local/bin}/"; \
-		echo "Deployed {{ project_slug }} to ${XDG_BIN_HOME:-$$HOME/.local/bin}/{{ project_slug }}"; \
+		cp dist/index.js "${XDG_BIN_HOME:-$$HOME/.local/bin}/{{ package_slug }}"; \
+		echo "Deployed {{ package_slug }} to ${XDG_BIN_HOME:-$$HOME/.local/bin}/{{ package_slug }}"; \
+	elif [ -f dist/{{ package_slug }} ]; then \
+		cp dist/{{ package_slug }} "${XDG_BIN_HOME:-$$HOME/.local/bin}/"; \
+		echo "Deployed {{ package_slug }} to ${XDG_BIN_HOME:-$$HOME/.local/bin}/{{ package_slug }}"; \
 	else \
 		echo "Warning: No suitable binary found in dist/ for deployment"; \
 	fi

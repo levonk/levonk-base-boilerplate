@@ -1,3 +1,4 @@
+_min_copier_version: "9.17.1"
 # Template variables
 _subdirectory: "files"
 
@@ -10,7 +11,7 @@ extension_id:
   type: str
   help: "The kebab-case ID"
   default: "vscode-recents"
-  validator: "^[a-z0-9-]+$"
+  validator: "{% if not extension_id or (extension_id | regex_replace('^[a-z0-9-]+$', '') != '') %}extension_id must be lowercase kebab-case (a-z, 0-9, hyphens){% endif %}"
 
 publisher:
   type: str
@@ -42,6 +43,9 @@ repository_url:
   help: "Repository URL"
 
 _templates_suffix: ".jinja"
+
+_envops:
+  undefined: jinja2.StrictUndefined
 
 # File exclusions
 _exclude:

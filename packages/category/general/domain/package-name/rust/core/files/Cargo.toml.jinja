@@ -3,7 +3,7 @@ name = "{{ package_slug }}"
 version = "0.1.0"
 edition = "2024"
 authors = ["{{ author_name }} <{{ author_email }}>"]
-description = "{{ description }}"
+description = "{{ package_description }}"
 license = "{{ license }}"
 repository = "{{ repository_url }}"
 documentation = "{{ repository_url }}/docs"
@@ -40,7 +40,7 @@ dialoguer = "0.12"
 {% endif %}
 
 # Security dependencies
-secrecy = { version = "0.10", optional = true }
+secrecy = { version = "0.10.3", optional = true }
 zeroize = { version = "1.9", optional = true }
 
 [dev-dependencies]

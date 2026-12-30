@@ -3,8 +3,8 @@ version: '3.8'
 services:
   cli:
     build: .
-    image: {{ project_slug }}:latest
-    entrypoint: ["ruby", "/app/{{ project_slug }}.rb"]
+    image: {{ package_slug }}:latest
+    entrypoint: ["ruby", "/app/{{ package_slug }}.rb"]
     user: "1000:1000"
     security_opt:
       - no-new-privileges:true

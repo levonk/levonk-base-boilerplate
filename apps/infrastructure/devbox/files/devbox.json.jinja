@@ -18,8 +18,8 @@
     {% endfor %}
   },
   "env": {
-    "APP_NAME": "{{ project_name }}",
-    {% if 'postgresql' in dependencies %}"DATABASE_URL": "postgres://localhost:5432/{{ project_name }}",{% endif %}
+    "APP_NAME": "{{ package_name }}",
+    {% if 'postgresql' in dependencies %}"DATABASE_URL": "postgres://localhost:5432/{{ package_name }}",{% endif %}
     {% if 'valkey' in dependencies %}"VALKEY_URL": "valkey://localhost:6379",{% endif %}
   },
   "shell": {
@@ -27,9 +27,9 @@
       "echo 'Welcome to your {{ language }} {{ app_type }} environment!'"
     ],
     "scripts": {
-      "lint": "{{ _lint_cmd }}",
-      "test": "{{ _test_cmd }}",
-      "build": "{% if language == 'go' %}go build -o {{ project_name }}{% elif language == 'nodejs' %}npm run build{% else %}echo 'No build step required'{% endif %}",
+      "lint": "{{ lint_cmd }}",
+      "test": "{{ test_cmd }}",
+      "build": "{% if language == 'go' %}go build -o {{ package_name }}{% elif language == 'nodejs' %}npm run build{% else %}echo 'No build step required'{% endif %}",
       "start": "{% if app_type == 'web' %}devbox services up{% else %}echo 'Run devbox run build first'{% endif %}"
     }
   }

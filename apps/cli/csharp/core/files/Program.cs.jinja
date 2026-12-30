@@ -13,7 +13,7 @@ public class Program
         // Handle --version early
         if (args.Contains("--version"))
         {
-            Console.WriteLine("{{ project_slug }} {{ version }}");
+            Console.WriteLine("{{ package_slug }} {{ version }}");
             return 0;
         }
 
@@ -35,7 +35,7 @@ public class Program
         var app = new CommandApp<ProcessCommand>();
         app.Configure(config =>
         {
-            config.SetApplicationName("{{ project_slug }}");
+            config.SetApplicationName("{{ package_slug }}");
             config.Settings.StrictParsing = false;
         });
         return app.Run(args);
@@ -43,10 +43,10 @@ public class Program
 
     private static void PrintUsage()
     {
-        Console.WriteLine("{{ project_slug }} - {{ description }}");
+        Console.WriteLine("{{ package_slug }} - {{ description }}");
         Console.WriteLine();
         Console.WriteLine("USAGE:");
-        Console.WriteLine("  {{ project_slug }} [OPTIONS] [INPUTS...]");
+        Console.WriteLine("  {{ package_slug }} [OPTIONS] [INPUTS...]");
         Console.WriteLine();
         Console.WriteLine("ARGUMENTS:");
         Console.WriteLine("  INPUTS...    Input files or glob patterns. Use '-' for stdin.");
@@ -105,18 +105,18 @@ public class ProcessCommand : Command<ProcessCommand.Settings>
     {
         // Initialize logger with settings
         _logger = new Logger(settings);
-        _logger.LogInfo("{{ project_slug }}", "Starting {{ project_slug }} v{{ version }}");
+        _logger.LogInfo("{{ package_slug }}", "Starting {{ package_slug }} v{{ version }}");
 
         // Config resolution (env > provided > XDG/AppData)
         var config = settings.ConfigPath
-            ?? Environment.GetEnvironmentVariable("{{ project_slug | upper | replace('-', '_') }}_CONFIG")
+            ?? Environment.GetEnvironmentVariable("{{ package_slug | upper | replace('-', '_') }}_CONFIG")
             ?? (OperatingSystem.IsWindows()
-                ? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "{{ project_slug }}", "config.json")
-                : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".config", "{{ project_slug }}", "config.json"));
+                ? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "{{ package_slug }}", "config.json")
+                : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".config", "{{ package_slug }}", "config.json"));
 
         if (!settings.Quiet && !settings.Json)
         {
-            _logger.LogInfo("{{ project_slug }}", $"Using config: {config}");
+            _logger.LogInfo("{{ package_slug }}", $"Using config: {config}");
         }
 
         var filesToProcess = new List<string>();
@@ -127,8 +127,8 @@ public class ProcessCommand : Command<ProcessCommand.Settings>
         {
             if (!Console.IsInputRedirected)
             {
-                _logger.LogError("{{ project_slug }}", "No inputs provided and stdin is not redirected");
-                _logger.LogInfo("{{ project_slug }}", "Run with --usage for help");
+                _logger.LogError("{{ package_slug }}", "No inputs provided and stdin is not redirected");
+                _logger.LogInfo("{{ package_slug }}", "Run with --usage for help");
                 return 1;
             }
             readStdin = true;
@@ -168,12 +168,12 @@ public class ProcessCommand : Command<ProcessCommand.Settings>
 
                     if (filesToProcess.Count == 0)
                     {
-                        _logger.LogWarn("{{ project_slug }}", $"No files found for pattern '{input}'");
+                        _logger.LogWarn("{{ package_slug }}", $"No files found for pattern '{input}'");
                     }
                 }
                 catch (Exception ex)
                 {
-                    _logger.LogError("{{ project_slug }}", $"Error parsing glob '{input}': {ex.Message}");
+                    _logger.LogError("{{ package_slug }}", $"Error parsing glob '{input}': {ex.Message}");
                 }
             }
         }
@@ -185,7 +185,7 @@ public class ProcessCommand : Command<ProcessCommand.Settings>
         {
             if (settings.Verbose)
             {
-                _logger.LogInfo("{{ project_slug }}", "Reading from stdin");
+                _logger.LogInfo("{{ package_slug }}", "Reading from stdin");
             }
             var content = Console.In.ReadToEnd();
             results.Add(ProcessContent("stdin", content));
@@ -198,14 +198,14 @@ public class ProcessCommand : Command<ProcessCommand.Settings>
             {
                 if (settings.Verbose)
                 {
-                    _logger.LogInfo("{{ project_slug }}", $"Processing file: {file}");
+                    _logger.LogInfo("{{ package_slug }}", $"Processing file: {file}");
                 }
                 var content = File.ReadAllText(file);
                 results.Add(ProcessContent(file, content));
             }
             catch (Exception ex)
             {
-                _logger.LogError("{{ project_slug }}", $"Error reading {file}: {ex.Message}");
+                _logger.LogError("{{ package_slug }}", $"Error reading {file}: {ex.Message}");
             }
         }
 
@@ -217,11 +217,11 @@ public class ProcessCommand : Command<ProcessCommand.Settings>
         {
             foreach (var r in results)
             {
-                _logger.LogInfo("{{ project_slug }}", $"Processed {r.Source} ({r.Length} bytes)");
+                _logger.LogInfo("{{ package_slug }}", $"Processed {r.Source} ({r.Length} bytes)");
             }
         }
 
-        _logger.LogInfo("{{ project_slug }}", "Completed successfully");
+        _logger.LogInfo("{{ package_slug }}", "Completed successfully");
         return 0;
     }
 

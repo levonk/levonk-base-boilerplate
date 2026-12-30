@@ -22,7 +22,7 @@
   "shell": {
     "init_hook": [
       "echo '🐍 Python environment initialized'",
-      "echo '📦 Project: {{ package_name | default(python-package) }}'",
+      "echo '📦 Project: {{ package_name | default('python-package') }}'",
       "echo '🔧 Python version: {{ python_version | default(3.14) }}'",
       "echo '🛠️  Use: just test && just lint'"
     ],
@@ -38,9 +38,9 @@
     }
   },
   "env": {
-    "PYTHONPATH": "{{ python_path | default(src) }}",
+    "PYTHONPATH": "{{ python_path | default('src') }}",
     "PYTHON_VERSION": "{{ python_version | default(3.14) }}",
-    "PACKAGE_NAME": "{{ package_name | default(python-package) }}",
+    "PACKAGE_NAME": "{{ package_name | default('python-package') }}",
     "PYTHONDONTWRITEBYTECODE": "1",
     "PYTHONUNBUFFERED": "1"
   },

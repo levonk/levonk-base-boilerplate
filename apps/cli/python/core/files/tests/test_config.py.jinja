@@ -6,7 +6,7 @@ import pytest
 import tempfile
 from pathlib import Path
 {% if include_advanced_config %}
-from {{ project_slug }}.config import ConfigManager, ConfigModel, ConfigSource
+from {{ package_slug }}.config import ConfigManager, ConfigModel, ConfigSource
 {% endif %}
 
 
@@ -100,9 +100,9 @@ class TestConfigManager:
         import os
 
         # Set environment variables
-        os.environ["{{ project_slug | upper | replace('-', '_') }}_LOG_LEVEL"] = "debug"
-        os.environ["{{ project_slug | upper | replace('-', '_') }}_COLOR"] = "never"
-        os.environ["{{ project_slug | upper | replace('-', '_') }}_QUIET"] = "true"
+        os.environ["{{ package_slug | upper | replace('-', '_') }}_LOG_LEVEL"] = "debug"
+        os.environ["{{ package_slug | upper | replace('-', '_') }}_COLOR"] = "never"
+        os.environ["{{ package_slug | upper | replace('-', '_') }}_QUIET"] = "true"
 
         try:
             manager = ConfigManager()
@@ -112,19 +112,19 @@ class TestConfigManager:
             assert manager.config.quiet is True
         finally:
             # Clean up
-            del os.environ["{{ project_slug | upper | replace('-', '_') }}_LOG_LEVEL"]
-            del os.environ["{{ project_slug | upper | replace('-', '_') }}_COLOR"]
-            del os.environ["{{ project_slug | upper | replace('-', '_') }}_QUIET"]
+            del os.environ["{{ package_slug | upper | replace('-', '_') }}_LOG_LEVEL"]
+            del os.environ["{{ package_slug | upper | replace('-', '_') }}_COLOR"]
+            del os.environ["{{ package_slug | upper | replace('-', '_') }}_QUIET"]
 
     def test_load_agent_mode_environment(self):
         """Test loading agent mode settings from environment variables."""
         import os
 
         # Set agent mode environment variables
-        os.environ["{{ project_slug | upper | replace('-', '_') }}_MODE"] = "human"
-        os.environ["{{ project_slug | upper | replace('-', '_') }}_DEFAULT_FORMAT"] = "json"
-        os.environ["{{ project_slug | upper | replace('-', '_') }}_TRUNCATION_LIMIT"] = "500"
-        os.environ["{{ project_slug | upper | replace('-', '_') }}_FIELDS_DEFAULT"] = "id,name,status"
+        os.environ["{{ package_slug | upper | replace('-', '_') }}_MODE"] = "human"
+        os.environ["{{ package_slug | upper | replace('-', '_') }}_DEFAULT_FORMAT"] = "json"
+        os.environ["{{ package_slug | upper | replace('-', '_') }}_TRUNCATION_LIMIT"] = "500"
+        os.environ["{{ package_slug | upper | replace('-', '_') }}_FIELDS_DEFAULT"] = "id,name,status"
 
         try:
             manager = ConfigManager()
@@ -135,10 +135,10 @@ class TestConfigManager:
             assert manager.config.fields_default == ["id", "name", "status"]
         finally:
             # Clean up
-            del os.environ["{{ project_slug | upper | replace('-', '_') }}_MODE"]
-            del os.environ["{{ project_slug | upper | replace('-', '_') }}_DEFAULT_FORMAT"]
-            del os.environ["{{ project_slug | upper | replace('-', '_') }}_TRUNCATION_LIMIT"]
-            del os.environ["{{ project_slug | upper | replace('-', '_') }}_FIELDS_DEFAULT"]
+            del os.environ["{{ package_slug | upper | replace('-', '_') }}_MODE"]
+            del os.environ["{{ package_slug | upper | replace('-', '_') }}_DEFAULT_FORMAT"]
+            del os.environ["{{ package_slug | upper | replace('-', '_') }}_TRUNCATION_LIMIT"]
+            del os.environ["{{ package_slug | upper | replace('-', '_') }}_FIELDS_DEFAULT"]
 
     def test_parse_toml_config(self):
         """Test parsing TOML configuration."""
@@ -245,7 +245,7 @@ color = "never"
 
             assert config_path.exists()
             content = config_path.read_text()
-            assert "{{ project_name }}" in content
+            assert "{{ package_name }}" in content
             assert "version = 1" in content
             assert "log_level" in content
 
@@ -356,7 +356,7 @@ class TestConfigIntegration:
         import os
 
         # Set environment variable
-        os.environ["{{ project_slug | upper | replace('-', '_') }}_LOG_LEVEL"] = "debug"
+        os.environ["{{ package_slug | upper | replace('-', '_') }}_LOG_LEVEL"] = "debug"
 
         try:
             manager = ConfigManager()
@@ -366,8 +366,8 @@ class TestConfigIntegration:
             assert manager.config.log_level == "debug"
             assert manager.config.version == 1
         finally:
-            if "{{ project_slug | upper | replace('-', '_') }}_LOG_LEVEL" in os.environ:
-                del os.environ["{{ project_slug | upper | replace('-', '_') }}_LOG_LEVEL"]
+            if "{{ package_slug | upper | replace('-', '_') }}_LOG_LEVEL" in os.environ:
+                del os.environ["{{ package_slug | upper | replace('-', '_') }}_LOG_LEVEL"]
     {% endif %}
 
     def test_config_precedence(self):
@@ -376,7 +376,7 @@ class TestConfigIntegration:
         import os
 
         # Set environment variable
-        os.environ["{{ project_slug | upper | replace('-', '_') }}_LOG_LEVEL"] = "warn"
+        os.environ["{{ package_slug | upper | replace('-', '_') }}_LOG_LEVEL"] = "warn"
 
         try:
             manager = ConfigManager()
@@ -386,8 +386,8 @@ class TestConfigIntegration:
             # Environment should override defaults
             assert manager.config.log_level == "warn"
         finally:
-            if "{{ project_slug | upper | replace('-', '_') }}_LOG_LEVEL" in os.environ:
-                del os.environ["{{ project_slug | upper | replace('-', '_') }}_LOG_LEVEL"]
+            if "{{ package_slug | upper | replace('-', '_') }}_LOG_LEVEL" in os.environ:
+                del os.environ["{{ package_slug | upper | replace('-', '_') }}_LOG_LEVEL"]
         {% else %}
         # Skip test if advanced config not enabled
         pytest.skip("Advanced config not enabled")
@@ -417,12 +417,12 @@ color = "always"
 """)
 
             # Set environment variable
-            os.environ["{{ project_slug | upper | replace('-', '_') }}_LOG_LEVEL"] = "warn"
+            os.environ["{{ package_slug | upper | replace('-', '_') }}_LOG_LEVEL"] = "warn"
 
             try:
                 # Initialize logger before creating ConfigManager
-                from {{ project_slug }}.logging import configure_logging, get_logger
-                configure_logging(name="{{ project_slug }}", quiet=True)
+                from {{ package_slug }}.logging import configure_logging, get_logger
+                configure_logging(name="{{ package_slug }}", quiet=True)
 
                 manager = ConfigManager()
                 manager._load_defaults()  # log_level = "info", color = "auto"
@@ -449,8 +449,8 @@ color = "always"
                 assert manager.config.color == "always"
 
             finally:
-                if "{{ project_slug | upper | replace('-', '_') }}_LOG_LEVEL" in os.environ:
-                    del os.environ["{{ project_slug | upper | replace('-', '_') }}_LOG_LEVEL"]
+                if "{{ package_slug | upper | replace('-', '_') }}_LOG_LEVEL" in os.environ:
+                    del os.environ["{{ package_slug | upper | replace('-', '_') }}_LOG_LEVEL"]
         {% else %}
         # Skip test if advanced config not enabled
         pytest.skip("Advanced config not enabled")

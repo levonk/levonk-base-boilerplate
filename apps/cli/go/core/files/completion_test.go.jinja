@@ -48,7 +48,7 @@ func TestCompletionCommand(t *testing.T) {
 
 			// Create a test root command
 			testCmd := &cobra.Command{
-				Use: "{{ project_slug }}",
+				Use: "{{ package_slug }}",
 			}
 			testCmd.AddCommand(completionCmd)
 
@@ -84,7 +84,7 @@ func TestBashCompletionContent(t *testing.T) {
 	}
 
 	output := out.String()
-	if !strings.Contains(output, "{{ project_slug }}") {
+	if !strings.Contains(output, "{{ package_slug }}") {
 		t.Errorf("bash completion does not contain project name")
 	}
 	if !strings.Contains(output, "complete") {
@@ -100,7 +100,7 @@ func TestZshCompletionContent(t *testing.T) {
 	}
 
 	output := out.String()
-	if !strings.Contains(output, "{{ project_slug }}") {
+	if !strings.Contains(output, "{{ package_slug }}") {
 		t.Errorf("zsh completion does not contain project name")
 	}
 	if !strings.Contains(output, "compdef") {
@@ -116,7 +116,7 @@ func TestFishCompletionContent(t *testing.T) {
 	}
 
 	output := out.String()
-	if !strings.Contains(output, "{{ project_slug }}") {
+	if !strings.Contains(output, "{{ package_slug }}") {
 		t.Errorf("fish completion does not contain project name")
 	}
 	if !strings.Contains(output, "complete") {

@@ -19,7 +19,7 @@ Each CLI command should define its output schema using the `SchemaRegistry`.
 Create field definitions for your command's output:
 
 ```rust
-use {{ project_slug }}::internal::schema::definition::FieldDefinition;
+use {{ package_slug }}::internal::schema::definition::FieldDefinition;
 
 let fields = vec![
     FieldDefinition::new("id", "Unique identifier", true),
@@ -35,7 +35,7 @@ let fields = vec![
 Create an output schema with the field definitions:
 
 ```rust
-use {{ project_slug }}::internal::schema::definition::OutputSchema;
+use {{ package_slug }}::internal::schema::definition::OutputSchema;
 
 let schema = OutputSchema::new("list-items")
     .with_field(FieldDefinition::new("id", "Unique identifier", true))
@@ -51,7 +51,7 @@ let schema = OutputSchema::new("list-items")
 Register the schema in a global registry:
 
 ```rust
-use {{ project_slug }}::internal::schema::definition::SchemaRegistry;
+use {{ package_slug }}::internal::schema::definition::SchemaRegistry;
 
 let mut registry = SchemaRegistry::new();
 registry.register("list-items", schema);
@@ -62,7 +62,7 @@ registry.register("list-items", schema);
 Apply the schema to TOON or JSON output:
 
 ```rust
-use {{ project_slug }}::internal::schema::selector::FieldSelector;
+use {{ package_slug }}::internal::schema::selector::FieldSelector;
 
 // Get CLI --fields argument
 let fields_arg = cli.fields.as_deref().unwrap_or("");
@@ -113,8 +113,8 @@ Set appropriate limits for list outputs:
 ## Example: Complete Command Implementation
 
 ```rust
-use {{ project_slug }}::internal::schema::{definition::*, selector::*};
-use {{ project_slug }}::internal::toon::{ToonArray, ToonObject, ToonValue};
+use {{ package_slug }}::internal::schema::{definition::*, selector::*};
+use {{ package_slug }}::internal::toon::{ToonArray, ToonObject, ToonValue};
 
 pub fn list_items(cli: &Cli) -> Result<()> {
     // Define schema
@@ -161,7 +161,7 @@ pub fn list_items(cli: &Cli) -> Result<()> {
     let limited_toon = toon_array.limit(selector.default_limit().unwrap_or(100));
 
     // Output
-    let output = {{ project_slug }}::internal::toon::encoder::to_string(&ToonValue::Array(limited_toon))?;
+    let output = {{ package_slug }}::internal::toon::encoder::to_string(&ToonValue::Array(limited_toon))?;
     println!("{}", output);
 
     Ok(())

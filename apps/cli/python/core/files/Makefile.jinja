@@ -1,6 +1,6 @@
 .PHONY: doctor bootstrap profile help clean clean-inner build build-inner install install-inner lint lint-inner test test-inner run run-inner docker-build docker-run
 
-PROJECT_SLUG := {{ project_slug }}
+PROJECT_SLUG := {{ package_slug }}
 NIX := $(shell if [ -x /nix/var/nix/profiles/default/bin/nix ]; then echo /nix/var/nix/profiles/default/bin/nix; else echo nix; fi)
 NIX_DEV := $(NIX) develop -c
 
@@ -73,14 +73,14 @@ test: doctor bootstrap ## Run tests (via nix dev shell)
 
 test-inner: ## Run tests
 	poetry install
-	poetry run pytest --cov={{ project_slug }}
+	poetry run pytest --cov={{ package_slug }}
 
 
 run: doctor bootstrap ## Run the application (use ARGS="..." to pass arguments) (via nix dev shell)
 	@$(NIX_DEV) $(MAKE) run-inner ARGS="$(ARGS)"
 
 run-inner: ## Run the application (use ARGS="..." to pass arguments)
-	poetry run python -m {{ project_slug }} $(ARGS)
+	poetry run python -m {{ package_slug }} $(ARGS)
 
 docker-build: ## Build docker image
 	docker build -t $(PROJECT_SLUG):latest .

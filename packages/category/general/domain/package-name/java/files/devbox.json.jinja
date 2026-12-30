@@ -5,6 +5,6 @@
   },
 {% endif %}
 "$schema": "https://raw.githubusercontent.com/jetify-com/devbox/0.18.3/.schema/devbox.schema.json"}
-,"shell": {"init_hook": ["echo '☕ Java environment initialized'", "echo '📦 Project: {{ package_name | default(java-package) }}'", "echo '🔧 Java version: {{ java_version | default(25) }}'", "echo '🛠️  Use: just test && just lint'"], "scripts": {"bootstrap": "just bootstrap-internal", "doctor": "just doctor-internal", "clean": "just clean-internal", "build": "just build-internal", "test": "just test-internal", "lint": "just lint-internal", "typecheck": "just typecheck-internal", "dev": "just dev-internal"}}
+,"shell": {"init_hook": ["echo '☕ Java environment initialized'", "echo '📦 Project: {{ package_name | default('java-package') }}'", "echo '🔧 Java version: {{ java_version | default(25) }}'", "echo '🛠️  Use: just test && just lint'"], "scripts": {"bootstrap": "just bootstrap-internal", "doctor": "just doctor-internal", "clean": "just clean-internal", "build": "just build-internal", "test": "just test-internal", "lint": "just lint-internal", "typecheck": "just typecheck-internal", "dev": "just dev-internal"}}
 },{% include "partials.bak/partials/devbox-partials/devbox-hooks-java.jinja" %}
 }

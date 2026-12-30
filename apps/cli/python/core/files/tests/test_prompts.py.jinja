@@ -2,7 +2,7 @@
 """Tests for prompt handling in CLI operations."""
 
 import pytest
-from {{project_slug}}.prompts import (
+from {{package_slug}}.prompts import (
     should_prompt,
     confirm,
     prompt_for_value,
@@ -10,7 +10,7 @@ from {{project_slug}}.prompts import (
     suppress_wrapped_tool_prompts,
     PromptSuppressionError,
 )
-from {{project_slug}}.mode import Mode
+from {{package_slug}}.mode import Mode
 
 
 def test_should_prompt_agent_mode():

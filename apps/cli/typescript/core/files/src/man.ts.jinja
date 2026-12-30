@@ -191,7 +191,7 @@ SIGINT (Ctrl+C)`;
  * Generate CONFIGURATION section
  */
 function generateConfiguration(programName: string): string {
-    const envPrefix = '{{ project_slug | upper | replace("-", "_") }}';
+    const envPrefix = '{{ package_slug | upper | replace("-", "_") }}';
     return `The ${programName} CLI can be configured via:
 .PP
 .RS

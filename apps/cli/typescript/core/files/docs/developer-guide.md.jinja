@@ -1,6 +1,6 @@
-# {{ project_name }} - Developer Guide
+# {{ package_name }} - Developer Guide
 
-This guide helps developers contribute to {{ project_name }} and understand its architecture.
+This guide helps developers contribute to {{ package_name }} and understand its architecture.
 
 ## Development Setup
 
@@ -16,7 +16,7 @@ This guide helps developers contribute to {{ project_name }} and understand its 
 ```bash
 # Clone the repository
 git clone {{ repository_url }}
-cd {{ project_slug }}
+cd {{ package_slug }}
 
 # Install dependencies
 pnpm install
@@ -249,7 +249,7 @@ new_option = "default"
 
 3. Add environment variable support:
 ```typescript
-const envPrefix = '{{ project_slug | upper | replace("-", "_") }}';
+const envPrefix = '{{ package_slug | upper | replace("-", "_") }}';
 const newOption = process.env[`${envPrefix}_NEW_OPTION`] || config.newOption;
 ```
 

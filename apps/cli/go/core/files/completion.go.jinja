@@ -10,19 +10,19 @@ import (
 var completionCmd = &cobra.Command{
 	Use:   "completion [bash|zsh|fish|powershell]",
 	Short: "Generate shell completion scripts",
-	Long: `Generate shell completion scripts for {{ project_slug }}.
+	Long: `Generate shell completion scripts for {{ package_slug }}.
 
 To load completions for Bash:
-  $ source <({{ project_slug }} completion bash)
+  $ source <({{ package_slug }} completion bash)
 
 To load completions for Zsh:
-  $ source <({{ project_slug }} completion zsh)
+  $ source <({{ package_slug }} completion zsh)
 
 To load completions for Fish:
-  $ {{ project_slug }} completion fish | source
+  $ {{ package_slug }} completion fish | source
 
 To load completions for PowerShell:
-  $ PS> {{ project_slug }} completion powershell | Out-String | Invoke-Expression
+  $ PS> {{ package_slug }} completion powershell | Out-String | Invoke-Expression
 `,
 	DisableFlagsInUseLine: true,
 	ValidArgs:             []string{"bash", "zsh", "fish", "powershell"},

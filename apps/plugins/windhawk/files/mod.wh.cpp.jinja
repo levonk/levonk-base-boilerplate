@@ -1,6 +1,6 @@
 // ==WindhawkMod==
 // @id              {{ plugin_id }}
-// @name            {{ plugin_name }}
+// @name            {{ package_name }}
 // @description     {{ plugin_description }}
 // @version         {{ plugin_version }}
 // @author          {{ author_name }}
@@ -21,7 +21,7 @@
 
 // ==WindhawkModReadme==
 /*
-# {{ plugin_name }}
+# {{ package_name }}
 {{ plugin_description }}
 
 # Getting started
@@ -55,7 +55,7 @@ void LoadSettings() {
 // The mod is being initialized, load settings, hook functions, and do other
 // initialization stuff if required.
 BOOL Wh_ModInit() {
-    Wh_Log(L"Init {{ plugin_name }}");
+    Wh_Log(L"Init {{ package_name }}");
 
     LoadSettings();
 
@@ -66,7 +66,7 @@ BOOL Wh_ModInit() {
 
 // The mod is being unloaded, free all allocated resources.
 void Wh_ModUninit() {
-    Wh_Log(L"Uninit {{ plugin_name }}");
+    Wh_Log(L"Uninit {{ package_name }}");
 }
 
 // The mod setting were changed, reload them.

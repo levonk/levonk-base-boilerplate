@@ -1,4 +1,4 @@
-# {{ project_name | default('rust-cli-app') }} - Rust CLI Development Commands
+# {{ package_name | default('rust-cli-app') }} - Rust CLI Development Commands
 # Standard justfile following ADR-20260131001
 
 {% include "partials.bak/partials/justfile-partials/logging.jinja" %}
@@ -7,11 +7,11 @@
 # re-exec via devbox run if not, or fail with doctor diagnostic.
 _devbox target *args:
     #!/usr/bin/env bash
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     if [ "${DEVBOX_SHELL_ENABLED:-0}" = "1" ]; then
-        exec just "{{target}}" {{args}}
+        exec just "{% raw %}{{target}}{% endraw %}" {% raw %}{{args}}{% endraw %}
     elif command -v devbox >/dev/null 2>&1; then
-        exec devbox run -- just "{{target}}" {{args}}
+        exec devbox run -- just "{% raw %}{{target}}{% endraw %}" {% raw %}{{args}}{% endraw %}
     else
         log_error "devbox not found in PATH."
         log_warn "Running doctor to diagnose environment issues..."
@@ -59,9 +59,9 @@ bootstrap:
 bootstrap_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     # Install dependencies and initialize memory management
-    log_end "Rust CLI bootstrap complete for {{ project_name | default('rust-cli-app') }}"
+    log_end "Rust CLI bootstrap complete for {{ package_name | default('rust-cli-app') }}"
 
     # Initialize tkr for task management
     if command -v tkr >/dev/null 2>&1; then
@@ -91,7 +91,7 @@ prime:
 prime_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     # Update repository and index documentation
     log_info "Updating repository..."
     git fetch || log_warn "git fetch failed (check remote connectivity)"
@@ -116,7 +116,7 @@ doctor_impl:
     #!/usr/bin/env bash
     set -euo pipefail
     # Check Rust CLI environment
-    echo "🔍 Checking {{ project_name | default('rust-cli-app') }} development environment..."
+    echo "🔍 Checking {{ package_name | default('rust-cli-app') }} development environment..."
     if ! cargo --version >/dev/null 2>&1; then
         echo "❌ Error: cargo not found" >&2
         echo "💡 Suggestion: Ensure Rust toolchain is installed" >&2
@@ -153,7 +153,7 @@ doctor_impl:
         echo "⚠️  WARNING: memory/ directory missing (run 'just bootstrap' to create)"
     fi
 
-    echo "🚀 Ready to develop {{ project_name | default('rust-cli-app') }}!"
+    echo "🚀 Ready to develop {{ package_name | default('rust-cli-app') }}!"
 
 # Quality checks (OPTIONAL but RECOMMENDED)
 quality:
@@ -163,7 +163,7 @@ quality:
 quality_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     just lint_impl
     just test_impl
     just typecheck_impl
@@ -178,8 +178,8 @@ validate:
 validate_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
-    log_start "Validating {{ project_name | default('rust-cli-app') }}"
+    {% raw %}{{_log}}{% endraw %}
+    log_start "Validating {{ package_name | default('rust-cli-app') }}"
     just format-check_impl
     just lint_impl
     just test_impl
@@ -198,10 +198,10 @@ doc-search_impl query=".":
     set -euo pipefail
     # Search memory and documentation with qmd
     if command -v qmd >/dev/null 2>&1; then
-        qmd search "{{query}}" | head -20
+        qmd search "{% raw %}{{query}}{% endraw %}" | head -20
     else
         echo "qmd not found - falling back to ripgrep..."
-        rg --type md "{{query}}" docs/ internal-docs/ memory/ || true
+        rg --type md "{% raw %}{{query}}{% endraw %}" docs/ internal-docs/ memory/ || true
     fi
 
 tasks:
@@ -225,7 +225,7 @@ task-ready:
 task-ready_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     # Get next available task
     if command -v tkr >/dev/null 2>&1; then
         tkr ready
@@ -240,7 +240,7 @@ task-start:
 task-start_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     # Start working on available task
     if command -v tkr >/dev/null 2>&1; then
         task_id=$(tkr ready | head -1 | cut -d' ' -f1)
@@ -259,7 +259,7 @@ task-start_impl:
 setup:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     log_end "Rust CLI development environment ready"
 
 # Internal targets - Actual implementation
@@ -267,7 +267,7 @@ setup:
 clean_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     # Clean build artifacts
     cargo clean
     log_end "Build artifacts removed"
@@ -281,16 +281,16 @@ build_impl:
 release_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     # Full release pipeline: quality checks + build
-    log_start "Starting release pipeline for {{ project_name | default('rust-cli-app') }}"
+    log_start "Starting release pipeline for {{ package_name | default('rust-cli-app') }}"
     just lint_impl
     just test_impl
     just typecheck_impl
     just audit_impl
     just outdated_impl
     just build-release_impl
-    log_end "Release complete! Binary available at target/release/{{ project_slug }}"
+    log_end "Release complete! Binary available at target/release/{{ package_slug }}"
 
 [private]
 build-release_impl:
@@ -340,7 +340,7 @@ serve:
 serve_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     # Start the HTTP server
     PORT="${HTTP_PORT:-{{ http_port }}}"
     HOST="${HTTP_HOST:-0.0.0.0}"
@@ -390,7 +390,7 @@ generate-man-pages:
 generate-man-pages_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     # Generate man pages from template
     MAN_DIR="docs/man"
     OUTPUT_DIR="target/man"
@@ -399,13 +399,13 @@ generate-man-pages_impl:
     mkdir -p "$OUTPUT_DIR"
 
     # Process man page template
-    if [ -f "$MAN_DIR/{{ project_slug }}.1.jinja" ]; then
+    if [ -f "$MAN_DIR/{{ package_slug }}.1.jinja" ]; then
         # For template-based approach, we'd use copier to render
         # For now, copy the template as-is (will be rendered during project generation)
-        cp "$MAN_DIR/{{ project_slug }}.1.jinja" "$OUTPUT_DIR/{{ project_slug }}.1"
-        log_end "Man page template copied to $OUTPUT_DIR/{{ project_slug }}.1"
+        cp "$MAN_DIR/{{ package_slug }}.1.jinja" "$OUTPUT_DIR/{{ package_slug }}.1"
+        log_end "Man page template copied to $OUTPUT_DIR/{{ package_slug }}.1"
     else
-        log_warn "Man page template not found at $MAN_DIR/{{ project_slug }}.1.jinja"
+        log_warn "Man page template not found at $MAN_DIR/{{ package_slug }}.1.jinja"
     fi
 
 install-man-pages:
@@ -415,7 +415,7 @@ install-man-pages:
 install-man-pages_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     # Install man pages to system man directory
     MAN_DIR="target/man"
     MAN_PATH="${MANPATH:-/usr/local/share/man}"
@@ -428,9 +428,9 @@ install-man-pages_impl:
     # Install man page (requires sudo)
     log_info "Installing man page to $MAN_PATH/man1/"
     sudo mkdir -p "$MAN_PATH/man1/"
-    sudo cp "$MAN_DIR/{{ project_slug }}.1" "$MAN_PATH/man1/"
+    sudo cp "$MAN_DIR/{{ package_slug }}.1" "$MAN_PATH/man1/"
     sudo mandb
-    log_end "Man page installed. Try 'man {{ project_slug }}' to view it."
+    log_end "Man page installed. Try 'man {{ package_slug }}' to view it."
 
 validate-man-pages:
     @just _devbox validate-man-pages_impl
@@ -439,10 +439,10 @@ validate-man-pages:
 validate-man-pages_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     # Validate man page format using man command
     MAN_DIR="target/man"
-    MAN_FILE="$MAN_DIR/{{ project_slug }}.1"
+    MAN_FILE="$MAN_DIR/{{ package_slug }}.1"
 
     if [ ! -f "$MAN_FILE" ]; then
         log_warn "Man page not found. Run 'just generate-man-pages' first."
@@ -480,7 +480,7 @@ validate-man-pages_impl:
 
 # Help target
 help:
-    echo "🦀 {{ project_name | default('rust-cli-app') }} - Rust CLI Application"
+    echo "🦀 {{ package_name | default('rust-cli-app') }} - Rust CLI Application"
     echo ""
     echo "Standard commands:"
     echo "  just bootstrap    - Initialize the development environment"

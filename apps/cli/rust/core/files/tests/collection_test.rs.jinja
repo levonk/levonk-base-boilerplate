@@ -1,8 +1,8 @@
 use anyhow::Result;
 use std::path::PathBuf;
 use tempfile::TempDir;
-use {{ project_slug }}::export::{DataExporter, DataImporter, ExportConfig, ImportConfig, ExportFormat, DataRecord, ExportManifest};
-use {{ project_slug }}::processor::{DataProcessor, ProcessingConfig, ProcessingOperation, FilterCriteria, AggregationSpec, TransformationSpec};
+use {{ package_slug }}::export::{DataExporter, DataImporter, ExportConfig, ImportConfig, ExportFormat, DataRecord, ExportManifest};
+use {{ package_slug }}::processor::{DataProcessor, ProcessingConfig, ProcessingOperation, FilterCriteria, AggregationSpec, TransformationSpec};
 
 #[test]
 fn test_export_config_defaults() {

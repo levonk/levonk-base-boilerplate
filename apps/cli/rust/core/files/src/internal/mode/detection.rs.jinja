@@ -87,7 +87,7 @@ pub fn detect_mode(
     }
     
     // 2. Check environment variable
-    let env_var_name = format!("{}_MODE", "{{ project_slug }}".to_uppercase().replace("-", "_"));
+    let env_var_name = format!("{}_MODE", "{{ package_slug }}".to_uppercase().replace("-", "_"));
     if let Ok(env_mode) = env::var(&env_var_name) {
         let mode = Mode::parse(&env_mode)
             .context(format!("Invalid mode in environment variable {}: {}", env_var_name, env_mode))?;
@@ -248,7 +248,7 @@ mod tests {
     
     #[test]
     fn test_env_var_precedence() {
-        let env_var_name = format!("{}_MODE", "{{ project_slug }}".to_uppercase().replace("-", "_"));
+        let env_var_name = format!("{}_MODE", "{{ package_slug }}".to_uppercase().replace("-", "_"));
         env::set_var(&env_var_name, "human");
         
         let detection = detect_mode(None, Some("agent")).unwrap();

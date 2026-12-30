@@ -10,7 +10,7 @@ use crate::security::SecurityUtils;
 const CONFIG_VERSION: u32 = 1;
 const PROJECT_QUALIFIER: &str = "com";
 const PROJECT_ORGANIZATION: &str = "myorg";
-const PROJECT_NAME: &str = "{{ project_slug }}";
+const PROJECT_NAME: &str = "{{ package_slug }}";
 
 /// Configuration structure with all supported fields
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
@@ -714,11 +714,11 @@ session_context_enabled = true
         manager.load_defaults().unwrap();
         
         // Set environment variables for AXI settings
-        std::env::set_var("{{ project_slug | upper | replace('-', '_') }}_MODE", "human");
-        std::env::set_var("{{ project_slug | upper | replace('-', '_') }}_DEFAULT_FORMAT", "json");
-        std::env::set_var("{{ project_slug | upper | replace('-', '_') }}_TRUNCATION_LIMIT", "500");
-        std::env::set_var("{{ project_slug | upper | replace('-', '_') }}_ENABLE_CONTEXTUAL_HELP", "false");
-        std::env::set_var("{{ project_slug | upper | replace('-', '_') }}_SESSION_CONTEXT_ENABLED", "true");
+        std::env::set_var("{{ package_slug | upper | replace('-', '_') }}_MODE", "human");
+        std::env::set_var("{{ package_slug | upper | replace('-', '_') }}_DEFAULT_FORMAT", "json");
+        std::env::set_var("{{ package_slug | upper | replace('-', '_') }}_TRUNCATION_LIMIT", "500");
+        std::env::set_var("{{ package_slug | upper | replace('-', '_') }}_ENABLE_CONTEXTUAL_HELP", "false");
+        std::env::set_var("{{ package_slug | upper | replace('-', '_') }}_SESSION_CONTEXT_ENABLED", "true");
         
         manager.load_environment().unwrap();
         
@@ -729,11 +729,11 @@ session_context_enabled = true
         assert_eq!(manager.config().session_context_enabled, true);
         
         // Clean up
-        std::env::remove_var("{{ project_slug | upper | replace('-', '_') }}_MODE");
-        std::env::remove_var("{{ project_slug | upper | replace('-', '_') }}_DEFAULT_FORMAT");
-        std::env::remove_var("{{ project_slug | upper | replace('-', '_') }}_TRUNCATION_LIMIT");
-        std::env::remove_var("{{ project_slug | upper | replace('-', '_') }}_ENABLE_CONTEXTUAL_HELP");
-        std::env::remove_var("{{ project_slug | upper | replace('-', '_') }}_SESSION_CONTEXT_ENABLED");
+        std::env::remove_var("{{ package_slug | upper | replace('-', '_') }}_MODE");
+        std::env::remove_var("{{ package_slug | upper | replace('-', '_') }}_DEFAULT_FORMAT");
+        std::env::remove_var("{{ package_slug | upper | replace('-', '_') }}_TRUNCATION_LIMIT");
+        std::env::remove_var("{{ package_slug | upper | replace('-', '_') }}_ENABLE_CONTEXTUAL_HELP");
+        std::env::remove_var("{{ package_slug | upper | replace('-', '_') }}_SESSION_CONTEXT_ENABLED");
     }
     
     #[test]

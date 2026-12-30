@@ -43,9 +43,9 @@ This directory contains comprehensive Docker boilerplates for creating secure, p
 
 **Configuration Options**:
 - `base_os`: Choose `debian` (default) or `alpine`
-- `_include_tests`: Generate test suite (default: true)
-- `_include_ui`: Add web UI component
-- `_ui_port`: Port for web UI (if included)
+- `include_tests`: Generate test suite (default: true)
+- `include_ui`: Add web UI component
+- `ui_port`: Port for web UI (if included)
 
 - **Generated Components**:
   - `Dockerfile` - OS-specific container definition
@@ -75,9 +75,9 @@ This directory contains comprehensive Docker boilerplates for creating secure, p
 - **Development**: Hot-reload support via docker-compose.override.yml
 
 **Configuration Options**:
-- `_include_ui`: Add web UI container
-- `_use_traefik`: Enable reverse proxy with TLS
-- `_enable_monitoring`: Add Prometheus metrics
+- `include_ui`: Add web UI container
+- `use_traefik`: Enable reverse proxy with TLS
+- `enable_monitoring`: Add Prometheus metrics
 - Custom domains and ports
 
 - **Generated Components**:
@@ -504,13 +504,13 @@ make health-check
 Each boilerplate supports extensive customization through copier variables:
 
 ```yaml
-_service_name: "my-service"
-_service_description: "A secure Docker service"
-_service_port: "8080"
-_service_health_endpoint: "/health"
-_include_ui: false
-_use_traefik: false
-_enable_monitoring: true
+package_name: "my-service"
+service_description: "A secure Docker service"
+service_port: "8080"
+service_health_endpoint: "/health"
+include_ui: false
+use_traefik: false
+enable_monitoring: true
 ```
 
 ### Extending Boilerplates

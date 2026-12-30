@@ -9,7 +9,7 @@ copier copy ./boilerplate/apps/infrastructure/ai-ollama-samples ./out/ai-ollama-
 ```
 
 Inputs:
-- `project_name`: folder name
+- `package_name`: folder name
 - `ollama_base_url`: default `http://ollama:11434`
 
 This repo uses `env.template` (no leading dot) to define ports and paths; copy it to `.env` in the runtime project, not here.

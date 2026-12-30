@@ -4,7 +4,7 @@
     "commit": "293d6abedf0478e681a4dfcfcb35b30fc796a32f"
   },
 {% endif %}
-  "name": "{{ project_name | default('kotlin-cli-app') }}",
+  "name": "{{ package_name | default('kotlin-cli-app') }}",
   "version": "0.1.0",
   "description": "{{ description | default('A Kotlin CLI application') }}",
   "packages": {
@@ -36,10 +36,10 @@
   },
   "env": {
     {% if include_postgres %}
-    "DATABASE_URL": "jdbc:postgresql://localhost/{{ project_name | default('kotlin-cli-app') }}",
+    "DATABASE_URL": "jdbc:postgresql://localhost/{{ package_name | default('kotlin-cli-app') }}",
     {% endif %}
     {% if include_sqlite %}
-    "DATABASE_URL": "jdbc:sqlite:./{{ project_name | default('kotlin-cli-app') }}.db",
+    "DATABASE_URL": "jdbc:sqlite:./{{ package_name | default('kotlin-cli-app') }}.db",
     {% endif %}
   },
   {% include "partials.bak/partials/devbox-partials/devbox-hooks-kotlin.jinja" %}

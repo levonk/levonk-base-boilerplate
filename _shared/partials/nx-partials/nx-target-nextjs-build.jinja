@@ -1,7 +1,7 @@
     "build": {
       "executor": "@nx/next:build",
       "options": {
-        "outputPath": "dist/{{ project_name | default('app') }}"
+        "outputPath": "dist/{{ package_name | default('app') }}"
       },
       "dependsOn": ["^build"],
       "cache": true

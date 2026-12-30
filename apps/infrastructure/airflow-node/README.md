@@ -9,7 +9,7 @@ copier copy ./boilerplate/apps/infrastructure/airflow-node ./out/airflow-node
 ```
 
 Inputs:
-- `project_name`: output folder and display name
+- `package_name`: output folder and display name
 - `base_image`: base to build from (prefer your org base image, fallback debian/alpine)
 - `python_version`: Python version to install when needed
 - `image_name`/`image_tag`: final image reference to publish and use in DAGs

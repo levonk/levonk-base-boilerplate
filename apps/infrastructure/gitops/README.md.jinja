@@ -65,16 +65,16 @@ This boilerplate provides a complete GitOps solution with:
 ```
 ├── deploy/
 │   ├── charts/                    # Helm charts
-│   │   └── {{ project_slug }}/    # Main application chart
+│   │   └── {{ package_slug }}/    # Main application chart
 │   ├── apps/                      # Application configurations
-│   │   └── {{ project_slug }}/    # Application-specific configs
+│   │   └── {{ package_slug }}/    # Application-specific configs
 │   │       ├── base/             # Base Kustomize configuration
 │   │       └── overlays/         # Environment-specific overlays
 │   │           ├── dev/           # Development environment
 │   │           ├── staging/       # Staging environment
 │   │           └── prod/          # Production environment
 │   ├── argocd/                    # ArgoCD application manifests
-│   │   └── {{ project_slug }}/    # ArgoCD applications
+│   │   └── {{ package_slug }}/    # ArgoCD applications
 │   └── clusters/                  # Cluster configurations
 │       ├── dev/                  # Development cluster
 │       ├── staging/              # Staging cluster
@@ -268,7 +268,7 @@ touch .envrc.local
 
 ### Development
 
-- **Namespace**: `{project_name}-dev`
+- **Namespace**: `{package_name}-dev`
 - **Replicas**: 1
 - **Resources**: Limited (CPU: 200m, Memory: 256Mi)
 - **Logging**: Debug level
@@ -276,7 +276,7 @@ touch .envrc.local
 
 ### Staging
 
-- **Namespace**: `{project_name}-staging`
+- **Namespace**: `{package_name}-staging`
 - **Replicas**: 2
 - **Resources**: Moderate (CPU: 1000m, Memory: 1Gi)
 - **Logging**: Info level
@@ -284,7 +284,7 @@ touch .envrc.local
 
 ### Production
 
-- **Namespace**: `{project_name}-prod`
+- **Namespace**: `{package_name}-prod`
 - **Replicas**: 3
 - **Resources**: Production (CPU: 2000m, Memory: 2Gi)
 - **Logging**: Warn level
@@ -296,7 +296,7 @@ touch .envrc.local
 ### Chart Structure
 
 ```
-deploy/charts/{{ project_slug }}/
+deploy/charts/{{ package_slug }}/
 ├── Chart.yaml              # Chart metadata
 ├── values.yaml            # Default values
 ├── templates/              # Template files
@@ -313,20 +313,20 @@ deploy/charts/{{ project_slug }}/
 
 ### Chart Values
 
-See `deploy/charts/{{ project_slug }}/values.yaml` for all available configuration options.
+See `deploy/charts/{{ package_slug }}/values.yaml` for all available configuration options.
 
 ### Environment-Specific Values
 
 Each environment has its own values overlay:
-- `deploy/apps/{{ project_slug }}/overlays/dev/kustomization.yaml`
-- `deploy/apps/{{ project_slug }}/overlays/staging/kustomization.yaml`
-- `deploy/apps/{{ project_slug }}/overlays/prod/kustomization.yaml`
+- `deploy/apps/{{ package_slug }}/overlays/dev/kustomization.yaml`
+- `deploy/apps/{{ package_slug }}/overlays/staging/kustomization.yaml`
+- `deploy/apps/{{ package_slug }}/overlays/prod/kustomization.yaml`
 
 ## Kustomize
 
 ### Base Configuration
 
-The base configuration is in `deploy/apps/{{ project_slug }}/base/kustomization.yaml` and includes:
+The base configuration is in `deploy/apps/{{ package_slug }}/base/kustomization.yaml` and includes:
 
 - Common labels and annotations
 - Namespace configuration
@@ -346,16 +346,16 @@ Each environment has its own overlay with specific configurations:
 
 ### ArgoCD
 
-ArgoCD applications are defined in `deploy/argocd/{{ project_slug }}/`:
+ArgoCD applications are defined in `deploy/argocd/{{ package_slug }}/`:
 
 ```bash
 # Apply ArgoCD applications
-kubectl apply -f deploy/argocd/{{ project_slug }}/
+kubectl apply -f deploy/argocd/{{ package_slug }}/
 
 # Sync applications
-argocd app sync {{ project_name }}
-argocd app sync {{ project_name }}-staging
-argocd app sync {{ project_name }}-prod
+argocd app sync {{ package_name }}
+argocd app sync {{ package_name }}-staging
+argocd app sync {{ package_name }}-prod
 ```
 
 ### Flux
@@ -364,12 +364,12 @@ Flux can be used for GitOps automation:
 
 ```bash
 # Generate Flux manifests
-flux generate kustomization {{ project_name }} \
-    --source=GitRepository/{{ project_name }} \
-    --path="./deploy/apps/{{ project_slug }}/overlays/dev"
+flux generate kustomization {{ package_name }} \
+    --source=GitRepository/{{ package_name }} \
+    --path="./deploy/apps/{{ package_slug }}/overlays/dev"
 
 # Sync Flux resources
-flux reconcile kustomization {{ project_name }}
+flux reconcile kustomization {{ package_name }}
 ```
 
 ## OCI Registry
@@ -380,13 +380,13 @@ Helm charts can be published to OCI registry:
 
 ```bash
 # Package chart
-helm package deploy/charts/{{ project_slug }}/
+helm package deploy/charts/{{ package_slug }}/
 
 # Push to OCI registry
-helm push {{ project_name }}-{{ chart_version }}.tgz oci://{{ oci_registry }}/{{ project_name }}
+helm push {{ package_name }}-{{ chart_version }}.tgz oci://{{ oci_registry }}/{{ package_name }}
 
 # Install from OCI registry
-helm install {{ project_name }} oci://{{ oci_registry }}/{{ project_name }} \
+helm install {{ package_name }} oci://{{ oci_registry }}/{{ package_name }} \
     --version {{ chart_version }}
 ```
 
@@ -399,7 +399,7 @@ oci:
   registry: "ghcr.io/myorg"
   enabled: true
   chart:
-    repository: "{{ oci_registry }}/{{ project_name }}"
+    repository: "{{ oci_registry }}/{{ package_name }}"
 ```
 
 ## Security
@@ -527,16 +527,16 @@ Pre-commit hooks are configured to run:
 
 ```bash
 # Debug deployment
-kubectl get events -n {{ project_name }}-dev --sort-by='.lastTimestamp'
+kubectl get events -n {{ package_name }}-dev --sort-by='.lastTimestamp'
 
 # Debug pods
-kubectl get pods -n {{ project_name }}-dev -o wide
+kubectl get pods -n {{ package_name }}-dev -o wide
 
 # Debug services
-kubectl get svc -n {{ project_name }}-dev -o yaml
+kubectl get svc -n {{ package_name }}-dev -o yaml
 
 # Debug ingress
-kubectl get ingress -n {{ project_name }}-dev -o yaml
+kubectl get ingress -n {{ package_name }}-dev -o yaml
 ```
 
 ## Contributing
@@ -574,12 +574,12 @@ For support and questions:
 
 ### Helm Unit Testing
 
-The boilerplate includes comprehensive Helm unit testing using the `helm-unittest` plugin. Tests are located in `deploy/charts/{{ project_slug }}/tests/` and cover all major chart components.
+The boilerplate includes comprehensive Helm unit testing using the `helm-unittest` plugin. Tests are located in `deploy/charts/{{ package_slug }}/tests/` and cover all major chart components.
 
 #### Test Structure
 
 ```
-deploy/charts/{{ project_slug }}/tests/
+deploy/charts/{{ package_slug }}/tests/
 ├── deployment_test.yaml      # Deployment resource tests
 ├── service_test.yaml         # Service resource tests
 ├── ingress_test.yaml         # Ingress resource tests

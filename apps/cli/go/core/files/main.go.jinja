@@ -18,11 +18,11 @@ import (
 	"github.com/spf13/cobra"
 	"github.com/spf13/viper"
 
-	"{{ project_slug }}/internal/content"
-	"{{ project_slug }}/internal/formatting"
-	"{{ project_slug }}/internal/prompts"
-	"{{ project_slug }}/internal/skill"
-	"{{ project_slug }}/internal/suggestions"
+	"{{ package_slug }}/internal/content"
+	"{{ package_slug }}/internal/formatting"
+	"{{ package_slug }}/internal/prompts"
+	"{{ package_slug }}/internal/skill"
+	"{{ package_slug }}/internal/suggestions"
 )
 
 var (
@@ -64,7 +64,7 @@ var (
 	version = "1.0.0"
 
 	rootCmd = &cobra.Command{
-		Use:   "{{ project_slug }} [inputs...]",
+		Use:   "{{ package_slug }} [inputs...]",
 		Short: "{{ description }}",
 		Long: `{{ description }}
 
@@ -195,14 +195,14 @@ Prompt Behavior:
     - No interactive prompts in agent mode (non-interactive environment)
 
   Error Structure (TOON):
-    error[type:config,message:Configuration file not found,suggestion:Run '{{ project_slug }} config init',exit_code:3]
+    error[type:config,message:Configuration file not found,suggestion:Run '{{ package_slug }} config init',exit_code:3]
 
   Error Structure (JSON):
     {
       "error": {
         "type": "config",
         "message": "Configuration file not found",
-        "suggestion": "Run '{{ project_slug }} config init'",
+        "suggestion": "Run '{{ package_slug }} config init'",
         "exit_code": 3
       }
     }
@@ -264,9 +264,9 @@ Idempotent Operations:
     - Clear feedback when operations are skipped
 
 Examples:
-  {{ project_slug }} file.txt
-  {{ project_slug }} "**/*.txt"
-  cat file.txt | {{ project_slug }} -`,
+  {{ package_slug }} file.txt
+  {{ package_slug }} "**/*.txt"
+  cat file.txt | {{ package_slug }} -`,
 		Version: version,
 		RunE: func(cmd *cobra.Command, args []string) error {
 			ctx := cmd.Context()
@@ -815,7 +815,7 @@ func init() {
 	cobra.OnInitialize(initConfig)
 
 	// Persistent flags
-	rootCmd.PersistentFlags().StringVar(&cfgFile, "config", "", "config file (default is $HOME/.config/{{ project_slug }}/config.yaml)")
+	rootCmd.PersistentFlags().StringVar(&cfgFile, "config", "", "config file (default is $HOME/.config/{{ package_slug }}/config.yaml)")
 	rootCmd.PersistentFlags().BoolVar(&jsonOutput, "json", false, "Output results as JSON")
 	rootCmd.PersistentFlags().BoolVar(&toonFlag, "toon", false, "Output results in TOON format (token-efficient)")
 	rootCmd.PersistentFlags().StringVar(&formatFlag, "format", "", "Output format: toon, json, human (default: auto-detect based on mode)")
@@ -877,9 +877,9 @@ func initConfig() {
 		// If no config files found, use default user config path
 		if len(configPaths) == 0 {
 			configDir, _ := os.UserConfigDir()
-			viper.AddConfigPath(configDir + "/{{ project_slug }}")
+			viper.AddConfigPath(configDir + "/{{ package_slug }}")
 			viper.SetConfigName("config")
-			configPath = configDir + "/{{ project_slug }}/config.yaml"
+			configPath = configDir + "/{{ package_slug }}/config.yaml"
 		}
 	}
 
@@ -902,7 +902,7 @@ func initConfig() {
 	}
 
 	// Set environment variable prefix
-	viper.SetEnvPrefix("{{ project_slug | upper | replace('-', '_') }}")
+	viper.SetEnvPrefix("{{ package_slug | upper | replace('-', '_') }}")
 	viper.AutomaticEnv()
 
 	// Read config file (will use the highest priority one found)

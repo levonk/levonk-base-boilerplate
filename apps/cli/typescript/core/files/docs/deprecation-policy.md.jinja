@@ -1,10 +1,10 @@
 # Deprecation Policy
 
-This document describes the deprecation policy for {{ project_name }}, following CLI Tool Standards ADR requirement #35.
+This document describes the deprecation policy for {{ package_name }}, following CLI Tool Standards ADR requirement #35.
 
 ## Overview
 
-{{ project_name }} follows a clear deprecation policy to provide users with ample time to migrate to new features before legacy support is removed. This policy ensures backward compatibility while allowing the project to evolve and improve.
+{{ package_name }} follows a clear deprecation policy to provide users with ample time to migrate to new features before legacy support is removed. This policy ensures backward compatibility while allowing the project to evolve and improve.
 
 ## Key Principles
 
@@ -63,12 +63,12 @@ Deprecation warnings are enabled by default. You can control them via:
 
 **Command-line flag:**
 ```bash
-{{ project_slug }} --no-deprecation-warnings
+{{ package_slug }} --no-deprecation-warnings
 ```
 
 **Configuration file:**
 ```toml
-[{{ project_slug }}]
+[{{ package_slug }}]
 deprecation_warnings_enabled = false
 ```
 
@@ -83,7 +83,7 @@ You can suppress warnings for specific deprecated features:
 
 **Configuration file:**
 ```toml
-[{{ project_slug }}]
+[{{ package_slug }}]
 deprecation_suppressed_warnings = ["old-flag", "legacy-api"]
 ```
 
@@ -92,7 +92,7 @@ deprecation_suppressed_warnings = ["old-flag", "legacy-api"]
 To see the status of all deprecated features:
 
 ```bash
-{{ project_slug }} --deprecation-status
+{{ package_slug }} --deprecation-status
 ```
 
 This outputs a JSON report with:

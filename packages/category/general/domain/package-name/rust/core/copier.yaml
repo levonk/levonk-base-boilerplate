@@ -2,6 +2,9 @@ _min_copier_version: "9.17.1"
 _subdirectory: files
 _templates_suffix: .jinja
 
+_envops:
+  undefined: jinja2.StrictUndefined
+
 # Basic project information
 package_name:
   type: str
@@ -46,7 +49,7 @@ REPO_ROOT:
   help: "Project root path used inside .envrc (relative to the .envrc file)"
   default: "."
 
-description:
+package_description:
   type: str
   help: Short description of the package
   default: "A Rust package"
@@ -147,4 +150,14 @@ include_tokio:
 include_wasm:
   type: bool
   help: Include WebAssembly (WASM) support?
+  default: false
+
+include_nix:
+  type: bool
+  help: Include Nix development shell configuration?
+  default: false
+
+include_thiserror:
+  type: bool
+  help: Include thiserror for error handling?
   default: false

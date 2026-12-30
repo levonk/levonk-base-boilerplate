@@ -1,6 +1,11 @@
-package_name:
+_min_copier_version: "9.17.1"
 _subdirectory: files
 _templates_suffix: .jinja
+
+_envops:
+  undefined: jinja2.StrictUndefined
+
+package_name:
   type: str
   help: What is the project name?
   default: "my-cli-tool"
@@ -8,12 +13,12 @@ _templates_suffix: .jinja
 package_slug:
   type: str
   help: What is the project slug? (e.g. my-tool)
-  default: "{{ project_name | lower | replace(' ', '-') }}"
+  default: "{{ package_name | lower | replace(' ', '-') }}"
 
 project_class_name:
   type: str
   help: Ruby Class Name
-  default: "{{ project_name | title | replace(' ', '') }}"
+  default: "{{ package_name | title | replace(' ', '') }}"
 
 # REPO_ROOT is used by .envrc.jinja and the shared _shared/dot_envrc.jinja
 # partial as the project root path. At copy time the project root is the
@@ -32,3 +37,68 @@ version:
   type: str
   help: Initial version
   default: "0.1.0"
+
+include_cliui:
+  type: bool
+  help: "Include CLI UI?"
+  default: false
+
+include_colorize:
+  type: bool
+  help: "Include Colorize?"
+  default: false
+
+include_development:
+  type: bool
+  help: "Include development tools?"
+  default: false
+
+include_httparty:
+  type: bool
+  help: "Include HTTParty?"
+  default: false
+
+include_json:
+  type: bool
+  help: "Include JSON support?"
+  default: false
+
+include_mysql2:
+  type: bool
+  help: "Include mysql2?"
+  default: false
+
+include_pg:
+  type: bool
+  help: "Include pg?"
+  default: false
+
+include_rails:
+  type: bool
+  help: "Include Rails?"
+  default: false
+
+include_redis:
+  type: bool
+  help: "Include Redis?"
+  default: false
+
+include_sinatra:
+  type: bool
+  help: "Include Sinatra?"
+  default: false
+
+include_sqlite3:
+  type: bool
+  help: "Include sqlite3?"
+  default: false
+
+include_thor:
+  type: bool
+  help: "Include Thor?"
+  default: false
+
+include_yaml:
+  type: bool
+  help: "Include YAML support?"
+  default: false

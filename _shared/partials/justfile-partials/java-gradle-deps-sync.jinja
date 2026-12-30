@@ -5,7 +5,7 @@
 sync-deps:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     # Synchronize Gradle lock file with build.gradle
     # Called by pre-commit target when build.gradle is modified
     log_start "Syncing Gradle dependencies"
@@ -16,7 +16,7 @@ sync-deps:
 pre-commit:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     # Pre-commit hook orchestration - called by git pre-commit hook
     # This target can call multiple validation targets
     log_start "Running pre-commit checks"

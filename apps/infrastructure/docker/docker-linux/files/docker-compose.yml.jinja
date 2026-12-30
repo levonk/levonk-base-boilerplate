@@ -1,6 +1,6 @@
 ---
-# {{ _service_name | title }} Docker Compose Configuration
-# Generated secure docker-compose configuration for {{ _service_description | lower }}
+# {{ package_name | title }} Docker Compose Configuration
+# Generated secure docker-compose configuration for {{ service_description | lower }}
 
 # Default logging configuration - use json-file with rotation
 x-logging: &default-logging
@@ -13,14 +13,14 @@ x-logging: &default-logging
 
 
 services:
-  localnet-app-{{ _service_name_slug }}:
+  localnet-app-{{ package_slug }}:
     build:
       context: .
-      dockerfile: ./Dockerfile.{{ _service_name_slug }}
-    container_name: localnet-app-{{ _service_name_slug }}
+      dockerfile: ./Dockerfile.{{ package_slug }}
+    container_name: localnet-app-{{ package_slug }}
     restart: unless-stopped
     logging: *default-logging
-    user: "${{ _env_prefix }}_PUID:-1000}:${{ _env_prefix }}_PGID:-1000}"
+    user: "${{ '{' }}{{ env_prefix }}_PUID:-1000}:${{ '{' }}{{ env_prefix }}_PGID:-1000}"
     read_only: true
     tmpfs:
       - /tmp
@@ -29,65 +29,65 @@ services:
     security_opt:
       - no-new-privileges:true
     ports:
-      - "${{ _env_prefix }}_HOST_IP:-0.0.0.0}:${{ _env_prefix }}_HOST_PORT:-{{ _service_port }}:${{ _env_prefix }}_CONTAINER_IP:-0.0.0.0}:${{ _env_prefix }}_CONTAINER_PORT:-{{ _service_port }}}"
+      - "${{ '{' }}{{ env_prefix }}_HOST_IP:-0.0.0.0}:${{ '{' }}{{ env_prefix }}_HOST_PORT:-{{ service_port }}:${{ '{' }}{{ env_prefix }}_CONTAINER_IP:-0.0.0.0}:${{ '{' }}{{ env_prefix }}_CONTAINER_PORT:-{{ service_port }}}"
     environment:
 {% include "files/partials/docker-compose/env-core.jinja" %}
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:{{ _service_port }}{{ _service_health_endpoint }}"]
+      test: ["CMD", "curl", "-f", "http://localhost:{{ service_port }}{{ service_health_endpoint }}"]
       interval: 30s
       timeout: 10s
       retries: 3
       start_period: 30s
     networks:
-      - {{ _service_name_slug }}-network
+      - {{ package_slug }}-network
 
 {% include "files/partials/docker-linux/docker-compose-service-debug.jinja" %}
-{% if _include_ui %}
+{% if include_ui %}
     depends_on:
-      {{ _service_name_slug }}-ui:
+      {{ package_slug }}-ui:
         condition: service_healthy
 
-  {{ _service_name_slug }}-ui:
+  {{ package_slug }}-ui:
     build:
       context: ./ui
       dockerfile: docker/Dockerfile
-    container_name: {{ _service_name_slug }}-ui
+    container_name: {{ package_slug }}-ui
     restart: unless-stopped
     ports:
-      - "{{ _ui_port }}:{{ _ui_port }}"
+      - "{{ ui_port }}:{{ ui_port }}"
     environment:
       - NODE_ENV=production
-      - API_URL=http://{{ _service_name_slug }}:{{ _service_port }}
+      - API_URL=http://{{ package_slug }}:{{ service_port }}
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:{{ _ui_port }}/health"]
+      test: ["CMD", "curl", "-f", "http://localhost:{{ ui_port }}/health"]
       interval: 30s
       timeout: 10s
       retries: 3
       start_period: 30s
     networks:
-      - {{ _service_name_slug }}-network
+      - {{ package_slug }}-network
 {% endif %}
-{% if _use_traefik %}
+{% if use_traefik %}
     labels:
       - "dev.quenary.tugtainer.protected=false"
       - "traefik.enable=true"
-      - "traefik.http.routers.{{ _service_name_slug }}.rule=Host(`{{ _service_name_slug }}.{{ _domain }}`)"
-      - "traefik.http.routers.{{ _service_name_slug }}.tls.certresolver=letsencrypt"
-      - "traefik.http.services.{{ _service_name_slug }}.loadbalancer.server.port={{ _service_port }}"
-{% if _enable_monitoring %}
-      - "traefik.http.middlewares.{{ _service_name_slug }}-metrics.forwardauth.address=http://prometheus:9090"
-      - "traefik.http.routers.{{ _service_name_slug }}-metrics.rule=Host(`metrics.{{ _domain }}`)"
+      - "traefik.http.routers.{{ package_slug }}.rule=Host(`{{ package_slug }}.{{ domain }}`)"
+      - "traefik.http.routers.{{ package_slug }}.tls.certresolver=letsencrypt"
+      - "traefik.http.services.{{ package_slug }}.loadbalancer.server.port={{ service_port }}"
+{% if enable_monitoring %}
+      - "traefik.http.middlewares.{{ package_slug }}-metrics.forwardauth.address=http://prometheus:9090"
+      - "traefik.http.routers.{{ package_slug }}-metrics.rule=Host(`metrics.{{ domain }}`)"
 {% endif %}
 {% endif %}
-{% if _enable_monitoring %}
+{% if enable_monitoring %}
     labels:
       - "prometheus.io/scrape=true"
-      - "prometheus.io/port={{ _service_port }}"
+      - "prometheus.io/port={{ service_port }}"
       - "prometheus.io/path=/metrics"
 {% endif %}
 
 networks:
-  {{ _service_name_slug }}-network:
+  {{ package_slug }}-network:
     driver: bridge
     ipam:
       config:

@@ -8,7 +8,7 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"{{ project_slug }}/internal/idempotency"
+	"{{ package_slug }}/internal/idempotency"
 )
 
 func TestInstallCompletions(t *testing.T) {
@@ -22,7 +22,7 @@ func TestInstallCompletions(t *testing.T) {
 
 	// Create a test command
 	cmd := &cobra.Command{
-		Use: "{{ project_slug }}",
+		Use: "{{ package_slug }}",
 	}
 
 	// Create logger and idempotency handler
@@ -37,19 +37,19 @@ func TestInstallCompletions(t *testing.T) {
 	}
 
 	// Verify bash completion file exists
-	bashFile := filepath.Join(tmpDir, ".local", "share", "bash-completion", "completions", "{{ project_slug }}")
+	bashFile := filepath.Join(tmpDir, ".local", "share", "bash-completion", "completions", "{{ package_slug }}")
 	if _, err := os.Stat(bashFile); os.IsNotExist(err) {
 		t.Errorf("bash completion file not created: %s", bashFile)
 	}
 
 	// Verify zsh completion file exists
-	zshFile := filepath.Join(tmpDir, ".local", "share", "zsh", "site-functions", "_{{ project_slug }}")
+	zshFile := filepath.Join(tmpDir, ".local", "share", "zsh", "site-functions", "_{{ package_slug }}")
 	if _, err := os.Stat(zshFile); os.IsNotExist(err) {
 		t.Errorf("zsh completion file not created: %s", zshFile)
 	}
 
 	// Verify fish completion file exists
-	fishFile := filepath.Join(tmpDir, ".local", "share", "fish", "completions", "{{ project_slug }}.fish")
+	fishFile := filepath.Join(tmpDir, ".local", "share", "fish", "completions", "{{ package_slug }}.fish")
 	if _, err := os.Stat(fishFile); os.IsNotExist(err) {
 		t.Errorf("fish completion file not created: %s", fishFile)
 	}
@@ -66,7 +66,7 @@ func TestUninstallCompletions(t *testing.T) {
 
 	// Create a test command
 	cmd := &cobra.Command{
-		Use: "{{ project_slug }}",
+		Use: "{{ package_slug }}",
 	}
 
 	// Create logger and idempotency handler
@@ -87,19 +87,19 @@ func TestUninstallCompletions(t *testing.T) {
 	}
 
 	// Verify bash completion file is removed
-	bashFile := filepath.Join(tmpDir, ".local", "share", "bash-completion", "completions", "{{ project_slug }}")
+	bashFile := filepath.Join(tmpDir, ".local", "share", "bash-completion", "completions", "{{ package_slug }}")
 	if _, err := os.Stat(bashFile); !os.IsNotExist(err) {
 		t.Errorf("bash completion file not removed: %s", bashFile)
 	}
 
 	// Verify zsh completion file is removed
-	zshFile := filepath.Join(tmpDir, ".local", "share", "zsh", "site-functions", "_{{ project_slug }}")
+	zshFile := filepath.Join(tmpDir, ".local", "share", "zsh", "site-functions", "_{{ package_slug }}")
 	if _, err := os.Stat(zshFile); !os.IsNotExist(err) {
 		t.Errorf("zsh completion file not removed: %s", zshFile)
 	}
 
 	// Verify fish completion file is removed
-	fishFile := filepath.Join(tmpDir, ".local", "share", "fish", "completions", "{{ project_slug }}.fish")
+	fishFile := filepath.Join(tmpDir, ".local", "share", "fish", "completions", "{{ package_slug }}.fish")
 	if _, err := os.Stat(fishFile); !os.IsNotExist(err) {
 		t.Errorf("fish completion file not removed: %s", fishFile)
 	}
@@ -116,7 +116,7 @@ func TestInstallIdempotency(t *testing.T) {
 
 	// Create a test command
 	cmd := &cobra.Command{
-		Use: "{{ project_slug }}",
+		Use: "{{ package_slug }}",
 	}
 
 	// Create logger and idempotency handler
@@ -137,7 +137,7 @@ func TestInstallIdempotency(t *testing.T) {
 	}
 
 	// Verify files still exist
-	bashFile := filepath.Join(tmpDir, ".local", "share", "bash-completion", "completions", "{{ project_slug }}")
+	bashFile := filepath.Join(tmpDir, ".local", "share", "bash-completion", "completions", "{{ package_slug }}")
 	if _, err := os.Stat(bashFile); os.IsNotExist(err) {
 		t.Errorf("bash completion file missing after second install: %s", bashFile)
 	}
@@ -176,7 +176,7 @@ func TestIdempotentExitCodeZero(t *testing.T) {
 	ctx := context.Background()
 
 	// Install completions first time
-	cmd := &cobra.Command{Use: "{{ project_slug }}"}
+	cmd := &cobra.Command{Use: "{{ package_slug }}"}
 	err := installCompletions(ctx, cmd, handler)
 	if err != nil {
 		t.Fatalf("first install failed: %v", err)

@@ -13,7 +13,7 @@ import (
 func TestRunGenMan(t *testing.T) {
 	// Create a test command
 	cmd := &cobra.Command{
-		Use:   "{{ project_slug }}",
+		Use:   "{{ package_slug }}",
 		Short: "{{ description }}",
 		Long:  "{{ description }}",
 	}
@@ -55,7 +55,7 @@ func TestRunGenMan(t *testing.T) {
 func TestGenManToFile(t *testing.T) {
 	// Create a test command
 	cmd := &cobra.Command{
-		Use:   "{{ project_slug }}",
+		Use:   "{{ package_slug }}",
 		Short: "{{ description }}",
 		Long:  "{{ description }}",
 	}
@@ -70,7 +70,7 @@ func TestGenManToFile(t *testing.T) {
 	}
 
 	// Check that file was created
-	manFile := filepath.Join(tmpDir, "{{ project_slug }}.1")
+	manFile := filepath.Join(tmpDir, "{{ package_slug }}.1")
 	if _, err := os.Stat(manFile); os.IsNotExist(err) {
 		t.Error("Man page file was not created")
 	}
@@ -96,7 +96,7 @@ func TestGenManToFile(t *testing.T) {
 func TestInstallManPage(t *testing.T) {
 	// Create a test command
 	cmd := &cobra.Command{
-		Use:   "{{ project_slug }}",
+		Use:   "{{ package_slug }}",
 		Short: "{{ description }}",
 		Long:  "{{ description }}",
 	}
@@ -121,7 +121,7 @@ func TestInstallManPage(t *testing.T) {
 	}
 
 	// Check that file was created
-	manFile := filepath.Join(manDir, "{{ project_slug }}.1")
+	manFile := filepath.Join(manDir, "{{ package_slug }}.1")
 	if _, err := os.Stat(manFile); os.IsNotExist(err) {
 		t.Error("Man page file was not created")
 	}
@@ -131,7 +131,7 @@ func TestUninstallManPage(t *testing.T) {
 	// Create temporary directory to simulate home
 	tmpDir := t.TempDir()
 	manDir := filepath.Join(tmpDir, ".local", "share", "man", "man1")
-	manFile := filepath.Join(manDir, "{{ project_slug }}.1")
+	manFile := filepath.Join(manDir, "{{ package_slug }}.1")
 
 	// Create the man page file first
 	err := os.MkdirAll(manDir, 0755)

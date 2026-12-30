@@ -1,0 +1,46 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: {{ package_name }}-staging
+  namespace: argocd
+  labels:
+    app.kubernetes.io/name: {{ package_name }}
+    app.kubernetes.io/component: {{ package_name }}
+    app.kubernetes.io/part-of: {{ package_name }}
+    environment: staging
+  annotations:
+    argocd.argoproj.io/sync-options: CreateNamespace=true
+    argocd.argoproj.io/compare-options: IgnoreExtraneousLabels
+spec:
+  project: default
+  source:
+    repoURL: {{ repo_url }}
+    targetRevision: HEAD
+    path: deploy/apps/{{ package_slug }}/overlays/staging
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: {{ package_name }}-staging
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+      - PrunePropagationPolicy=foreground
+      - PruneLast=true
+  ignoreDifferences:
+    - group: apps
+      kind: Deployment
+      jsonPointers:
+        - /spec/replicas
+    - group: autoscaling
+      kind: HorizontalPodAutoscaler
+      jsonPointers:
+        - /spec/minReplicas
+        - /spec/maxReplicas
+  retry:
+    limit: 5
+    backoff:
+      duration: 5s
+      factor: 2
+      maxDuration: 3m

@@ -4,7 +4,7 @@
 
 ### Overview
 
-This release implements comprehensive CLI Tool Standards ADR compliance for {{ project_name }}, providing a production-ready TypeScript CLI boilerplate with 35 standards across 9 development phases.
+This release implements comprehensive CLI Tool Standards ADR compliance for {{ package_name }}, providing a production-ready TypeScript CLI boilerplate with 35 standards across 9 development phases.
 
 ### Major Features
 
@@ -93,10 +93,10 @@ npm start -- --install
 Configuration is loaded from multiple sources in order of precedence:
 
 1. CLI arguments (highest)
-2. Environment variables ({{ PROJECT_SLUG }}_*)
-3. Local project config (./.{{ project_slug }}/config.toml)
-4. User config (~/.config/{{ project_slug }}/config.toml)
-5. System config (/etc/{{ project_slug }}/config.toml)
+2. Environment variables ({{ package_slug | upper | replace('-', '_') }}_*)
+3. Local project config (./.{{ package_slug }}/config.toml)
+4. User config (~/.config/{{ package_slug }}/config.toml)
+5. System config (/etc/{{ package_slug }}/config.toml)
 6. Hardcoded defaults (lowest)
 
 ### Testing

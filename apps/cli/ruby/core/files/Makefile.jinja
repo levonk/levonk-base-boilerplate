@@ -1,6 +1,6 @@
 .PHONY: doctor bootstrap profile help clean clean-inner build build-inner install install-inner lint lint-inner test test-inner run run-inner docker-build docker-run
 
-PROJECT_SLUG := {{ project_slug }}
+PROJECT_SLUG := {{ package_slug }}
 NIX := $(shell if [ -x /nix/var/nix/profiles/default/bin/nix ]; then echo /nix/var/nix/profiles/default/bin/nix; else echo nix; fi)
 NIX_DEV := $(NIX) develop -c
 
@@ -76,7 +76,7 @@ run: doctor bootstrap ## Run the application (use ARGS=\"...\" to pass arguments
 	@$(NIX_DEV) $(MAKE) run-inner ARGS="$(ARGS)"
 
 run-inner: ## Run the application (use ARGS=\"...\" to pass arguments)
-	bundle exec ruby {{ project_slug }}.rb $(ARGS)
+	bundle exec ruby {{ package_slug }}.rb $(ARGS)
 
 docker-build: ## Build docker image
 	docker build -t $(PROJECT_SLUG):latest .

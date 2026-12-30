@@ -4,12 +4,12 @@
     "commit": "293d6abedf0478e681a4dfcfcb35b30fc796a32f"
   },
 {% endif %}
-  "name": "{{ project_name | default('bash-cli-app') }}",
+  "name": "{{ package_name | default('bash-cli-app') }}",
   "version": "0.1.0",
   "description": "{{ project_description | default('A Bash CLI application') }}",
   "shell": {
     "init": [
-      "echo '🐚 Setting up {{ project_name | default('bash-cli-app') }} development environment...'"
+      "echo '🐚 Setting up {{ package_name | default('bash-cli-app') }} development environment...'"
     ],
     "scripts": {
       "build": "shellcheck *.sh",
@@ -19,11 +19,11 @@
       "lint": "shellcheck *.sh && shfmt -d *.sh",
       "format": "shfmt -w *.sh",
       "format-check": "shfmt -d *.sh",
-      "run": "./bin/{{ project_slug | default(project_name | lower | replace(' ', '-')) }}",
-      "dev": "shellcheck -i *.sh && ./bin/{{ project_slug | default(project_name | lower | replace(' ', '-')) }}",
+      "run": "./bin/{{ package_slug | default(package_name | lower | replace(' ', '-')) }}",
+      "dev": "shellcheck -i *.sh && ./bin/{{ package_slug | default(package_name | lower | replace(' ', '-')) }}",
       "clean": "rm -f coverage.xml",
-      "install": "install -m 755 bin/{{ project_slug | default(project_name | lower | replace(' ', '-')) }} ~/.local/bin/",
-      "uninstall": "rm -f ~/.local/bin/{{ project_slug | default(project_name | lower | replace(' ', '-')) }}",
+      "install": "install -m 755 bin/{{ package_slug | default(package_name | lower | replace(' ', '-')) }} ~/.local/bin/",
+      "uninstall": "rm -f ~/.local/bin/{{ package_slug | default(package_name | lower | replace(' ', '-')) }}",
       "check": "shellcheck -S error *.sh && shfmt -d *.sh"
     }
   },

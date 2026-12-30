@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "description": "Development environment for boilerplate scaffolding",
   "packages": {
-    "copier": "",
+    "copier": "9.17.1",
     "git": "",
     "difftastic": "",
     "delta": "",

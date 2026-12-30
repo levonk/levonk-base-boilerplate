@@ -1,0 +1,12 @@
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: {{ package_slug }}
+spec:
+  source:
+    repoURL: https://github.com/levonk/{{ package_slug }}
+    path: apps/{{ package_slug }}/overlays/dev
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: {{ package_slug }}

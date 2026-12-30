@@ -8,5 +8,5 @@ WORKDIR /app
 RUN adduser --disabled-password --gecos "" appuser
 COPY --from=build /app/out /app/
 USER appuser
-ENTRYPOINT ["/app/{{ project_slug }}"]
+ENTRYPOINT ["/app/{{ package_slug }}"]
 CMD ["--help"]

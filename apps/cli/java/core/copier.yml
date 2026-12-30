@@ -1,6 +1,11 @@
-package_name:
+_min_copier_version: "9.17.1"
 _subdirectory: files
 _templates_suffix: .jinja
+
+_envops:
+  undefined: jinja2.StrictUndefined
+
+package_name:
   type: str
   help: What is the project name?
   default: "my-cli-tool"
@@ -8,12 +13,12 @@ _templates_suffix: .jinja
 package_slug:
   type: str
   help: What is the project slug? (e.g. my-tool)
-  default: "{{ project_name | lower | replace(' ', '-') }}"
+  default: "{{ package_name | lower | replace(' ', '-') }}"
 
 project_class_name:
   type: str
   help: Java Class Name
-  default: "{{ project_name | title | replace(' ', '') }}"
+  default: "{{ package_name | title | replace(' ', '') }}"
 
 # REPO_ROOT is used by .envrc.jinja and the shared _shared/dot_envrc.jinja
 # partial as the project root path. At copy time the project root is the
@@ -118,3 +123,43 @@ config_file:
   type: str
   help: Configuration file path
   default: "./config.yml"
+
+include_checkstyle:
+  type: bool
+  help: "Include Checkstyle?"
+  default: false
+
+include_jacoco:
+  type: bool
+  help: "Include JaCoCo?"
+  default: false
+
+include_junit:
+  type: bool
+  help: "Include JUnit?"
+  default: false
+
+include_logback:
+  type: bool
+  help: "Include Logback?"
+  default: false
+
+include_mockito:
+  type: bool
+  help: "Include Mockito?"
+  default: false
+
+include_postgresql:
+  type: bool
+  help: "Include PostgreSQL driver?"
+  default: false
+
+include_slf4j:
+  type: bool
+  help: "Include SLF4J?"
+  default: false
+
+include_spring:
+  type: bool
+  help: "Include Spring?"
+  default: false

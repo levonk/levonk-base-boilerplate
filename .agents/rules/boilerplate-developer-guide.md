@@ -57,12 +57,7 @@ Templates that need environment configuration must use varlock instead of dotenv
 
 ## Variable Naming Conventions
 
-Different boilerplate templates use different variable names in their `copier.yml` files. When creating workflow templates or other files that reference project names, use the variable name that matches the template:
-
-- **`package_name`**: Used in most package templates (typescript, go, bash, swift, python3, web packages)
-- **`project_name`**: Used in CLI and infrastructure templates (rust, java, kotlin, powershell, csharp, ruby, kustomize, docker, argocd, fluxcd, airflow, ansible, bootc, gitops, helm, packer)
-- **`extension_name`**: Used in VSCode extension templates
-- **`service_name`**: Used in FastAPI backend templates
+Use `package_name` (and `package_slug` when a slug is needed) consistently in `copier.yml` questions and template references. Template-specific display or ecosystem names may exist in addition to these canonical variables, but do not use `project_name` or `project_slug` in new or updated templates.
 
 ## Template Quality Standards
 
@@ -140,7 +135,7 @@ _exclude:
   - "*.bak"
   - "partials.bak/**"
 questions:
-  - name: project_name
+  - name: package_name
     type: str
     help: The name of the project
     default: my-project
@@ -320,7 +315,7 @@ When adding a new template that uses npm/pnpm, add a `.npmrc.jinja` with the inc
 1. **Create test answers file**:
    ```bash
    cat > test-answers.yml <<EOF
-   project_name: test-project
+   package_name: test-project
    # Add all required variables
    EOF
    ```

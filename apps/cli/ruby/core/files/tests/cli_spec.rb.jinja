@@ -2,9 +2,9 @@ require 'open3'
 require 'json'
 require 'fileutils'
 
-RSpec.describe "{{ project_slug }} CLI" do
+RSpec.describe "{{ package_slug }} CLI" do
   def run_cli(args = [], stdin: nil)
-    cmd = ["ruby", "{{ project_slug }}.rb"] + Array(args)
+    cmd = ["ruby", "{{ package_slug }}.rb"] + Array(args)
     Open3.popen3(*cmd) do |i, o, e, wait|
       i.write(stdin) if stdin
       i.close
@@ -103,7 +103,7 @@ RSpec.describe "{{ project_slug }} CLI" do
         # Verify timestamp format (ISO 8601)
         expect(err).to match(/\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}/)
         # Verify module name is present
-        expect(err).to include("{{ project_slug }}")
+        expect(err).to include("{{ package_slug }}")
       end
     end
   end

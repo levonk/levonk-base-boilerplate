@@ -1,23 +1,23 @@
 Import-Module Pester
 
-Describe "{{ project_slug }} CLI" {
+Describe "{{ package_slug }} CLI" {
     It "shows help" {
-        $result = pwsh -c "./{{ project_slug }}.ps1 --help"
+        $result = pwsh -c "./{{ package_slug }}.ps1 --help"
         $result | Should -Match "Usage:"
     }
 
     It "processes stdin" {
-        $result = "hello" | pwsh -c "./{{ project_slug }}.ps1 --json -"
+        $result = "hello" | pwsh -c "./{{ package_slug }}.ps1 --json -"
         $result | Should -Match "stdin"
     }
 
     It "processes glob input" {
-        $tmp = New-Item -ItemType Directory -Force -Path (Join-Path $env:TEMP "pscli-{{ project_slug }}")
+        $tmp = New-Item -ItemType Directory -Force -Path (Join-Path $env:TEMP "pscli-{{ package_slug }}")
         "a" | Set-Content (Join-Path $tmp.FullName "a.txt")
         "b" | Set-Content (Join-Path $tmp.FullName "b.txt")
 
         Push-Location $tmp.FullName
-        $result = pwsh -c "./{{ project_slug }}.ps1 --json '**/*.txt'"
+        $result = pwsh -c "./{{ package_slug }}.ps1 --json '**/*.txt'"
         Pop-Location
 
         $result | Should -Match "a.txt"

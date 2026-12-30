@@ -4,12 +4,12 @@
     "commit": "293d6abedf0478e681a4dfcfcb35b30fc796a32f"
   },
 {% endif %}
-  "name": "{{ project_name | default('swift-cli-app') }}",
+  "name": "{{ package_name | default('swift-cli-app') }}",
   "version": "0.1.0",
   "description": "{{ project_description | default('A Swift CLI application') }}",
   "shell": {
     "init": [
-      "echo '🦉 Setting up {{ project_name | default('swift-cli-app') }} development environment...'"
+      "echo '🦉 Setting up {{ package_name | default('swift-cli-app') }} development environment...'"
     ],
     "scripts": {
       "build": "swift build",
@@ -19,8 +19,8 @@
       "lint": "swiftlint",
       "format": "swiftformat .",
       "format-check": "swiftformat --lint .",
-      "run": "swift run {{ project_name | default('SwiftCliApp') }}",
-      "dev": "swift run {{ project_name | default('SwiftCliApp') }} --debug",
+      "run": "swift run {{ package_name | default('SwiftCliApp') }}",
+      "dev": "swift run {{ package_name | default('SwiftCliApp') }} --debug",
       "clean": "swift package clean",
       "package": "swift package",
       "resolve": "swift package resolve",
@@ -78,10 +78,10 @@
     "VAPOR_ENV": "{{ vapor_env | default('development') }}",
     {% endif %}
     {% if include_postgres %}
-    "DATABASE_URL": "postgresql://localhost/{{ project_name | default('swift-cli-app') }}",
+    "DATABASE_URL": "postgresql://localhost/{{ package_name | default('swift-cli-app') }}",
     {% endif %}
     {% if include_mysql %}
-    "DATABASE_URL": "mysql://localhost/{{ project_name | default('swift-cli-app') }}",
+    "DATABASE_URL": "mysql://localhost/{{ package_name | default('swift-cli-app') }}",
     {% endif %}
     {% if include_redis %}
     "REDIS_URL": "{{ redis_url | default('redis://localhost:6379') }}",

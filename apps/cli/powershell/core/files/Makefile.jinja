@@ -1,6 +1,6 @@
 .PHONY: doctor bootstrap profile help clean clean-inner build build-inner install install-inner lint lint-inner test test-inner run run-inner docker-build docker-run
 
-PROJECT_SLUG := {{ project_slug }}
+PROJECT_SLUG := {{ package_slug }}
 NIX := $(shell if [ -x /nix/var/nix/profiles/default/bin/nix ]; then echo /nix/var/nix/profiles/default/bin/nix; else echo nix; fi)
 NIX_DEV := $(NIX) develop -c
 
@@ -54,14 +54,14 @@ install: doctor bootstrap ## Install script to /usr/local/bin (via nix dev shell
 	@$(NIX_DEV) $(MAKE) install-inner
 
 install-inner: ## Install script to /usr/local/bin (requires sudo)
-	install -m 0755 {{ project_slug }}.ps1 /usr/local/bin/{{ project_slug }}
+	install -m 0755 {{ package_slug }}.ps1 /usr/local/bin/{{ package_slug }}
 
 
 lint: doctor bootstrap ## Lint with PSScriptAnalyzer (via nix dev shell)
 	@$(NIX_DEV) $(MAKE) lint-inner
 
 lint-inner: ## Lint with PSScriptAnalyzer
-	@pwsh -c "if (-not (Get-Module -ListAvailable PSScriptAnalyzer)) { Write-Host 'PSScriptAnalyzer not installed, skipping lint'; exit 0 } ; Invoke-ScriptAnalyzer -Path {{ project_slug }}.ps1"
+	@pwsh -c "if (-not (Get-Module -ListAvailable PSScriptAnalyzer)) { Write-Host 'PSScriptAnalyzer not installed, skipping lint'; exit 0 } ; Invoke-ScriptAnalyzer -Path {{ package_slug }}.ps1"
 
 
 test: doctor bootstrap ## Run Pester tests (via nix dev shell)
@@ -75,7 +75,7 @@ run: doctor bootstrap ## Run the application (use ARGS=\"...\" to pass arguments
 	@$(NIX_DEV) $(MAKE) run-inner ARGS="$(ARGS)"
 
 run-inner: ## Run the application (use ARGS=\"...\" to pass arguments)
-	pwsh {{ project_slug }}.ps1 $(ARGS)
+	pwsh {{ package_slug }}.ps1 $(ARGS)
 
 docker-build: ## Build docker image
 	docker build -t $(PROJECT_SLUG):latest .

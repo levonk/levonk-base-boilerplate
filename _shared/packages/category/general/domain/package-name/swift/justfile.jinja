@@ -6,11 +6,11 @@
 # re-exec via devbox run if not, or fail with doctor diagnostic.
 _devbox target *args:
     #!/usr/bin/env bash
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     if [ "${DEVBOX_SHELL_ENABLED:-0}" = "1" ]; then
-        exec just "{{target}}" {{args}}
+        exec just "{% raw %}{{target}}{% endraw %}" {% raw %}{{args}}{% endraw %}
     elif command -v devbox >/dev/null 2>&1; then
-        exec devbox run -- just "{{target}}" {{args}}
+        exec devbox run -- just "{% raw %}{{target}}{% endraw %}" {% raw %}{{args}}{% endraw %}
     else
         log_error "devbox not found in PATH."
         log_warn "Running doctor to diagnose environment issues..."
@@ -26,7 +26,7 @@ default: dev
 bootstrap_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     log_start "Bootstrapping {{ package_name | default('swift-package') }}"
 
     # Resolve Swift packages in background if not present
@@ -54,7 +54,7 @@ bootstrap_impl:
 doctor_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     echo "🔍 Running health checks for {{ package_name | default('swift-package') }}..."
 
     # Check required tools
@@ -92,7 +92,7 @@ test_impl:
 lint_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     log_start "Running SwiftLint"
     swiftlint
 
@@ -104,7 +104,7 @@ typecheck_impl:
 dev_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     log_start "Starting development mode"
     swift run
 
@@ -198,7 +198,7 @@ quality:
 quality_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     just lint_impl
     just test_impl
     just build_impl
@@ -211,7 +211,7 @@ package:
 package_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     just build-release_impl
     just clean_impl
     mkdir -p dist

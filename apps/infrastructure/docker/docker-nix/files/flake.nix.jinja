@@ -1,5 +1,5 @@
 {
-  description = "{{ _service_description }}";
+  description = "{{ service_description }}";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
@@ -7,12 +7,12 @@
 
   outputs = { self, nixpkgs }:
     let
-      system = "{{ _nix_system }}";
+      system = "{{ nix_system }}";
       pkgs = nixpkgs.legacyPackages.${system};
 
       # Define the application derivation here
       app = pkgs.stdenv.mkDerivation {
-        pname = "{{ _service_name_slug }}";
+        pname = "{{ package_slug }}";
         version = "0.1.0";
         src = ./.;
 
@@ -21,31 +21,31 @@
 
         # Example build phase (adjust as needed)
         buildPhase = ''
-          echo "Building {{ _service_name_slug }}..."
+          echo "Building {{ package_slug }}..."
           # make build
         '';
 
         installPhase = ''
           mkdir -p $out/bin
-          # cp bin/{{ _service_name_slug }} $out/bin/
+          # cp bin/{{ package_slug }} $out/bin/
 
           # Placeholder for demonstration
-          echo '#!${pkgs.runtimeShell}' > $out/bin/{{ _service_name_slug }}
-          echo 'echo "Starting {{ _service_name_slug }} on port {{ _service_port }}..."' >> $out/bin/{{ _service_name_slug }}
-          echo 'while true; do sleep 1; done' >> $out/bin/{{ _service_name_slug }}
-          chmod +x $out/bin/{{ _service_name_slug }}
+          echo '#!${pkgs.runtimeShell}' > $out/bin/{{ package_slug }}
+          echo 'echo "Starting {{ package_slug }} on port {{ service_port }}..."' >> $out/bin/{{ package_slug }}
+          echo 'while true; do sleep 1; done' >> $out/bin/{{ package_slug }}
+          chmod +x $out/bin/{{ package_slug }}
         '';
       };
 
       # Common configuration for both images
       commonConfig = {
-        Cmd = [ "${app}/bin/{{ _service_name_slug }}" ];
+        Cmd = [ "${app}/bin/{{ package_slug }}" ];
         ExposedPorts = {
-          "{{ _service_port }}/tcp" = {};
+          "{{ service_port }}/tcp" = {};
         };
         Env = [
-          "SERVICE_NAME={{ _service_name_slug }}"
-          "SERVICE_PORT={{ _service_port }}"
+          "SERVICE_NAME={{ package_slug }}"
+          "SERVICE_PORT={{ service_port }}"
           "NODE_ENV=production"
         ];
       };
@@ -67,7 +67,7 @@
         ];
 
         shellHook = ''
-          echo "🛠️  {{ _service_name }} Dev Shell"
+          echo "🛠️  {{ package_name }} Dev Shell"
           echo "   - Dockle: $(dockle --version)"
           echo "   - Trivy: $(trivy --version)"
           echo "   - Hadolint: $(hadolint --version)"
@@ -81,7 +81,7 @@
 
         # Production Image: Minimal, only app + runtime closure
         docker-prod = pkgs.dockerTools.buildLayeredImage {
-          name = "{{ _service_name_slug }}";
+          name = "{{ package_slug }}";
           tag = "latest";
           contents = [ app ];
           config = commonConfig;
@@ -89,7 +89,7 @@
 
         # Debug Image: App + Interactive Tools
         docker-debug = pkgs.dockerTools.buildLayeredImage {
-          name = "{{ _service_name_slug }}-debug";
+          name = "{{ package_slug }}-debug";
           tag = "latest";
 
           # The "Twist": Add debugging tools

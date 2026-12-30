@@ -93,7 +93,7 @@ impl TuiHandler {
     fn render_header<B: Backend>(&self, f: &mut Frame<B>, area: Rect) {
         let header = Paragraph::new(vec![
             Span::styled(
-                "{{ project_name | title }} Configuration",
+                "{{ package_name | title }} Configuration",
                 Style::default()
                     .fg(Color::Cyan)
                     .add_modifier(Modifier::BOLD),

@@ -6,11 +6,11 @@
 # re-exec via devbox run if not, or fail with doctor diagnostic.
 _devbox target *args:
     #!/usr/bin/env bash
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     if [ "${DEVBOX_SHELL_ENABLED:-0}" = "1" ]; then
-        exec just "{{target}}" {{args}}
+        exec just "{% raw %}{{target}}{% endraw %}" {% raw %}{{args}}{% endraw %}
     elif command -v devbox >/dev/null 2>&1; then
-        exec devbox run -- just "{{target}}" {{args}}
+        exec devbox run -- just "{% raw %}{{target}}{% endraw %}" {% raw %}{{args}}{% endraw %}
     else
         log_error "devbox not found in PATH."
         log_warn "Running doctor to diagnose environment issues..."
@@ -55,7 +55,7 @@ dev_impl:
 
 [private]
 build_impl:
-    @if [ "{{ NX_AVAILABLE }}" = "true" ]; then nx docker:build; else docker build -t airflow-task .; fi
+    @if [ "{% raw %}{{ NX_AVAILABLE }}{% endraw %}" = "true" ]; then nx docker:build; else docker build -t airflow-task .; fi
 
 [private]
 test_impl:
@@ -77,14 +77,14 @@ bootstrap:
 bootstrap_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     log_start "Bootstrapping"
     # Install dependencies in background if not present
     [ -d node_modules/ ] || pnpm install &
 
     log_info "Installing pnpm and NX..."
     npm install -g pnpm@latest
-    if [ "{{ NX_AVAILABLE }}" = "false" ]; then pnpm add -g nx@latest; fi
+    if [ "{% raw %}{{ NX_AVAILABLE }}{% endraw %}" = "false" ]; then pnpm add -g nx@latest; fi
     log_end "Bootstrap complete"
 
 # NX Commands
@@ -93,7 +93,7 @@ nx-build:
 
 [private]
 nx-build_impl:
-    @if [ "{{ NX_AVAILABLE }}" = "true" ]; then nx docker:build; else docker build -t airflow-task .; fi
+    @if [ "{% raw %}{{ NX_AVAILABLE }}{% endraw %}" = "true" ]; then nx docker:build; else docker build -t airflow-task .; fi
 
 nx-up:
     @just _devbox nx-up_impl
@@ -102,8 +102,8 @@ nx-up:
 nx-up_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
-    if [ "{{ NX_AVAILABLE }}" = "true" ]; then nx docker:up; else log_warn "Use docker compose directly"; fi
+    {% raw %}{{_log}}{% endraw %}
+    if [ "{% raw %}{{ NX_AVAILABLE }}{% endraw %}" = "true" ]; then nx docker:up; else log_warn "Use docker compose directly"; fi
 
 nx-down:
     @just _devbox nx-down_impl
@@ -112,8 +112,8 @@ nx-down:
 nx-down_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
-    if [ "{{ NX_AVAILABLE }}" = "true" ]; then nx docker:down; else log_warn "Use docker compose directly"; fi
+    {% raw %}{{_log}}{% endraw %}
+    if [ "{% raw %}{{ NX_AVAILABLE }}{% endraw %}" = "true" ]; then nx docker:down; else log_warn "Use docker compose directly"; fi
 
 nx-affected:
     @just _devbox nx-affected_impl
@@ -122,8 +122,8 @@ nx-affected:
 nx-affected_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
-    if [ "{{ NX_AVAILABLE }}" = "true" ]; then nx affected; else log_warn "NX not available"; fi
+    {% raw %}{{_log}}{% endraw %}
+    if [ "{% raw %}{{ NX_AVAILABLE }}{% endraw %}" = "true" ]; then nx affected; else log_warn "NX not available"; fi
 
 nx-graph:
     @just _devbox nx-graph_impl
@@ -132,8 +132,8 @@ nx-graph:
 nx-graph_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
-    if [ "{{ NX_AVAILABLE }}" = "true" ]; then nx graph; else log_warn "NX not available"; fi
+    {% raw %}{{_log}}{% endraw %}
+    if [ "{% raw %}{{ NX_AVAILABLE }}{% endraw %}" = "true" ]; then nx graph; else log_warn "NX not available"; fi
 
 nx-clear-cache:
     @just _devbox nx-clear-cache_impl
@@ -142,8 +142,8 @@ nx-clear-cache:
 nx-clear-cache_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
-    if [ "{{ NX_AVAILABLE }}" = "true" ]; then nx reset; else log_warn "NX not available"; fi
+    {% raw %}{{_log}}{% endraw %}
+    if [ "{% raw %}{{ NX_AVAILABLE }}{% endraw %}" = "true" ]; then nx reset; else log_warn "NX not available"; fi
 
 nx-install:
     @just _devbox nx-install_impl
@@ -152,7 +152,7 @@ nx-install:
 nx-install_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     pnpm add -g nx@latest
     log_end "NX installed globally"
 
@@ -164,7 +164,7 @@ doctor:
 doctor_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     # Check Airflow Node environment
     echo "🐳 Docker version:"
     docker --version
@@ -175,7 +175,7 @@ doctor_impl:
     echo "📦 Node environment:"
     node --version
     pnpm --version
-    echo "📊 NX: {{ if NX_AVAILABLE }}$(nx --version){{ else }}not installed{{ endif }}"
+    if [ {% raw %}{{ NX_AVAILABLE }}{% endraw %} = "true" ]; then echo "📊 NX: $(nx --version 2>/dev/null || echo unknown)"; else echo "📊 NX: not installed"; fi
     echo ""
     echo "✅ Airflow Node environment is ready!"
 

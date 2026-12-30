@@ -8,7 +8,7 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"{{ project_slug }}/internal/idempotency"
+	"{{ package_slug }}/internal/idempotency"
 )
 
 // RunInstall handles the --install flag
@@ -16,7 +16,7 @@ func RunInstall(cmd *cobra.Command) error {
 	ctx := cmd.Context()
 
 	if DryRunCheck(ctx, "install") {
-		DryRunLog(ctx, "Would install {{ project_slug }}")
+		DryRunLog(ctx, "Would install {{ package_slug }}")
 		DryRunLog(ctx, "Would generate and install shell completions")
 		DryRunLog(ctx, "Would generate and install man page")
 		DryRunLog(ctx, "Would initialize config file")
@@ -24,7 +24,7 @@ func RunInstall(cmd *cobra.Command) error {
 		return nil
 	}
 
-	fmt.Println("Installing {{ project_slug }}...")
+	fmt.Println("Installing {{ package_slug }}...")
 
 	// Initialize idempotency handler
 	idempotencyHandler := idempotency.NewHandler(logger)
@@ -44,7 +44,7 @@ func RunInstall(cmd *cobra.Command) error {
 	if err != nil {
 		return fmt.Errorf("failed to get config directory: %w", err)
 	}
-	configPath := filepath.Join(configDir, "{{ project_slug }}", "config.yaml")
+	configPath := filepath.Join(configDir, "{{ package_slug }}", "config.yaml")
 	if err := InitConfigIfNeeded(configPath); err != nil {
 		return fmt.Errorf("failed to initialize config: %w", err)
 	}
@@ -60,7 +60,7 @@ func RunUninstall(cmd *cobra.Command) error {
 	ctx := cmd.Context()
 
 	if DryRunCheck(ctx, "uninstall") {
-		DryRunLog(ctx, "Would uninstall {{ project_slug }}")
+		DryRunLog(ctx, "Would uninstall {{ package_slug }}")
 		DryRunLog(ctx, "Would remove shell completions")
 		DryRunLog(ctx, "Would remove man page")
 		DryRunLog(ctx, "Would remove config file")
@@ -68,7 +68,7 @@ func RunUninstall(cmd *cobra.Command) error {
 		return nil
 	}
 
-	fmt.Println("Uninstalling {{ project_slug }}...")
+	fmt.Println("Uninstalling {{ package_slug }}...")
 
 	// Initialize idempotency handler
 	idempotencyHandler := idempotency.NewHandler(logger)
@@ -88,7 +88,7 @@ func RunUninstall(cmd *cobra.Command) error {
 	if err != nil {
 		return fmt.Errorf("failed to get config directory: %w", err)
 	}
-	configPath := filepath.Join(configDir, "{{ project_slug }}", "config.yaml")
+	configPath := filepath.Join(configDir, "{{ package_slug }}", "config.yaml")
 	result, err := idempotencyHandler.IdempotentOperation(
 		ctx,
 		func() (idempotency.State, error) { return idempotency.CheckFileExists(configPath) },
@@ -132,7 +132,7 @@ func installCompletions(ctx context.Context, cmd *cobra.Command, handler *idempo
 		fmt.Printf("Created directory: %s\n", bashCompletionDir)
 	}
 
-	bashFile := filepath.Join(bashCompletionDir, "{{ project_slug }}")
+	bashFile := filepath.Join(bashCompletionDir, "{{ package_slug }}")
 	result, err = handler.IdempotentOperation(
 		ctx,
 		func() (idempotency.State, error) { return idempotency.CheckFileExists(bashFile) },
@@ -161,7 +161,7 @@ func installCompletions(ctx context.Context, cmd *cobra.Command, handler *idempo
 		fmt.Printf("Created directory: %s\n", zshCompletionDir)
 	}
 
-	zshFile := filepath.Join(zshCompletionDir, "_{{ project_slug }}")
+	zshFile := filepath.Join(zshCompletionDir, "_{{ package_slug }}")
 	result, err = handler.IdempotentOperation(
 		ctx,
 		func() (idempotency.State, error) { return idempotency.CheckFileExists(zshFile) },
@@ -190,7 +190,7 @@ func installCompletions(ctx context.Context, cmd *cobra.Command, handler *idempo
 		fmt.Printf("Created directory: %s\n", fishCompletionDir)
 	}
 
-	fishFile := filepath.Join(fishCompletionDir, "{{ project_slug }}.fish")
+	fishFile := filepath.Join(fishCompletionDir, "{{ package_slug }}.fish")
 	result, err = handler.IdempotentOperation(
 		ctx,
 		func() (idempotency.State, error) { return idempotency.CheckFileExists(fishFile) },
@@ -220,7 +220,7 @@ func uninstallCompletions(ctx context.Context, handler *idempotency.Handler) err
 	}
 
 	// Remove bash completion
-	bashFile := filepath.Join(homeDir, ".local", "share", "bash-completion", "completions", "{{ project_slug }}")
+	bashFile := filepath.Join(homeDir, ".local", "share", "bash-completion", "completions", "{{ package_slug }}")
 	result, err := handler.IdempotentOperation(
 		ctx,
 		func() (idempotency.State, error) { return idempotency.CheckFileExists(bashFile) },
@@ -244,7 +244,7 @@ func uninstallCompletions(ctx context.Context, handler *idempotency.Handler) err
 	}
 
 	// Remove zsh completion
-	zshFile := filepath.Join(homeDir, ".local", "share", "zsh", "site-functions", "_{{ project_slug }}")
+	zshFile := filepath.Join(homeDir, ".local", "share", "zsh", "site-functions", "_{{ package_slug }}")
 	result, err = handler.IdempotentOperation(
 		ctx,
 		func() (idempotency.State, error) { return idempotency.CheckFileExists(zshFile) },
@@ -268,7 +268,7 @@ func uninstallCompletions(ctx context.Context, handler *idempotency.Handler) err
 	}
 
 	// Remove fish completion
-	fishFile := filepath.Join(homeDir, ".local", "share", "fish", "completions", "{{ project_slug }}.fish")
+	fishFile := filepath.Join(homeDir, ".local", "share", "fish", "completions", "{{ package_slug }}.fish")
 	result, err = handler.IdempotentOperation(
 		ctx,
 		func() (idempotency.State, error) { return idempotency.CheckFileExists(fishFile) },
@@ -312,7 +312,7 @@ func installManPage(ctx context.Context, cmd *cobra.Command, handler *idempotenc
 	}
 
 	// Generate man page file
-	manFile := filepath.Join(manDir, "{{ project_slug }}.1")
+	manFile := filepath.Join(manDir, "{{ package_slug }}.1")
 	result, err = handler.IdempotentOperation(
 		ctx,
 		func() (idempotency.State, error) { return idempotency.CheckFileExists(manFile) },
@@ -341,7 +341,7 @@ func uninstallManPage(ctx context.Context, handler *idempotency.Handler) error {
 		return err
 	}
 
-	manFile := filepath.Join(homeDir, ".local", "share", "man", "man1", "{{ project_slug }}.1")
+	manFile := filepath.Join(homeDir, ".local", "share", "man", "man1", "{{ package_slug }}.1")
 	result, err := handler.IdempotentOperation(
 		ctx,
 		func() (idempotency.State, error) { return idempotency.CheckFileExists(manFile) },
@@ -372,14 +372,14 @@ func printInstallInstructions() {
 	fmt.Println("\nInstallation complete!")
 	fmt.Println("\nTo enable shell completions, add the following to your shell configuration:")
 	fmt.Println("\nFor bash:")
-	fmt.Println("  source ~/.local/share/bash-completion/completions/{{ project_slug }}")
+	fmt.Println("  source ~/.local/share/bash-completion/completions/{{ package_slug }}")
 	fmt.Println("\nFor zsh:")
 	fmt.Println("  fpath=(~/.local/share/zsh/site-functions $fpath)")
 	fmt.Println("  autoload -U compinit && compinit")
 	fmt.Println("\nFor fish:")
 	fmt.Println("  Completions are automatically loaded from ~/.local/share/fish/completions/")
-	fmt.Println("\nMan page installed at: ~/.local/share/man/man1/{{ project_slug }}.1")
-	fmt.Println("View with: man {{ project_slug }}")
-	fmt.Println("\nConfig file initialized at: ~/.config/{{ project_slug }}/config.yaml")
+	fmt.Println("\nMan page installed at: ~/.local/share/man/man1/{{ package_slug }}.1")
+	fmt.Println("View with: man {{ package_slug }}")
+	fmt.Println("\nConfig file initialized at: ~/.config/{{ package_slug }}/config.yaml")
 }
 {# vim: set ft=go: #}

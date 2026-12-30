@@ -2,6 +2,9 @@ _min_copier_version: "9.17.1"
 _subdirectory: files
 _templates_suffix: ".jinja"
 
+_envops:
+  undefined: jinja2.StrictUndefined
+
 package_name:
   type: str
   help: Name of the package (kebab-case)

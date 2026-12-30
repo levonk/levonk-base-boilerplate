@@ -3,7 +3,7 @@ use anyhow::Result;
 use std::collections::HashMap;
 
 {% if use_lib -%}
-use {{ project_slug }}::tui::{init_tui_mode, TuiConfig, TuiHandler, TuiError, terminal_supports_tui};
+use {{ package_slug }}::tui::{init_tui_mode, TuiConfig, TuiHandler, TuiError, terminal_supports_tui};
 {% else -%}
 // For template testing, we'll test the module directly
 // In actual usage, this would import from the lib

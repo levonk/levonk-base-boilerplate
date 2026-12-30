@@ -4,18 +4,18 @@ use thiserror::Error;
 
 {% if include_thiserror -%}
 #[derive(Error, Debug)]
-pub enum {{ package_name | title_case | replace('-', '') }}Error {
+pub enum {{ package_name | title | replace('-', '') | replace('_', '') | replace('-', '') }}Error {
     #[error("An error occurred: {0}")]
     Generic(String),
 }
 {% endif %}
 
 /// Main library functionality for {{ package_name }}
-pub struct {{ package_name | title_case | replace('-', '') }} {
+pub struct {{ package_name | title | replace('-', '') | replace('_', '') | replace('-', '') }} {
     // Add your fields here
 }
 
-impl {{ package_name | title_case | replace('-', '') }} {
+impl {{ package_name | title | replace('-', '') | replace('_', '') | replace('-', '') }} {
     /// Create a new instance
     pub fn new() -> Self {
         Self {
@@ -24,12 +24,12 @@ impl {{ package_name | title_case | replace('-', '') }} {
     }
 
     /// Example method
-    pub fn do_something(&self) -> Result<String{% if include_thiserror %}, {{ package_name | title_case | replace('-', '') }}Error{% endif %}> {
+    pub fn do_something(&self) -> Result<String{% if include_thiserror %}, {{ package_name | title | replace('-', '') | replace('_', '') | replace('-', '') }}Error{% endif %}> {
         Ok("Hello from {{ package_name }}!".to_string())
     }
 }
 
-impl Default for {{ package_name | title_case | replace('-', '') }} {
+impl Default for {{ package_name | title | replace('-', '') | replace('_', '') | replace('-', '') }} {
     fn default() -> Self {
         Self::new()
     }
@@ -41,13 +41,13 @@ mod tests {
 
     #[test]
     fn test_creation() {
-        let instance = {{ package_name | title_case | replace('-', '') }}::new();
+        let instance = {{ package_name | title | replace('-', '') | replace('_', '') | replace('-', '') }}::new();
         assert!(instance.do_something().is_ok());
     }
 
     #[test]
     fn test_default() {
-        let instance = {{ package_name | title_case | replace('-', '') }}::default();
+        let instance = {{ package_name | title | replace('-', '') | replace('_', '') | replace('-', '') }}::default();
         assert!(instance.do_something().is_ok());
     }
 }

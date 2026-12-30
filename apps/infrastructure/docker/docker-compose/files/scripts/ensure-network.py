@@ -28,7 +28,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "-p",
         "--project-name",
-        dest="project_name",
+        dest="package_name",
         help="Explicit compose project name passed through to docker compose",
     )
     parser.add_argument(
@@ -41,8 +41,8 @@ def parse_args() -> argparse.Namespace:
 
 def build_compose_args(namespace: argparse.Namespace) -> List[str]:
     args: List[str] = []
-    if namespace.project_name:
-        args.extend(["-p", namespace.project_name])
+    if namespace.package_name:
+        args.extend(["-p", namespace.package_name])
     if namespace.project_directory:
         args.extend(["--project-directory", namespace.project_directory])
     return args
@@ -68,7 +68,7 @@ def docker_compose_config(compose_args: List[str], compose_file: Path) -> dict:
 
 
 def iter_network_specs(compose_config: dict) -> Iterable[Tuple[str, str, Set[str], bool]]:
-    project_name = compose_config.get("name")
+    package_name = compose_config.get("name")
     networks = compose_config.get("networks", {})
     for key, value in networks.items():
         if value.get("external"):
@@ -84,7 +84,7 @@ def iter_network_specs(compose_config: dict) -> Iterable[Tuple[str, str, Set[str
         internal_flag = bool(value.get("internal", False))
         name = value.get("name")
         if not name:
-            name = f"{project_name}_{key}" if project_name else key
+            name = f"{package_name}_{key}" if package_name else key
         yield name, driver, subnets, internal_flag
 
 

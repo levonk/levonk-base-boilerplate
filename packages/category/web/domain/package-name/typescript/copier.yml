@@ -1,5 +1,9 @@
+_min_copier_version: "9.17.1"
 _subdirectory: files
 _templates_suffix: ".jinja"
+
+_envops:
+  undefined: jinja2.StrictUndefined
 
 package_name:
   type: str
@@ -20,3 +24,13 @@ category:
 domain:
   type: str
   help: "Business domain or technical capability (e.g. auth, commerce)"
+
+module_name:
+  type: str
+  help: TypeScript module name
+  default: "@{{category}}/{{domain}}-{{package_name}}"
+
+node_version:
+  type: str
+  help: Node.js version
+  default: "26"

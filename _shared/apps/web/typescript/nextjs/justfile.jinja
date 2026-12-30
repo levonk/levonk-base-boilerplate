@@ -7,11 +7,11 @@
 # re-exec via devbox run if not, or fail with doctor diagnostic.
 _devbox target *args:
     #!/usr/bin/env bash
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     if [ "${DEVBOX_SHELL_ENABLED:-0}" = "1" ]; then
-        exec just "{{target}}" {{args}}
+        exec just "{% raw %}{{target}}{% endraw %}" {% raw %}{{args}}{% endraw %}
     elif command -v devbox >/dev/null 2>&1; then
-        exec devbox run -- just "{{target}}" {{args}}
+        exec devbox run -- just "{% raw %}{{target}}{% endraw %}" {% raw %}{{args}}{% endraw %}
     else
         log_error "devbox not found in PATH."
         log_warn "Running doctor to diagnose environment issues..."
@@ -50,7 +50,7 @@ bootstrap:
 bootstrap_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     # Install dependencies in background if not present
     [ -d node_modules/ ] || pnpm install &
 
@@ -84,7 +84,7 @@ prime:
 prime_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     # Update repository and index documentation
     log_info "Updating repository..."
     git fetch || log_warn "git fetch failed (check remote connectivity)"
@@ -108,7 +108,7 @@ doctor:
 doctor_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     # Check NextJS environment
     echo "🔍 Checking NextJS development environment..."
     if ! pnpm --version >/dev/null 2>&1; then
@@ -157,7 +157,7 @@ quality:
 quality_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     just lint_impl
     just test_impl
     just typecheck_impl
@@ -170,7 +170,7 @@ doc-search:
 doc-search_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     # Search memory and documentation with qmd
     if command -v qmd >/dev/null 2>&1; then
         query="${1:-.}"  # Default to show all if no query
@@ -187,7 +187,7 @@ tasks:
 tasks_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     # List current tasks
     if command -v tkr >/dev/null 2>&1; then
         tkr list --status=open
@@ -202,7 +202,7 @@ task-ready:
 task-ready_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     # Get next available task
     if command -v tkr >/dev/null 2>&1; then
         tkr ready
@@ -217,7 +217,7 @@ task-start:
 task-start_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     # Start working on available task
     if command -v tkr >/dev/null 2>&1; then
         task_id=$(tkr ready | head -1 | cut -d' ' -f1)
@@ -237,7 +237,7 @@ task-start_impl:
 clean_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     # Clean build artifacts
     rm -rf .next out dist
     log_end "Build artifacts removed"
@@ -363,11 +363,10 @@ env-setup:
 env-setup_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     # Environment management: .env.schema is committed; .env.local holds private overrides.
     if [ ! -f .env.local ]; then
-        printf '%s
-' '# Local varlock overrides. Add sensitive values here, then run:'             '#   pnpm exec varlock encrypt --file .env.local' > .env.local
+        printf '%s\n' '# Local varlock overrides. Add sensitive values here, then run:' '#   pnpm exec varlock encrypt --file .env.local' > .env.local
     fi
     log_info "Edit .env.local with local overrides, then encrypt secrets with: pnpm exec varlock encrypt --file .env.local"
 
@@ -378,7 +377,7 @@ logs:
 logs_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     # View logs
     log_info "NextJS logs:"
     tail -f .next/server.log 2>/dev/null || log_warn "No server logs found"
@@ -394,7 +393,7 @@ setup:
 setup_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     just bootstrap
     log_end "NextJS development environment ready"
 

@@ -6,7 +6,7 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"{{ project_slug }}/internal/skill"
+	"{{ package_slug }}/internal/skill"
 )
 
 var (
@@ -45,7 +45,7 @@ func init() {
 
 // runGenerateSkill generates the SKILL.md file
 func runGenerateSkill() error {
-	generator := skill.NewGenerator("{{ project_name }}", "{{ project_slug }}", "{{ description }}", version, rootCmd)
+	generator := skill.NewGenerator("{{ package_name }}", "{{ package_slug }}", "{{ description }}", version, rootCmd)
 
 	if err := generator.GenerateToFile(skillFile); err != nil {
 		return fmt.Errorf("failed to generate skill file: %w", err)
@@ -57,7 +57,7 @@ func runGenerateSkill() error {
 
 // runCheckSkill checks if the SKILL.md file is up to date
 func runCheckSkill() error {
-	validator := skill.NewValidator("{{ project_name }}", "{{ project_slug }}", "{{ description }}", version, rootCmd)
+	validator := skill.NewValidator("{{ package_name }}", "{{ package_slug }}", "{{ description }}", version, rootCmd)
 
 	if err := validator.CheckSkill(skillFile); err != nil {
 		if skill.IsStaleSkill(err) {

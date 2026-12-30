@@ -46,7 +46,7 @@ fn test_structured_error_creation() {
 #[test]
 fn test_error_output_creation() {
     let error = StructuredError::new(ErrorCode::MissingRequiredFlag, "--title is required");
-    let help = vec!["{{ project_slug }} create --title \"...\"".to_string()];
+    let help = vec!["{{ package_slug }} create --title \"...\"".to_string()];
     let output = ErrorOutput::new(error, help);
 
     assert_eq!(output.error.code, "MISSING_REQUIRED_FLAG");
@@ -60,7 +60,7 @@ fn test_error_output_creation() {
 #[test]
 fn test_format_toon() {
     let error = StructuredError::new(ErrorCode::MissingRequiredFlag, "--title is required");
-    let help = vec!["{{ project_slug }} create --title \"...\"".to_string()];
+    let help = vec!["{{ package_slug }} create --title \"...\"".to_string()];
     let output = ErrorOutput::new(error, help);
 
     let toon = ErrorFormatter::format_toon(&output);
@@ -68,13 +68,13 @@ fn test_format_toon() {
     assert!(toon.contains("MISSING_REQUIRED_FLAG"));
     assert!(toon.contains("--title is required"));
     assert!(toon.contains("help[1]:"));
-    assert!(toon.contains("{{ project_slug }} create --title"));
+    assert!(toon.contains("{{ package_slug }} create --title"));
 }
 
 #[test]
 fn test_format_json() {
     let error = StructuredError::new(ErrorCode::NotFound, "Task #999 not found");
-    let help = vec!["{{ project_slug }} list".to_string()];
+    let help = vec!["{{ package_slug }} list".to_string()];
     let output = ErrorOutput::new(error, help);
 
     let json = ErrorFormatter::format_json(&output);
@@ -88,12 +88,12 @@ fn test_format_json() {
 #[test]
 fn test_format_human() {
     let error = StructuredError::new(ErrorCode::MissingRequiredFlag, "--title is required");
-    let help = vec!["{{ project_slug }} create --title \"...\"".to_string()];
+    let help = vec!["{{ package_slug }} create --title \"...\"".to_string()];
     let output = ErrorOutput::new(error, help);
 
     let human = ErrorFormatter::format_human(&output);
     assert!(human.contains("Error: --title is required"));
-    assert!(human.contains("Suggestion: {{ project_slug }} create --title"));
+    assert!(human.contains("Suggestion: {{ package_slug }} create --title"));
 }
 
 #[test]
@@ -111,22 +111,22 @@ fn test_format_toon_with_note() {
 fn test_format_toon_multiple_suggestions() {
     let error = StructuredError::new(ErrorCode::NotFound, "Task #999 not found");
     let help = vec![
-        "{{ project_slug }} list".to_string(),
-        "{{ project_slug }} view <id>".to_string(),
+        "{{ package_slug }} list".to_string(),
+        "{{ package_slug }} view <id>".to_string(),
     ];
     let output = ErrorOutput::new(error, help);
 
     let toon = ErrorFormatter::format_toon(&output);
     assert!(toon.contains("help[2]:"));
-    assert!(toon.contains("{{ project_slug }} list"));
-    assert!(toon.contains("{{ project_slug }} view <id>"));
+    assert!(toon.contains("{{ package_slug }} list"));
+    assert!(toon.contains("{{ package_slug }} view <id>"));
 }
 
 #[test]
 fn test_format_toon_with_context() {
     let error = StructuredError::new(ErrorCode::MissingRequiredFlag, "--title is required")
         .with_context("Command: create");
-    let help = vec!["{{ project_slug }} create --title \"...\"".to_string()];
+    let help = vec!["{{ package_slug }} create --title \"...\"".to_string()];
     let output = ErrorOutput::new(error, help);
 
     let toon = ErrorFormatter::format_toon(&output);
@@ -137,7 +137,7 @@ fn test_format_toon_with_context() {
 #[test]
 fn test_format_json_serialization() {
     let error = StructuredError::new(ErrorCode::PermissionDenied, "Access denied");
-    let help = vec!["{{ project_slug }} login".to_string()];
+    let help = vec!["{{ package_slug }} login".to_string()];
     let output = ErrorOutput::new(error, help);
 
     let json = ErrorFormatter::format_json(&output);

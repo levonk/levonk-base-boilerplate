@@ -1,6 +1,6 @@
-# {{ project_name }}
+# {{ package_name }}
 
-{{ project_description }}
+{{ description }}
 
 ## Features
 
@@ -41,7 +41,7 @@ This CLI tool implements comprehensive CLI standards including:
 ```bash
 # Clone the repository
 git clone {{ repository_url }}
-cd {{ project_slug }}
+cd {{ package_slug }}
 
 # Install dependencies
 pnpm install
@@ -56,7 +56,7 @@ pnpm install -g .
 ### Using the Install Flag
 
 ```bash
-{{ project_slug }} --install
+{{ package_slug }} --install
 ```
 
 This will:
@@ -71,16 +71,16 @@ This will:
 
 ```bash
 # Show help
-{{ project_slug }} --help
+{{ package_slug }} --help
 
 # Process files
-{{ project_slug }} file1.txt file2.txt
+{{ package_slug }} file1.txt file2.txt
 
 # Use dry-run mode
-{{ project_slug }} --dry-run file.txt
+{{ package_slug }} --dry-run file.txt
 
 # Enable verbose output
-{{ project_slug }} --verbose file.txt
+{{ package_slug }} --verbose file.txt
 ```
 
 ### Configuration
@@ -88,15 +88,15 @@ This will:
 Configuration is loaded from multiple sources in precedence order:
 
 1. CLI flags (highest priority)
-2. Environment variables (`{{ project_slug | upper | replace("-", "_") }}_*`)
-3. Config file (`~/.config/{{ project_slug }}/config.toml`)
+2. Environment variables (`{{ package_slug | upper | replace("-", "_") }}_*`)
+3. Config file (`~/.config/{{ package_slug }}/config.toml`)
 4. Defaults (lowest priority)
 
 ### Environment Variables
 
-- `{{ project_slug | upper | replace("-", "_") }}_LOG_LEVEL`: Logging level (debug, info, warn, error)
-- `{{ project_slug | upper | replace("-", "_") }}_LOG_FORMAT`: Log format (text, json)
-- `{{ project_slug | upper | replace("-", "_") }}_CONFIG_PATH`: Custom config file path
+- `{{ package_slug | upper | replace("-", "_") }}_LOG_LEVEL`: Logging level (debug, info, warn, error)
+- `{{ package_slug | upper | replace("-", "_") }}_LOG_FORMAT`: Log format (text, json)
+- `{{ package_slug | upper | replace("-", "_") }}_CONFIG_PATH`: Custom config file path
 - `NO_COLOR`: Disable color output
 - `CONFIRM_BYPASS`: Bypass confirmation prompts
 - `SECRET_STORAGE_METHOD`: Secret storage method (keytar, env, file)
@@ -107,19 +107,19 @@ Generate shell completion scripts:
 
 ```bash
 # Bash
-{{ project_slug }} --completion bash --output-dir ~/.local/share/bash-completion/completions
+{{ package_slug }} --completion bash --output-dir ~/.local/share/bash-completion/completions
 
 # Zsh
-{{ project_slug }} --completion zsh --output-dir ~/.local/share/zsh/completions
+{{ package_slug }} --completion zsh --output-dir ~/.local/share/zsh/completions
 
 # Fish
-{{ project_slug }} --completion fish --output-dir ~/.local/share/fish/completions
+{{ package_slug }} --completion fish --output-dir ~/.local/share/fish/completions
 ```
 
 Or install automatically:
 
 ```bash
-{{ project_slug }} --completion-install bash
+{{ package_slug }} --completion-install bash
 ```
 
 ### Man Pages
@@ -127,13 +127,13 @@ Or install automatically:
 Generate and install man pages:
 
 ```bash
-{{ project_slug }} --man --man-output-dir ~/.local/share/man/man1
+{{ package_slug }} --man --man-output-dir ~/.local/share/man/man1
 ```
 
 Or install automatically:
 
 ```bash
-{{ project_slug }} --man-install
+{{ package_slug }} --man-install
 ```
 
 ## Development

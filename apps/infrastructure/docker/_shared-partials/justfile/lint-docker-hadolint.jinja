@@ -1,10 +1,10 @@
 lint-docker:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
-    if [ -f "{{ DOCKERFILE_PATH }}" ]; then
-        log_start "Running hadolint on {{ DOCKERFILE_PATH }}"
-        docker run --rm -v {{ WORKDIR }}:/workspace -w /workspace --security-opt=no-new-privileges {{ HADOLINT_IMAGE }} {{ DOCKERFILE_PATH }}
+    {% raw %}{{_log}}{% endraw %}
+    if [ -f "{% raw %}{{ DOCKERFILE_PATH }}{% endraw %}" ]; then
+        log_start "Running hadolint on {% raw %}{{ DOCKERFILE_PATH }}{% endraw %}"
+        docker run --rm -v {% raw %}{{ WORKDIR }}{% endraw %}:/workspace -w /workspace --security-opt=no-new-privileges {% raw %}{{ HADOLINT_IMAGE }}{% endraw %} {% raw %}{{ DOCKERFILE_PATH }}{% endraw %}
     else
-        log_warn "No Dockerfile found at {{ DOCKERFILE_PATH }}; skipping hadolint"
+        log_warn "No Dockerfile found at {% raw %}{{ DOCKERFILE_PATH }}{% endraw %}; skipping hadolint"
     fi

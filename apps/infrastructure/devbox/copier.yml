@@ -3,6 +3,9 @@ _min_copier_version: "9.17.1"
 _subdirectory: files
 _templates_suffix: .jinja
 
+_envops:
+  undefined: jinja2.StrictUndefined
+
 package_name:
   type: str
   help: What is the name of your project?
@@ -31,8 +34,9 @@ app_type:
     Background Service: service
 
 dependencies:
-  type: json
-  help: Select required services (space-separated list)
+  type: yaml
+  multiselect: true
+  help: Select required services
   choices:
     PostgreSQL: postgresql
     Valkey (Redis alternative): valkey
@@ -41,7 +45,7 @@ dependencies:
   default: []
 
 # Helper to determine tool-specific commands
-_lint_cmd:
+lint_cmd:
   type: str
   default: >-
     {% if language == 'go' %}golangci-lint run
@@ -50,7 +54,7 @@ _lint_cmd:
     {% else %}echo "No linter configured"
     {% endif %}
 
-_test_cmd:
+test_cmd:
   type: str
   default: >-
     {% if language == 'go' %}go test ./...

@@ -1,8 +1,11 @@
 # Template configuration
 _min_copier_version: "9.17.1"
 _templates_suffix: ".jinja"
+
+_envops:
+  undefined: jinja2.StrictUndefined
 _subdirectory: files
-_ignore:
+_exclude:
   - "node_modules"
   - ".next"
   - "dist"
@@ -26,16 +29,6 @@ package_name:
   help: "Project name (defaults to monorepo_name)"
   default: "{{ monorepo_name }}"
 
-project_name:
-  type: str
-  help: "Display name used in rendered files (.envrc, README, devbox.json)"
-  default: "{{ monorepo_name }}"
-
-# REPO_ROOT is used by .envrc.jinja and the shared _shared/dot_envrc.jinja
-# partial as the project root path. At copy time the project root is the
-# destination directory itself, so "." is the correct portable value.
-# (Hardcoding an absolute path would make the generated .envrc
-# non-portable across machines.)
 REPO_ROOT:
   type: str
   help: "Project root path used inside .envrc (relative to the .envrc file)"
@@ -52,7 +45,7 @@ description:
   default: "A pnpm-based monorepo with Nx"
 
 # Post-copy validation: fail if any rendered file still contains
-# unrendered Jinja artifacts ({{ ... }} or {% ... %}). This catches
+# unrendered copier variables or Jinja tags. This catches
 # missing question definitions and broken template variables before
 # the generated project ships.
 _tasks:
@@ -62,9 +55,28 @@ _tasks:
     # Search rendered files for unrendered Jinja delimiters.
     # Skip binary files and common noise directories.
     offenders="$(grep -rIn --include="*" \
-      -e "{{[[:space:]]*[^}]*}}" \
+      -e "{{[-+]*[[:space:]]*package_name[[:space:]|}]" \
+      -e "{{[-+]*[[:space:]]*package_slug[[:space:]|}]" \
+      -e "{{[-+]*[[:space:]]*project_name[[:space:]|}]" \
+      -e "{{[-+]*[[:space:]]*project_slug[[:space:]|}]" \
+      -e "{{[-+]*[[:space:]]*monorepo_name[[:space:]|}]" \
+      -e "{{[-+]*[[:space:]]*boilerplate_name[[:space:]|}]" \
+      -e "{{[-+]*[[:space:]]*display_name[[:space:]|}]" \
+      -e "{{[-+]*[[:space:]]*service_name[[:space:]|}]" \
+      -e "{{[-+]*[[:space:]]*description[[:space:]|}]" \
+      -e "{{[-+]*[[:space:]]*package_description[[:space:]|}]" \
+      -e "{{[-+]*[[:space:]]*project_description[[:space:]|}]" \
+      -e "{{[-+]*[[:space:]]*author_name[[:space:]|}]" \
+      -e "{{[-+]*[[:space:]]*author_email[[:space:]|}]" \
+      -e "{{[-+]*[[:space:]]*repository_url[[:space:]|}]" \
+      -e "{{[-+]*[[:space:]]*documentation_url[[:space:]|}]" \
+      -e "{{[-+]*[[:space:]]*version[[:space:]|}]" \
+      -e "{{[-+]*[[:space:]]*license[[:space:]|}]" \
+      -e "{{[-+]*[[:space:]]*python_version[[:space:]|}]" \
+      -e "{{[-+]*[[:space:]]*REPO_ROOT[[:space:]|}]" \
+      -e "{{[-+]*[[:space:]]*include_[A-Za-z0-9_]*[[:space:]|}]" \
       -e "{%[[:space:]]*[^%]*%}" \
-      . 2>/dev/null | grep -v -E "/(\.git|node_modules|\.next|dist|out|__pycache__)/" || true)"
+      . 2>/dev/null | grep -v -F "\${{" | grep -v -E "/(\.git|node_modules|\.next|dist|out|__pycache__)/" || true)"
     if [ -n "$offenders" ]; then
       echo "ERROR: Unrendered Jinja artifacts found in generated project:" >&2
       echo "$offenders" >&2

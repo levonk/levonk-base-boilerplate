@@ -222,12 +222,12 @@ impl SessionContext {
     fn detect_config_info(dir: &Path) -> ConfigInfo {
         // Look for common config files
         let config_files = vec![
-            "{{ project_name }}.toml",
-            "{{ project_name }}.yaml",
-            "{{ project_name }}.yml",
-            ".{{ project_name }}.toml",
-            ".{{ project_name }}.yaml",
-            ".{{ project_name }}.yml",
+            "{{ package_name }}.toml",
+            "{{ package_name }}.yaml",
+            "{{ package_name }}.yml",
+            ".{{ package_name }}.toml",
+            ".{{ package_name }}.yaml",
+            ".{{ package_name }}.yml",
         ];
 
         for config_file in config_files {
@@ -249,7 +249,7 @@ impl SessionContext {
     /// Detect presence information
     fn detect_presence_info() -> PresenceInfo {
         // Check if tool is in PATH
-        let in_path = which::which("{{ project_name }}").is_ok();
+        let in_path = which::which("{{ package_name }}").is_ok();
         
         // Try to get version
         let version = if in_path {
@@ -266,7 +266,7 @@ impl SessionContext {
 
     /// Get tool version
     fn get_tool_version() -> anyhow::Result<String> {
-        let output = std::process::Command::new("{{ project_name }}")
+        let output = std::process::Command::new("{{ package_name }}")
             .args(["--version"])
             .output()
             .map_err(|e| anyhow::anyhow!("Failed to get version: {}", e))?;

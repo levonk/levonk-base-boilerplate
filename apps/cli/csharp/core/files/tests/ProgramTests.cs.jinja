@@ -9,14 +9,14 @@ public class ProgramTests
 {
     private static string ProjectRoot => FindProjectRoot();
 
-    private static string ProjectPath => Path.Combine(ProjectRoot, "{{ project_name }}.csproj");
+    private static string ProjectPath => Path.Combine(ProjectRoot, "{{ package_name }}.csproj");
 
     private static string FindProjectRoot()
     {
         var dir = new DirectoryInfo(AppContext.BaseDirectory);
         while (dir != null)
         {
-            var candidate = Path.Combine(dir.FullName, "{{ project_name }}.csproj");
+            var candidate = Path.Combine(dir.FullName, "{{ package_name }}.csproj");
             if (File.Exists(candidate))
             {
                 return dir.FullName;
@@ -24,7 +24,7 @@ public class ProgramTests
             dir = dir.Parent;
         }
 
-        throw new DirectoryNotFoundException("Could not locate project root containing {{ project_name }}.csproj");
+        throw new DirectoryNotFoundException("Could not locate project root containing {{ package_name }}.csproj");
     }
 
     private static (int ExitCode, string Stdout, string Stderr) RunCli(string arguments, string? stdin = null)
@@ -73,7 +73,7 @@ public class ProgramTests
     [Fact]
     public void ProcessesFileGlob()
     {
-        var tmp = Directory.CreateDirectory(Path.Combine(Path.GetTempPath(), $"cli-test-{{ project_slug }}-{Guid.NewGuid()}"));
+        var tmp = Directory.CreateDirectory(Path.Combine(Path.GetTempPath(), $"cli-test-{{ package_slug }}-{Guid.NewGuid()}"));
         File.WriteAllText(Path.Combine(tmp.FullName, "a.txt"), "a");
         File.WriteAllText(Path.Combine(tmp.FullName, "b.txt"), "b");
 

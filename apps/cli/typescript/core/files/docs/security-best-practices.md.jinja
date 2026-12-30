@@ -1,6 +1,6 @@
 # Security Best Practices
 
-This document outlines security best practices for using {{ project_name }}.
+This document outlines security best practices for using {{ package_name }}.
 
 ## Secret Management
 
@@ -26,7 +26,7 @@ This document outlines security best practices for using {{ project_name }}.
 
 ### Secret Redaction
 
-{{ project_name }} automatically redacts secrets from:
+{{ package_name }} automatically redacts secrets from:
 - Log output (all levels: debug, info, warn, error, fatal)
 - Error messages
 - Debug output
@@ -75,17 +75,17 @@ Secrets are validated before storage:
 
 Ensure configuration files have restrictive permissions:
 ```bash
-chmod 600 ~/.config/{{ project_slug }}/config.toml
+chmod 600 ~/.config/{{ package_slug }}/config.toml
 ```
 
 ### Config File Location
 
 Config files are searched in the following order (highest to lowest):
 1. CLI arguments
-2. Environment variables (`{{ PROJECT_SLUG }}_*`)
-3. Local project config (`./.{{ project_slug }}/config.toml`)
-4. User config (`~/.config/{{ project_slug }}/config.toml`)
-5. System config (`/etc/{{ project_slug }}/config.toml`)
+2. Environment variables (`{{ package_slug | upper | replace('-', '_') }}_*`)
+3. Local project config (`./.{{ package_slug }}/config.toml`)
+4. User config (`~/.config/{{ package_slug }}/config.toml`)
+5. System config (`/etc/{{ package_slug }}/config.toml`)
 6. Hardcoded defaults
 
 ### Config Precedence
@@ -110,7 +110,7 @@ All log output automatically redacts detected secrets. This includes:
 
 If logging to files, ensure restrictive permissions:
 ```bash
-chmod 600 /var/log/{{ project_slug }}/*.log
+chmod 600 /var/log/{{ package_slug }}/*.log
 ```
 
 ### Log Rotation
@@ -236,7 +236,7 @@ If a security vulnerability is discovered:
 
 ## Reporting Security Issues
 
-If you discover a security vulnerability in {{ project_name }}:
+If you discover a security vulnerability in {{ package_name }}:
 1. Do not open a public issue
 2. Send details to the security team privately
 3. Include steps to reproduce the vulnerability

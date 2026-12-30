@@ -1,6 +1,6 @@
 .PHONY: doctor bootstrap profile help clean clean-inner build build-inner build-release build-release-inner debug debug-inner run run-inner run-debug run-debug-inner deploy deploy-inner lint lint-inner test test-inner docker-build docker-run
 
-PROJECT_SLUG := {{ project_slug }}
+PROJECT_SLUG := {{ package_slug }}
 NIX := $(shell if [ -x /nix/var/nix/profiles/default/bin/nix ]; then echo /nix/var/nix/profiles/default/bin/nix; else echo nix; fi)
 NIX_DEV := $(NIX) develop -c
 
@@ -134,7 +134,7 @@ run-debug: doctor bootstrap ## Run the application in debug mode (use ARGS=... t
 	}
 
 run-debug-inner: ## Run the application in debug mode
-	swift run -c debug {{ project_slug }} $(ARGS)
+	swift run -c debug {{ package_slug }} $(ARGS)
 
 deploy: doctor bootstrap ## Deploy the release binary to $${XDG_BIN_HOME:-$$HOME/.local/bin} (via nix dev shell)
 	@$(NIX_DEV) $(MAKE) deploy-inner >/dev/null 2>&1 || { \
@@ -151,8 +151,8 @@ deploy: doctor bootstrap ## Deploy the release binary to $${XDG_BIN_HOME:-$$HOME
 
 deploy-inner: ## Deploy the release binary to $${XDG_BIN_HOME:-$$HOME/.local/bin}
 	mkdir -p "${XDG_BIN_HOME:-$$HOME/.local/bin}"
-	cp .build/release/{{ project_slug }} "${XDG_BIN_HOME:-$$HOME/.local/bin}/"
-	@echo "Deployed {{ project_slug }} to ${XDG_BIN_HOME:-$$HOME/.local/bin}/{{ project_slug }}"
+	cp .build/release/{{ package_slug }} "${XDG_BIN_HOME:-$$HOME/.local/bin}/"
+	@echo "Deployed {{ package_slug }} to ${XDG_BIN_HOME:-$$HOME/.local/bin}/{{ package_slug }}"
 
 lint: doctor bootstrap ## Lint (no-op) (via nix dev shell)
 	@$(NIX_DEV) $(MAKE) lint-inner >/dev/null 2>&1 || { \
@@ -193,7 +193,7 @@ run: doctor bootstrap ## Run the application (use ARGS=... to pass arguments) (v
 	}
 
 run-inner: ## Run the application
-	swift run {{ project_slug }} $(ARGS)
+	swift run {{ package_slug }} $(ARGS)
 
 docker-build: ## Build docker image
 	docker build -t $(PROJECT_SLUG):latest .

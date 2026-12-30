@@ -1,3 +1,4 @@
+_min_copier_version: "9.17.1"
 package_name:
   type: str
   help: What is the project name?
@@ -6,7 +7,7 @@ package_name:
 package_slug:
   type: str
   help: What is the project slug? (e.g. my_tool)
-  default: "{{ project_name | lower | replace(' ', '_') | replace('-', '_') }}"
+  default: "{{ package_name | lower | replace(' ', '_') | replace('-', '_') }}"
 
 # REPO_ROOT is used by .envrc.jinja and the shared _shared/dot_envrc.jinja
 # partial as the project root path. At copy time the project root is the
@@ -28,3 +29,61 @@ version:
 
 _subdirectory: files
 _templates_suffix: ".jinja"
+
+_envops:
+  undefined: jinja2.StrictUndefined
+
+include_swiftargumentparser:
+  type: bool
+  help: "Include Swift Argument Parser?"
+  default: false
+
+include_async:
+  type: bool
+  help: "Include async support?"
+  default: false
+
+include_development:
+  type: bool
+  help: "Include development support?"
+  default: false
+
+include_mysql:
+  type: bool
+  help: "Include mysql support?"
+  default: false
+
+include_nio:
+  type: bool
+  help: "Include nio support?"
+  default: false
+
+include_postgres:
+  type: bool
+  help: "Include postgres support?"
+  default: false
+
+include_redis:
+  type: bool
+  help: "Include redis support?"
+  default: false
+
+include_swiftlog:
+  type: bool
+  help: "Include swiftlog support?"
+  default: false
+
+include_swiftmetrics:
+  type: bool
+  help: "Include swiftmetrics support?"
+  default: false
+
+include_swifttracing:
+  type: bool
+  help: "Include swifttracing support?"
+  default: false
+
+include_vapor:
+  type: bool
+  help: "Include vapor support?"
+  default: false

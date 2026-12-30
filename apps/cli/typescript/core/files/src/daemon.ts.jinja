@@ -61,7 +61,7 @@ class DaemonManager {
   constructor(config: Partial<DaemonConfig> = {}, loggerOptions?: LoggerOptions) {
     this.config = { ...DEFAULT_DAEMON_CONFIG, ...config };
     this.logger = createLogger(loggerOptions || { quiet: false, verbose: false, color: 'auto', module: 'daemon' });
-    this.stateDir = join(homedir(), '.{{ project_slug }}', 'daemon');
+    this.stateDir = join(homedir(), '.{{ package_slug }}', 'daemon');
     this.pidFile = join(this.stateDir, 'daemon.pid');
     this.jobsFile = join(this.stateDir, 'jobs.json');
     this.eventsFile = join(this.stateDir, 'events.json');

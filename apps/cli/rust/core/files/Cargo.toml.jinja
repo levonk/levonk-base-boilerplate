@@ -1,5 +1,5 @@
 [package]
-name = "{{ project_slug }}"
+name = "{{ package_slug }}"
 version = "0.1.0"
 edition = "2024"
 description = "{{ description }}"
@@ -36,7 +36,7 @@ axum = { version = "0.8", features = ["tokio", "macros"] }
 tower = "0.5"
 tower-http = { version = "0.7", features = ["trace", "cors", "compression-gzip"] }
 zeroize = "1.9"
-secrecy = "0.10"
+secrecy = "0.10.3"
 which = "8.0"
 ratatui = { version = "0.30", optional = true }
 cursive = { version = "0.21", optional = true }
@@ -59,7 +59,7 @@ default = []
 tui = ["dep:ratatui", "dep:cursive"]
 
 [build-dependencies]
-vergen = { version = "10.0", features = ["build", "git", "gitcl"] }
+vergen-gitcl = { version = "10.2.1", features = ["build"] }
 clap_mangen = "0.3"
 
 [dev-dependencies]

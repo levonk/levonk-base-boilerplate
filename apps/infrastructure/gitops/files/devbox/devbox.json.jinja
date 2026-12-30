@@ -5,12 +5,12 @@
   },
 {% endif %}
   "$schema": "https://json-schema.org/draft-07/schema#",
-  "name": "{{ project_name }}",
+  "name": "{{ package_name }}",
   "description": "{{ project_description }}",
   "shell": {
     "init": [
-      "echo 'Welcome to {{ project_name }} development environment!'",
-      "echo 'Project: {{ project_name }}'",
+      "echo 'Welcome to {{ package_name }} development environment!'",
+      "echo 'Project: {{ package_name }}'",
       "echo 'Description: {{ project_description }}'",
       "echo 'Author: {{ author_name }} ({{ author_email }})'",
       "echo 'Repository: {{ repo_url }}'"
@@ -174,8 +174,8 @@
     }
   },
   "env": {
-    "PROJECT_NAME": "{{ project_name }}",
-    "PROJECT_SLUG": "{{ project_slug }}",
+    "PROJECT_NAME": "{{ package_name }}",
+    "PROJECT_SLUG": "{{ package_slug }}",
     "PROJECT_DESCRIPTION": "{{ project_description }}",
     "APP_NAME": "{{ app_name }}",
     "APP_IMAGE": "{{ app_image }}",
@@ -198,7 +198,7 @@
     "HELM_UNITTEST_TIMEOUT": "30",
     "HELM_UNITTEST_PARALLEL": "4",
     "PYTEST_ADDOPTS": "--strict-markers --strict-config",
-    "PYTEST_COVERAGE": "--cov=deploy/charts/{{ project_slug }}/tests --cov-report=html --cov-report=term-missing",
+    "PYTEST_COVERAGE": "--cov=deploy/charts/{{ package_slug }}/tests --cov-report=html --cov-report=term-missing",
     "PYTHONPATH": "${PWD}:${PYTHONPATH}"
   },
   "scripts": {
@@ -221,102 +221,102 @@
     ],
     "validate": [
       "echo 'Validating Kubernetes manifests...'",
-      "kubeval --strict deploy/apps/{{ project_slug }}/base/kustomization.yaml",
-      "kubeconform --strict deploy/apps/{{ project_slug }}/base/kustomization.yaml",
-      "kube-score score deploy/apps/{{ project_slug }}/base/kustomization.yaml",
+      "kubeval --strict deploy/apps/{{ package_slug }}/base/kustomization.yaml",
+      "kubeconform --strict deploy/apps/{{ package_slug }}/base/kustomization.yaml",
+      "kube-score score deploy/apps/{{ package_slug }}/base/kustomization.yaml",
       "echo 'Validating Helm chart...'",
-      "helm lint deploy/charts/{{ project_slug }}/",
+      "helm lint deploy/charts/{{ package_slug }}/",
       "echo 'Validating Helm unit tests...'",
-      "helm unittest deploy/charts/{{ project_slug }}/ --strict --dry-run",
+      "helm unittest deploy/charts/{{ package_slug }}/ --strict --dry-run",
       "echo 'Validating Python test files...'",
-      "python -m pytest --collect-only deploy/charts/{{ project_slug }}/tests/ || echo 'No Python tests found'",
+      "python -m pytest --collect-only deploy/charts/{{ package_slug }}/tests/ || echo 'No Python tests found'",
       "echo 'Validation complete!'"
     ],
     "test": [
       "echo 'Running tests...'",
       "echo 'Testing Helm chart rendering...'",
-      "helm template {{ project_name }}-test deploy/charts/{{ project_slug }}/ --dry-run --validate",
+      "helm template {{ package_name }}-test deploy/charts/{{ package_slug }}/ --dry-run --validate",
       "echo 'Testing Kustomize build...'",
-      "kustomize build deploy/apps/{{ project_slug }}/overlays/dev",
+      "kustomize build deploy/apps/{{ package_slug }}/overlays/dev",
       "echo 'Running Helm unit tests...'",
-      "helm unittest deploy/charts/{{ project_slug }}/ --strict",
+      "helm unittest deploy/charts/{{ package_slug }}/ --strict",
       "echo 'Running Python tests if available...'",
-      "python -m pytest deploy/charts/{{ project_slug }}/tests/ --verbose || echo 'No Python tests found'",
+      "python -m pytest deploy/charts/{{ package_slug }}/tests/ --verbose || echo 'No Python tests found'",
       "echo 'Tests complete!'"
     ],
     "test-helm": [
       "echo 'Running Helm unit tests only...'",
-      "helm unittest deploy/charts/{{ project_slug }}/ --strict --verbose"
+      "helm unittest deploy/charts/{{ package_slug }}/ --strict --verbose"
     ],
     "test-python": [
       "echo 'Running Python tests only...'",
-      "python -m pytest deploy/charts/{{ project_slug }}/tests/ --verbose --cov=deploy/charts/{{ project_slug }}/tests --cov-report=html --cov-report=term-missing || echo 'No Python tests found'"
+      "python -m pytest deploy/charts/{{ package_slug }}/tests/ --verbose --cov=deploy/charts/{{ package_slug }}/tests --cov-report=html --cov-report=term-missing || echo 'No Python tests found'"
     ],
     "test-coverage": [
       "echo 'Generating test coverage reports...'",
-      "helm unittest deploy/charts/{{ project_slug }}/ --strict --coverage",
-      "python -m pytest deploy/charts/{{ project_slug }}/tests/ --cov=deploy/charts/{{ project_slug }}/tests --cov-report=html --cov-report=xml --cov-report=term-missing || echo 'No Python tests found'"
+      "helm unittest deploy/charts/{{ package_slug }}/ --strict --coverage",
+      "python -m pytest deploy/charts/{{ package_slug }}/tests/ --cov=deploy/charts/{{ package_slug }}/tests --cov-report=html --cov-report=xml --cov-report=term-missing || echo 'No Python tests found'"
     ],
     "test-watch": [
       "echo 'Running tests in watch mode...'",
-      "helm unittest deploy/charts/{{ project_slug }}/ --strict --watch"
+      "helm unittest deploy/charts/{{ package_slug }}/ --strict --watch"
     ],
     "test-update": [
       "echo 'Updating test snapshots...'",
-      "helm unittest deploy/charts/{{ project_slug }}/ --strict --update-snapshots"
+      "helm unittest deploy/charts/{{ package_slug }}/ --strict --update-snapshots"
     ],
     "test-debug": [
       "echo 'Running tests in debug mode...'",
-      "helm unittest deploy/charts/{{ project_slug }}/ --strict --verbose --debug"
+      "helm unittest deploy/charts/{{ package_slug }}/ --strict --verbose --debug"
     ],
     "test-performance": [
       "echo 'Running performance tests...'",
-      "time helm unittest deploy/charts/{{ project_slug }}/ --strict"
+      "time helm unittest deploy/charts/{{ package_slug }}/ --strict"
     ],
     "test-report": [
       "echo 'Generating test reports...'",
-      "helm unittest deploy/charts/{{ project_slug }}/ --strict --output-file test-report.json",
-      "python -m pytest deploy/charts/{{ project_slug }}/tests/ --junitxml=test-report.xml --html=test-report.html || echo 'No Python tests found'"
+      "helm unittest deploy/charts/{{ package_slug }}/ --strict --output-file test-report.json",
+      "python -m pytest deploy/charts/{{ package_slug }}/tests/ --junitxml=test-report.xml --html=test-report.html || echo 'No Python tests found'"
     ],
     "clean": [
       "echo 'Cleaning up...'",
-      "kubectl delete namespace {{ project_name }}-dev --ignore-not-found=true",
-      "kubectl delete namespace {{ project_name }}-staging --ignore-not-found=true",
-      "kubectl delete namespace {{ project_name }}-prod --ignore-not-found=true",
+      "kubectl delete namespace {{ package_name }}-dev --ignore-not-found=true",
+      "kubectl delete namespace {{ package_name }}-staging --ignore-not-found=true",
+      "kubectl delete namespace {{ package_name }}-prod --ignore-not-found=true",
       "echo 'Cleaning up test artifacts...'",
       "rm -f test-report.* coverage.* unittest-report.* .coverage",
       "echo 'Cleanup complete!'"
     ],
     "deploy-dev": [
       "echo 'Deploying to development environment...'",
-      "kubectl apply -k deploy/apps/{{ project_slug }}/overlays/dev",
+      "kubectl apply -k deploy/apps/{{ package_slug }}/overlays/dev",
       "echo 'Development deployment complete!'"
     ],
     "deploy-staging": [
       "echo 'Deploying to staging environment...'",
-      "kubectl apply -k deploy/apps/{{ project_slug }}/overlays/staging",
+      "kubectl apply -k deploy/apps/{{ package_slug }}/overlays/staging",
       "echo 'Staging deployment complete!'"
     ],
     "deploy-prod": [
       "echo 'Deploying to production environment...'",
-      "kubectl apply -k deploy/apps/{{ project_slug }}/overlays/prod",
+      "kubectl apply -k deploy/apps/{{ package_slug }}/overlays/prod",
       "echo 'Production deployment complete!'"
     ],
     "status": [
       "echo 'Checking deployment status...'",
-      "kubectl get pods -n {{ project_name }}-dev",
-      "kubectl get services -n {{ project_name }}-dev",
-      "kubectl get ingress -n {{ project_name }}-dev",
+      "kubectl get pods -n {{ package_name }}-dev",
+      "kubectl get services -n {{ package_name }}-dev",
+      "kubectl get ingress -n {{ package_name }}-dev",
       "echo 'Status check complete!'"
     ],
     "logs": [
       "echo 'Fetching logs...'",
-      "kubectl logs -n {{ project_name }}-dev -l deployment={{ project_name }}",
+      "kubectl logs -n {{ package_name }}-dev -l deployment={{ package_name }}",
       "echo 'Logs complete!'"
     ],
     "port-forward": [
       "echo 'Setting up port forward...'",
-      "kubectl port-forward -n {{ project_name }}-dev svc/{{ project_name }} {{ app_port }}:{{ app_port }}",
+      "kubectl port-forward -n {{ package_name }}-dev svc/{{ package_name }} {{ app_port }}:{{ app_port }}",
       "echo 'Port forward complete!'"
     ]
   }

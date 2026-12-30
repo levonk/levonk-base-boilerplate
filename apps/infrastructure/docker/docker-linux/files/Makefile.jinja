@@ -15,8 +15,8 @@ DOCKERFILE_PATH ?= docker/Dockerfile
 
 {% include "partials.bak/makefile/bootstrap.jinja" %}
 
-build: ## Build {{ _service_name | title }} Docker images (runtime + debug)
-	@echo "$(BLUE)Building {{ _service_name | title }} Docker images...$(NC)"
+build: ## Build {{ package_name | title }} Docker images (runtime + debug)
+	@echo "$(BLUE)Building {{ package_name | title }} Docker images...$(NC)"
 	@$(DOCKER_COMPOSE) build
 	@$(DOCKER_COMPOSE) --profile debug build
 	@echo "$(GREEN)✓ Images built$(NC)"

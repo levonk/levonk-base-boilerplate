@@ -34,7 +34,7 @@ gitops/
 
 ## Inputs
 
-- `project_name`: GitOps project name
+- `package_name`: GitOps project name
 - `cluster_name`: Kubernetes cluster name
 - `app_name`: Application name
 - `description`: Short description

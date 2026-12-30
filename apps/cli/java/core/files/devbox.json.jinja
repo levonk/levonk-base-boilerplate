@@ -4,12 +4,12 @@
     "commit": "293d6abedf0478e681a4dfcfcb35b30fc796a32f"
   },
 {% endif %}
-  "name": "{{ project_name | default('java-cli-app') }}",
+  "name": "{{ package_name | default('java-cli-app') }}",
   "version": "0.1.0",
   "description": "{{ project_description | default('A Java CLI application') }}",
   "shell": {
     "init": [
-      "echo '☕ Setting up {{ project_name | default('java-cli-app') }} development environment...'"
+      "echo '☕ Setting up {{ package_name | default('java-cli-app') }} development environment...'"
     ],
     "scripts": {
       "build": "mvn compile",
@@ -75,17 +75,17 @@
     "MAVEN_OPTS": "{{ maven_opts | default('-Xmx512m') }}",
     "SPRING_PROFILES_ACTIVE": "{{ spring_profile | default('dev') }}",
     {% if include_postgresql %}
-    "DATABASE_URL": "jdbc:postgresql://localhost/{{ project_name | default('java-cli-app') }}",
+    "DATABASE_URL": "jdbc:postgresql://localhost/{{ package_name | default('java-cli-app') }}",
     "DATABASE_USERNAME": "{{ db_username | default('postgres') }}",
     "DATABASE_PASSWORD": "{{ db_password | default('password') }}",
     {% endif %}
     {% if include_mysql %}
-    "DATABASE_URL": "jdbc:mysql://localhost/{{ project_name | default('java-cli-app') }}",
+    "DATABASE_URL": "jdbc:mysql://localhost/{{ package_name | default('java-cli-app') }}",
     "DATABASE_USERNAME": "{{ db_username | default('root') }}",
     "DATABASE_PASSWORD": "{{ db_password | default('password') }}",
     {% endif %}
     {% if include_h2 %}
-    "DATABASE_URL": "jdbc:h2:mem:{{ project_name | default('java-cli-app') }};DB_CLOSE_DELAY=-1",
+    "DATABASE_URL": "jdbc:h2:mem:{{ package_name | default('java-cli-app') }};DB_CLOSE_DELAY=-1",
     {% endif %}
     {% if include_development %}
     "LOG_LEVEL": "{{ log_level | default('INFO') }}",

@@ -162,12 +162,12 @@ process.on('SIGHUP', async () => {
 const program = new Command();
 
 program
-  .name('{{ project_slug }}')
+  .name('{{ package_slug }}')
   .description('{{ description }}')
   .version('1.0.0', '-v, --version', 'Output the version number')
   .helpOption('-h, --help', 'Display help for command')
   .addHelpText('after', '\nError Message Format:\n  All errors follow the format: ERROR: <description> - <suggestion>\n  This provides clear, actionable guidance for resolving issues.')
-  .addHelpText('after', '\nUse "{{ project_slug }} help <command>" for more information on a command.')
+  .addHelpText('after', '\nUse "{{ package_slug }} help <command>" for more information on a command.')
   .addHelpText('after', '\nPath Handling:\n  This CLI automatically handles cross-platform path differences:\n  - Normalizes both forward (/) and backward (\\) slashes\n  - Uses platform-appropriate separators for output\n  - Resolves . and .. segments in paths\n  - Handles paths with spaces and special characters\n  - Works consistently on Windows, Linux, and macOS')
   .addHelpText('after', '\nExit Codes:\n  0   Success\n  1   Generic error\n  2   Usage error (invalid arguments, missing required args)\n  3   Network error (connection failures, timeouts)\n  4   Validation error (invalid config, schema validation failures)\n  5   File not found\n  6   Permission denied\n  130 SIGINT (Ctrl+C)')
   .argument('[inputs...]', 'Input files or glob patterns. Use "-" for stdin.')
@@ -182,8 +182,8 @@ program
   .option('--skip-completions', 'Skip shell completion generation during install')
   .option('--uninstall', 'Uninstall CLI (remove completions, clean up config)')
   .option('--force', 'Force operation without confirmation')
-  .option('-c, --config <path>', 'Config file path (default: ~/.config/{{ project_slug }}/config.toml)', process.env.{{ project_slug | upper | replace('-', '_') }}_CONFIG)
-  .addHelpText('after', '\nConfig Precedence (highest to lowest):\n  1. CLI arguments\n  2. Environment variables ({{ PROJECT_SLUG }}_*)\n  3. Local project config (./.{{ project_slug }}/config.toml)\n  4. User config (~/.config/{{ project_slug }}/config.toml)\n  5. System config (/etc/{{ project_slug }}/config.toml)\n  6. Hardcoded defaults')
+  .option('-c, --config <path>', 'Config file path (default: ~/.config/{{ package_slug }}/config.toml)', process.env.{{ package_slug | upper | replace('-', '_') }}_CONFIG)
+  .addHelpText('after', '\nConfig Precedence (highest to lowest):\n  1. CLI arguments\n  2. Environment variables ({{ package_slug | upper | replace('-', '_') }}_*)\n  3. Local project config (./.{{ package_slug }}/config.toml)\n  4. User config (~/.config/{{ package_slug }}/config.toml)\n  5. System config (/etc/{{ package_slug }}/config.toml)\n  6. Hardcoded defaults')
   .addHelpText('after', '\nLogging Options:\n  --debug       Enable debug-level logging\n  --log-format  Log format: text (default) or json\n  --quiet        Suppress all output except errors\n  --verbose      Enable verbose output with extra details\n  Environment Variables:\n  LOG_LEVEL      Set log level (debug, info, warn, error, fatal)\n  NODE_ENV       Set to "development" to enable debug mode')
   .addHelpText('after', '\nSecret Handling:\n  Secrets are automatically redacted from all log output, error messages,\n  and debug output. Supported secret patterns include API keys, passwords,\n  tokens, and other sensitive data. Secrets are never logged in plain text.\n  Environment Variables:\n  SECRET_STORAGE_METHOD  Storage method: keyring (recommended), environment, or config')
   .addHelpText('after', '\nURL Formatting:\n  URLs in output are automatically formatted for terminal display\n  - Clickable links are enabled in supported terminals (OSC 8 escape sequences)\n  - URLs are normalized to use HTTP/HTTPS protocol\n  - Special characters are properly encoded\n  - Fallback to plain text for terminals without URL support\n  - NO_COLOR environment variable disables clickable URLs')
@@ -192,8 +192,8 @@ program
   .addHelpText('after', '\nProgress Indicators:\n  Progress bars are shown for long-running file operations\n  Progress is suppressed in quiet mode (--quiet) or JSON mode (--json)\n  Progress can be cancelled with Ctrl+C (SIGINT)')
   .addHelpText('after', '\nFile References:\n  Error messages and log output include clickable file references\n  Format: file:///absolute/path/to/file:line:column (VSCode)\n  Format: file:line:column (standard terminal)\n  File references are automatically formatted based on environment detection')
   .addHelpText('after', '\nInstallation:\n  --install      Install CLI (generate completions, initialize config)\n  --uninstall    Uninstall CLI (remove completions, clean up config)')
-  .addHelpText('after', '\nShell Completion:\n  Generate completion scripts with: {{ project_slug }} --completion <shell>\n  Show installation instructions with: {{ project_slug }} --completion-install <shell>')
-  .addHelpText('after', '\nMan Pages:\n  Generate man page with: {{ project_slug }} --man\n  Show installation instructions with: {{ project_slug }} --man-install')
+  .addHelpText('after', '\nShell Completion:\n  Generate completion scripts with: {{ package_slug }} --completion <shell>\n  Show installation instructions with: {{ package_slug }} --completion-install <shell>')
+  .addHelpText('after', '\nMan Pages:\n  Generate man page with: {{ package_slug }} --man\n  Show installation instructions with: {{ package_slug }} --man-install')
   .addHelpText('after', '\nPager:\n  Long output is automatically paged using the PAGER environment variable (default: less)\n  Use --no-pager to disable paging\n  Paging is disabled for JSON output mode and piped output\n  Environment Variables:\n  PAGER         Set pager command (default: less)')
   .addHelpText('after', '\nTUI Mode:\n  --interactive, --tui  Launch interactive Terminal User Interface\n                        Allows viewing and modifying all arguments before execution\n                        Falls back to CLI mode in non-TTY environments')
   .addHelpText('after', '\nDaemon Mode:\n  --daemon              Pre-launch daemon in background for long-running operations\n  --no-daemon           Force synchronous operation (disable daemon)\n  --list-jobs           List background job status\n  --cancel-job <id>     Cancel a specific background job\n  Daemon auto-spawns on first async operation unless --no-daemon is set')
@@ -202,10 +202,10 @@ program
   .addHelpText('after', '\nCollection vs Processing Separation:\n  --export-data <path>     Export collected daemon data to portable format\n  --import-data <path>     Import data for offline analysis (no daemon required)\n  --analyze <type>         Analyze imported data: summary, performance, errors, timeline\n  --analyze-input <path>   Input file for analysis (use with --analyze)\n  Data export works with daemon; import/analysis work offline\n  Export format is JSON with versioning for compatibility')
   .addHelpText('after', '\nHealth Checks:\n  --health               Perform health check for container orchestration\n                        Returns JSON with service status, readiness, and dependency health\n                        Exit code 0 for healthy, 1 for unhealthy\n                        Supports Docker HEALTHCHECK and Kubernetes probes')
   .addHelpText('after', '\nPrivacy Mode:\n  --privacy             Enable privacy mode for anonymous usage\n                        Redacts sensitive data from logs and telemetry\n                        Uses explicit ignore lists for identifiers\n                        Distinguishes between "unknown" and "anonymous" data\n                        Configurable privacy toggles disable specific data collection\n                        Environment Variables:\n  PRIVACY_MODE           Set to "true" or "1" to enable privacy mode')
-  .addHelpText('after', '\nAudit Logging:\n  --audit               Enable audit logging for sensitive operations\n                        Logs configuration changes, file operations, and other sensitive actions\n                        Uses append-only SQLite database for tamper-evident storage\n                        Supports configurable retention policy and log rotation\n                        Audit logs can be exported for external analysis\n  --audit-path <path>   Custom path for audit log database\n                        Default: ~/.local/share/{{ project_slug }}/audit.db\n  --audit-retention <days>  Retention period in days (default: 90)\n  --audit-export <path> Export audit logs to JSON file\n  --audit-verify        Verify audit log integrity (tamper evidence)')
+  .addHelpText('after', '\nAudit Logging:\n  --audit               Enable audit logging for sensitive operations\n                        Logs configuration changes, file operations, and other sensitive actions\n                        Uses append-only SQLite database for tamper-evident storage\n                        Supports configurable retention policy and log rotation\n                        Audit logs can be exported for external analysis\n  --audit-path <path>   Custom path for audit log database\n                        Default: ~/.local/share/{{ package_slug }}/audit.db\n  --audit-retention <days>  Retention period in days (default: 90)\n  --audit-export <path> Export audit logs to JSON file\n  --audit-verify        Verify audit log integrity (tamper evidence)')
   .addHelpText('after', '\nDeprecation Policy:\n  --deprecation-status  Show status of all deprecated features\n                        Lists deprecated features with end-of-support dates and remaining time\n  --no-deprecation-warnings  Suppress deprecation warnings\n                        Disables warnings for deprecated features still in use\n                        Minimum deprecation period: 6 months from announcement\n                        Features are removed only after end-of-support date\n                        Environment Variables:\n  DEPRECATION_WARNINGS  Set to "false" or "0" to suppress deprecation warnings')
-  .addHelpText('after', '\nSubcommands:\n  {{ project_slug }} completion     Manage shell completion scripts\n  {{ project_slug }} man             Manage man pages\n  {{ project_slug }} daemon          Manage background daemon processes\n  {{ project_slug }} health           Perform health checks\n  {{ project_slug }} audit            Manage audit logging\n  {{ project_slug }} deprecation      Manage deprecation policy\n  Use "{{ project_slug }} <subcommand> --help" for more information on a subcommand.')
-  .addHelpText('after', '\nBackward Compatibility:\n  Most subcommand options are also available as top-level flags for compatibility.\n  Example: {{ project_slug }} --completion bash is equivalent to {{ project_slug }} completion --completion bash')
+  .addHelpText('after', '\nSubcommands:\n  {{ package_slug }} completion     Manage shell completion scripts\n  {{ package_slug }} man             Manage man pages\n  {{ package_slug }} daemon          Manage background daemon processes\n  {{ package_slug }} health           Perform health checks\n  {{ package_slug }} audit            Manage audit logging\n  {{ package_slug }} deprecation      Manage deprecation policy\n  Use "{{ package_slug }} <subcommand> --help" for more information on a subcommand.')
+  .addHelpText('after', '\nBackward Compatibility:\n  Most subcommand options are also available as top-level flags for compatibility.\n  Example: {{ package_slug }} --completion bash is equivalent to {{ package_slug }} completion --completion bash')
   .option('--dry-run', 'Preview changes without executing them')
   .option('--interactive, --tui', 'Launch interactive Terminal User Interface')
   .option('--daemon', 'Pre-launch daemon in background')
@@ -246,7 +246,7 @@ const completionCommand = new Command('completion')
   .option('--completion-install <shell>', 'Show shell completion installation instructions')
   .option('--output-dir <path>', 'Output directory for completion scripts', 'completions')
   .option('--stdout', 'Output completion script to stdout instead of file')
-  .addHelpText('after', '\nExamples:\n  {{ project_slug }} completion --completion bash\n  {{ project_slug }} completion --completion-install zsh')
+  .addHelpText('after', '\nExamples:\n  {{ package_slug }} completion --completion bash\n  {{ package_slug }} completion --completion-install zsh')
   .action(async (options) => {
     const shell = options.completion as ShellType;
     if (shell) {
@@ -255,13 +255,13 @@ const completionCommand = new Command('completion')
         outputDir: options.outputDir,
         stdout: options.stdout,
       };
-      const logger = createLogger({ quiet: false, verbose: false, color: 'auto', module: '{{ project_slug }}' });
+      const logger = createLogger({ quiet: false, verbose: false, color: 'auto', module: '{{ package_slug }}' });
       await writeCompletionScript(program, completionOptions, logger);
       process.exit(EXIT_CODES.SUCCESS);
     }
     if (options.completionInstall) {
       const shell = options.completionInstall as ShellType;
-      const instructions = getCompletionInstallInstructions(shell, '{{ project_slug }}');
+      const instructions = getCompletionInstallInstructions(shell, '{{ package_slug }}');
       console.log(instructions);
       process.exit(EXIT_CODES.SUCCESS);
     }
@@ -274,19 +274,19 @@ const manCommand = new Command('man')
   .option('--man', 'Generate man page')
   .option('--man-install', 'Show man page installation instructions')
   .option('--man-output-dir <path>', 'Output directory for man pages', 'man')
-  .addHelpText('after', '\nExamples:\n  {{ project_slug }} man --man\n  {{ project_slug }} man --man-install')
+  .addHelpText('after', '\nExamples:\n  {{ package_slug }} man --man\n  {{ package_slug }} man --man-install')
   .action(async (options) => {
     if (options.man) {
       const manOptions: ManPageOptions = {
         outputDir: options.manOutputDir,
         stdout: options.stdout,
       };
-      const logger = createLogger({ quiet: false, verbose: false, color: 'auto', module: '{{ project_slug }}' });
+      const logger = createLogger({ quiet: false, verbose: false, color: 'auto', module: '{{ package_slug }}' });
       await writeManPage(program, manOptions, logger);
       process.exit(EXIT_CODES.SUCCESS);
     }
     if (options.manInstall) {
-      const instructions = getManPageInstallInstructions('{{ project_slug }}');
+      const instructions = getManPageInstallInstructions('{{ package_slug }}');
       console.log(instructions);
       process.exit(EXIT_CODES.SUCCESS);
     }
@@ -300,7 +300,7 @@ const daemonCommand = new Command('daemon')
   .option('--no-daemon', 'Force synchronous operation (disable daemon)')
   .option('--list-jobs', 'List background job status')
   .option('--cancel-job <id>', 'Cancel a specific background job')
-  .addHelpText('after', '\nExamples:\n  {{ project_slug }} daemon --list-jobs\n  {{ project_slug }} daemon --cancel-job abc123')
+  .addHelpText('after', '\nExamples:\n  {{ package_slug }} daemon --list-jobs\n  {{ package_slug }} daemon --cancel-job abc123')
   .action(async (options) => {
     if (options.listJobs) {
       const daemonManager = getDaemonManager();
@@ -328,7 +328,7 @@ const healthCommand = new Command('health')
   .option('--health', 'Perform health check for container orchestration')
   .option('--health-timeout <ms>', 'Health check timeout in milliseconds (default: 100)', '100')
   .option('--health-include-deps', 'Include dependency checks in health check')
-  .addHelpText('after', '\nExamples:\n  {{ project_slug }} health\n  {{ project_slug }} health --health-timeout 200')
+  .addHelpText('after', '\nExamples:\n  {{ package_slug }} health\n  {{ package_slug }} health --health-timeout 200')
   .action(async (options) => {
     const healthOptions: HealthCheckOptions = {
       timeout: parseInt(options.healthTimeout as string, 10) || 100,
@@ -347,7 +347,7 @@ const auditCommand = new Command('audit')
   .option('--audit-retention <days>', 'Retention period in days (default: 90)', '90')
   .option('--audit-export <path>', 'Export audit logs to JSON file')
   .option('--audit-verify', 'Verify audit log integrity')
-  .addHelpText('after', '\nExamples:\n  {{ project_slug }} audit --audit-verify\n  {{ project_slug }} audit --audit-export /tmp/audit.json')
+  .addHelpText('after', '\nExamples:\n  {{ package_slug }} audit --audit-verify\n  {{ package_slug }} audit --audit-export /tmp/audit.json')
   .action(async (options) => {
     if (options.auditVerify) {
       const auditLogger = createAuditLogger({ auditPath: options.auditPath as string });
@@ -369,7 +369,7 @@ const deprecationCommand = new Command('deprecation')
   .alias('deprecated')
   .option('--deprecation-status', 'Show status of all deprecated features')
   .option('--no-deprecation-warnings', 'Suppress deprecation warnings')
-  .addHelpText('after', '\nExamples:\n  {{ project_slug }} deprecation --deprecation-status')
+  .addHelpText('after', '\nExamples:\n  {{ package_slug }} deprecation --deprecation-status')
   .action(async (options) => {
     if (options.deprecationStatus) {
       const report = generateDeprecationReport();
@@ -432,7 +432,7 @@ program.action(async (inputs: string[], options) => {
                   outputDir: options.outputDir,
                   stdout: options.stdout,
               };
-              const logger = createLogger({ quiet: false, verbose: options.verbose, color: 'auto', module: '{{ project_slug }}' });
+              const logger = createLogger({ quiet: false, verbose: options.verbose, color: 'auto', module: '{{ package_slug }}' });
               await writeCompletionScript(program, completionOptions, logger);
               process.exit(EXIT_CODES.SUCCESS);
           }
@@ -440,7 +440,7 @@ program.action(async (inputs: string[], options) => {
           // Handle --completion-install flag
           if (options.completionInstall) {
               const shell = options.completionInstall as ShellType;
-              const instructions = getCompletionInstallInstructions(shell, '{{ project_slug }}');
+              const instructions = getCompletionInstallInstructions(shell, '{{ package_slug }}');
               console.log(instructions);
               process.exit(EXIT_CODES.SUCCESS);
           }
@@ -451,14 +451,14 @@ program.action(async (inputs: string[], options) => {
                   outputDir: options.manOutputDir,
                   stdout: options.stdout,
               };
-              const logger = createLogger({ quiet: false, verbose: options.verbose, color: 'auto', module: '{{ project_slug }}' });
+              const logger = createLogger({ quiet: false, verbose: options.verbose, color: 'auto', module: '{{ package_slug }}' });
               await writeManPage(program, manOptions, logger);
               process.exit(EXIT_CODES.SUCCESS);
           }
 
           // Handle --man-install flag
           if (options.manInstall) {
-              const instructions = getManPageInstallInstructions('{{ project_slug }}');
+              const instructions = getManPageInstallInstructions('{{ package_slug }}');
               console.log(instructions);
               process.exit(EXIT_CODES.SUCCESS);
           }
@@ -466,12 +466,12 @@ program.action(async (inputs: string[], options) => {
           // Handle --install flag
           if (options.install) {
               const installOptions: InstallOptions = {
-                  projectSlug: '{{ project_slug }}',
+                  projectSlug: '{{ package_slug }}',
                   verbose: options.verbose,
                   force: options.force,
                   skipCompletions: options.skipCompletions,
               };
-              const logger = createLogger({ quiet: false, verbose: options.verbose, color: 'auto', module: '{{ project_slug }}' });
+              const logger = createLogger({ quiet: false, verbose: options.verbose, color: 'auto', module: '{{ package_slug }}' });
               await install(installOptions, logger);
               process.exit(EXIT_CODES.SUCCESS);
           }
@@ -479,19 +479,19 @@ program.action(async (inputs: string[], options) => {
           // Handle --uninstall flag
           if (options.uninstall) {
               const uninstallOptions: UninstallOptions = {
-                  projectSlug: '{{ project_slug }}',
+                  projectSlug: '{{ package_slug }}',
                   verbose: options.verbose,
                   force: options.force,
                   keepConfig: false,
               };
-              const logger = createLogger({ quiet: false, verbose: options.verbose, color: 'auto', module: '{{ project_slug }}' });
+              const logger = createLogger({ quiet: false, verbose: options.verbose, color: 'auto', module: '{{ package_slug }}' });
               await uninstall(uninstallOptions, logger);
               process.exit(EXIT_CODES.SUCCESS);
           }
 
           // Handle --list-jobs flag
           if (options.listJobs) {
-              const logger = createLogger({ quiet: false, verbose: options.verbose, color: 'auto', module: '{{ project_slug }}' });
+              const logger = createLogger({ quiet: false, verbose: options.verbose, color: 'auto', module: '{{ package_slug }}' });
               const daemon = getDaemonManager({}, { quiet: false, verbose: options.verbose, color: 'auto', module: 'daemon' });
               const jobs = daemon.listJobs();
 
@@ -511,7 +511,7 @@ program.action(async (inputs: string[], options) => {
 
           // Handle --cancel-job flag
           if (options.cancelJob) {
-              const logger = createLogger({ quiet: false, verbose: options.verbose, color: 'auto', module: '{{ project_slug }}' });
+              const logger = createLogger({ quiet: false, verbose: options.verbose, color: 'auto', module: '{{ package_slug }}' });
               const daemon = getDaemonManager({}, { quiet: false, verbose: options.verbose, color: 'auto', module: 'daemon' });
               const cancelled = await daemon.cancelJob(options.cancelJob);
 
@@ -526,7 +526,7 @@ program.action(async (inputs: string[], options) => {
 
           // Handle --export-data flag
           if (options.exportData) {
-              const logger = createLogger({ quiet: false, verbose: options.verbose, color: 'auto', module: '{{ project_slug }}' });
+              const logger = createLogger({ quiet: false, verbose: options.verbose, color: 'auto', module: '{{ package_slug }}' });
               const daemon = getDaemonManager({}, { quiet: false, verbose: options.verbose, color: 'auto', module: 'daemon' });
               const processing = getProcessingManager({ quiet: false, verbose: options.verbose, color: 'auto', module: 'processing' });
 
@@ -564,7 +564,7 @@ program.action(async (inputs: string[], options) => {
 
           // Handle --import-data flag
           if (options.importData) {
-              const logger = createLogger({ quiet: false, verbose: options.verbose, color: 'auto', module: '{{ project_slug }}' });
+              const logger = createLogger({ quiet: false, verbose: options.verbose, color: 'auto', module: '{{ package_slug }}' });
               const processing = getProcessingManager({ quiet: false, verbose: options.verbose, color: 'auto', module: 'processing' });
 
               const importOptions: ImportOptions = {
@@ -591,7 +591,7 @@ program.action(async (inputs: string[], options) => {
 
           // Handle --analyze flag
           if (options.analyze) {
-              const logger = createLogger({ quiet: false, verbose: options.verbose, color: 'auto', module: '{{ project_slug }}' });
+              const logger = createLogger({ quiet: false, verbose: options.verbose, color: 'auto', module: '{{ package_slug }}' });
               const processing = getProcessingManager({ quiet: false, verbose: options.verbose, color: 'auto', module: 'processing' });
 
               if (!options.analyzeInput) {
@@ -637,13 +637,13 @@ program.action(async (inputs: string[], options) => {
           if (options.interactive || options.tui) {
               const compatibility = checkTUICompatibility();
               if (!compatibility.compatible) {
-                  const logger = createLogger({ quiet: false, verbose: options.verbose, color: 'auto', module: '{{ project_slug }}' });
+                  const logger = createLogger({ quiet: false, verbose: options.verbose, color: 'auto', module: '{{ package_slug }}' });
                   logger.warn(`TUI mode not available: ${compatibility.reason}`);
                   logger.info('Falling back to CLI mode');
               } else {
                   // Initialize config for TUI
                   const configOptions: ConfigOptions = {
-                      projectSlug: '{{ project_slug }}',
+                      projectSlug: '{{ package_slug }}',
                       configPath: options.config,
                       debug: options.verbose,
                   };
@@ -664,11 +664,11 @@ program.action(async (inputs: string[], options) => {
                           (options as any).tuiConfig = modifiedConfig;
                       },
                       onCancel: () => {
-                          const logger = createLogger({ quiet: false, verbose: options.verbose, color: 'auto', module: '{{ project_slug }}' });
+                          const logger = createLogger({ quiet: false, verbose: options.verbose, color: 'auto', module: '{{ package_slug }}' });
                           logger.info('TUI cancelled by user');
                           process.exit(EXIT_CODES.SUCCESS);
                       },
-                      projectSlug: '{{ project_slug }}',
+                      projectSlug: '{{ package_slug }}',
                   };
 
                   launchTUI(tuiOptions);
@@ -678,7 +678,7 @@ program.action(async (inputs: string[], options) => {
 
           // Initialize config with full precedence chain
           const configOptions: ConfigOptions = {
-              projectSlug: '{{ project_slug }}',
+              projectSlug: '{{ package_slug }}',
               configPath: options.config,
               debug: options.verbose,
           };
@@ -731,7 +731,7 @@ program.action(async (inputs: string[], options) => {
               logLevel: config.log_level as any,
               color: options.color !== undefined ? options.color : config.color,
               logFormat: options.logFormat !== undefined ? options.logFormat : config.log_format,
-              module: '{{ project_slug }}',
+              module: '{{ package_slug }}',
               privacy: mergedOptions.privacy,
           };
           const logger = createLogger(loggerOptions);
@@ -773,7 +773,7 @@ program.action(async (inputs: string[], options) => {
                       'daemon_stop',
                   ],
               };
-              auditLogger = createAuditLogger('{{ project_slug }}', auditConfig);
+              auditLogger = createAuditLogger('{{ package_slug }}', auditConfig);
               currentAuditLogger = auditLogger;
               logger.debug('Audit logging enabled');
           }
@@ -788,7 +788,7 @@ program.action(async (inputs: string[], options) => {
                       retentionDays: parseInt(options.auditRetention as string, 10) || 90,
                       sensitiveOperations: [],
                   };
-                  auditLogger = createAuditLogger('{{ project_slug }}', auditConfig);
+                  auditLogger = createAuditLogger('{{ package_slug }}', auditConfig);
               }
               const integrity = auditLogger.verifyIntegrity();
               if (integrity.valid) {
@@ -810,7 +810,7 @@ program.action(async (inputs: string[], options) => {
                       retentionDays: parseInt(options.auditRetention as string, 10) || 90,
                       sensitiveOperations: [],
                   };
-                  auditLogger = createAuditLogger('{{ project_slug }}', auditConfig);
+                  auditLogger = createAuditLogger('{{ package_slug }}', auditConfig);
               }
               try {
                   await auditLogger.export(options.auditExport);
@@ -1090,7 +1090,7 @@ program.action(async (inputs: string[], options) => {
               console.warn = originalWarn;
           }
       } catch (error) {
-          const logger = createLogger({ quiet: false, verbose: false, color: 'auto', module: '{{ project_slug }}' });
+          const logger = createLogger({ quiet: false, verbose: false, color: 'auto', module: '{{ package_slug }}' });
           // Handle resource limit errors with specific guidance
           if (error instanceof ResourceLimitError) {
               logger.error(error.message);

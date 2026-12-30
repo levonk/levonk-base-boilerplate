@@ -1,4 +1,4 @@
-# Justfile for {{ project_name }}
+# Justfile for {{ package_name }}
 # Run `just --list` to see available commands
 #
 # Output is quiet by default (warnings + errors only).
@@ -10,11 +10,11 @@
 # re-exec via devbox run if not, or fail with doctor diagnostic.
 _devbox target *args:
     #!/usr/bin/env bash
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     if [ "${DEVBOX_SHELL_ENABLED:-0}" = "1" ]; then
-        exec just "{{target}}" {{args}}
+        exec just "{% raw %}{{target}}{% endraw %}" {% raw %}{{args}}{% endraw %}
     elif command -v devbox >/dev/null 2>&1; then
-        exec devbox run -- just "{{target}}" {{args}}
+        exec devbox run -- just "{% raw %}{{target}}{% endraw %}" {% raw %}{{args}}{% endraw %}
     else
         log_error "devbox not found in PATH."
         log_warn "Running doctor to diagnose environment issues..."
@@ -207,7 +207,7 @@ helm-unittest-format:
     @just _devbox helm-unittest-format_impl
 
 helm-unittest-specific test_file:
-    @just _devbox helm-unittest-specific_impl "{{test_file}}"
+    @just _devbox helm-unittest-specific_impl "{% raw %}{{test_file}}{% endraw %}"
 
 helm-unittest-deployment:
     @just _devbox helm-unittest-deployment_impl
@@ -260,7 +260,7 @@ debug-tests:
     @just _devbox debug-tests_impl
 
 debug-specific-test test_file:
-    @just _devbox debug-specific-test_impl "{{test_file}}"
+    @just _devbox debug-specific-test_impl "{% raw %}{{test_file}}{% endraw %}"
 
 test-performance:
     @just _devbox test-performance_impl
@@ -298,7 +298,7 @@ test-help:
 setup_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     log_start "Setting up development environment"
     devbox run setup
     log_end "Setup complete"
@@ -307,7 +307,7 @@ setup_impl:
 validate_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     log_start "Validating configurations"
     devbox run validate
     log_end "Validation complete"
@@ -316,7 +316,7 @@ validate_impl:
 test_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     log_start "Running tests"
     devbox run test
     log_end "Tests complete"
@@ -325,7 +325,7 @@ test_impl:
 clean_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     log_start "Cleaning up resources"
     devbox run clean
     log_end "Clean complete"
@@ -334,7 +334,7 @@ clean_impl:
 deploy-dev_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     log_start "Deploying to development"
     devbox run deploy-dev
     log_end "Development deployment complete"
@@ -343,7 +343,7 @@ deploy-dev_impl:
 deploy-staging_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     log_start "Deploying to staging"
     devbox run deploy-staging
     log_end "Staging deployment complete"
@@ -352,7 +352,7 @@ deploy-staging_impl:
 deploy-prod_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     log_start "Deploying to production"
     devbox run deploy-prod
     log_end "Production deployment complete"
@@ -361,21 +361,21 @@ deploy-prod_impl:
 status_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     devbox run status
 
 [private]
 logs_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     devbox run logs
 
 [private]
 port-forward_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     log_start "Setting up port forward"
     devbox run port-forward
 
@@ -383,149 +383,149 @@ port-forward_impl:
 helm-lint_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     log_start "Linting Helm chart"
-    helm lint deploy/charts/{{ project_slug }}/
+    helm lint deploy/charts/{{ package_slug }}/
     log_end "Helm lint complete"
 
 [private]
 helm-template_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     log_start "Templating Helm chart"
-    helm template {{ project_name }} deploy/charts/{{ project_slug }}/
+    helm template {{ package_name }} deploy/charts/{{ package_slug }}/
     log_end "Helm template complete"
 
 [private]
 helm-package_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     log_start "Packaging Helm chart"
-    helm package deploy/charts/{{ project_slug }}/
+    helm package deploy/charts/{{ package_slug }}/
     log_end "Helm package complete"
 
 [private]
 helm-install_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     log_start "Installing Helm chart"
-    helm install {{ project_name }} deploy/charts/{{ project_slug }}/
+    helm install {{ package_name }} deploy/charts/{{ package_slug }}/
     log_end "Helm install complete"
 
 [private]
 helm-upgrade_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     log_start "Upgrading Helm chart"
-    helm upgrade {{ project_name }} deploy/charts/{{ project_slug }}/
+    helm upgrade {{ package_name }} deploy/charts/{{ package_slug }}/
     log_end "Helm upgrade complete"
 
 [private]
 helm-uninstall_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     log_start "Uninstalling Helm chart"
-    helm uninstall {{ project_name }}
+    helm uninstall {{ package_name }}
     log_end "Helm uninstall complete"
 
 [private]
 kustomize-build_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     log_start "Building Kustomize overlays"
     echo "Development:"
-    kustomize build deploy/apps/{{ project_slug }}/overlays/dev
+    kustomize build deploy/apps/{{ package_slug }}/overlays/dev
     echo "Staging:"
-    kustomize build deploy/apps/{{ project_slug }}/overlays/staging
+    kustomize build deploy/apps/{{ package_slug }}/overlays/staging
     echo "Production:"
-    kustomize build deploy/apps/{{ project_slug }}/overlays/prod
+    kustomize build deploy/apps/{{ package_slug }}/overlays/prod
     log_end "Kustomize build complete"
 
 [private]
 kustomize-apply_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     log_start "Applying Kustomize overlays"
-    kubectl apply -k deploy/apps/{{ project_slug }}/overlays/dev
+    kubectl apply -k deploy/apps/{{ package_slug }}/overlays/dev
     log_end "Kustomize apply complete"
 
 [private]
 kustomize-diff_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     log_start "Diffing Kustomize overlays"
-    kubectl diff -k deploy/apps/{{ project_slug }}/overlays/dev
+    kubectl diff -k deploy/apps/{{ package_slug }}/overlays/dev
     log_end "Kustomize diff complete"
 
 [private]
 kubeval_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     log_start "Validating with kubeval"
-    kubeval --strict deploy/apps/{{ project_slug }}/base/kustomization.yaml
+    kubeval --strict deploy/apps/{{ package_slug }}/base/kustomization.yaml
     log_end "kubeval complete"
 
 [private]
 kubeconform_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     log_start "Validating with kubeconform"
-    kubeconform --strict deploy/apps/{{ project_slug }}/base/kustomization.yaml
+    kubeconform --strict deploy/apps/{{ package_slug }}/base/kustomization.yaml
     log_end "kubeconform complete"
 
 [private]
 kube-score_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     log_start "Scoring with kube-score"
-    kube-score score deploy/apps/{{ project_slug }}/base/kustomization.yaml
+    kube-score score deploy/apps/{{ package_slug }}/base/kustomization.yaml
     log_end "kube-score complete"
 
 [private]
 argocd-generate_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     log_start "Generating ArgoCD manifests"
-    kubectl apply -f deploy/argocd/{{ project_slug }}/
+    kubectl apply -f deploy/argocd/{{ package_slug }}/
     log_end "ArgoCD manifests generated"
 
 [private]
 argocd-sync_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     log_start "Syncing ArgoCD applications"
-    argocd app sync {{ project_name }}
-    argocd app sync {{ project_name }}-staging
-    argocd app sync {{ project_name }}-prod
+    argocd app sync {{ package_name }}
+    argocd app sync {{ package_name }}-staging
+    argocd app sync {{ package_name }}-prod
     log_end "ArgoCD sync complete"
 
 [private]
 argocd-status_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
-    argocd app get {{ project_name }}
-    argocd app get {{ project_name }}-staging
-    argocd app get {{ project_name }}-prod
+    {% raw %}{{_log}}{% endraw %}
+    argocd app get {{ package_name }}
+    argocd app get {{ package_name }}-staging
+    argocd app get {{ package_name }}-prod
 
 [private]
 argocd-port-forward_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     log_start "Port forwarding ArgoCD UI"
     kubectl port-forward -n argocd svc/argocd-server 8080:443
 
@@ -533,11 +533,11 @@ argocd-port-forward_impl:
 flux-generate_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     log_start "Generating Flux manifests"
-    flux create kustomization {{ project_name }} \
-        --source=GitRepository/{{ project_name }} \
-        --path="./deploy/apps/{{ project_slug }}/overlays/dev" \
+    flux create kustomization {{ package_name }} \
+        --source=GitRepository/{{ package_name }} \
+        --path="./deploy/apps/{{ package_slug }}/overlays/dev" \
         --prune=true \
         --interval=5m
     log_end "Flux manifests generated"
@@ -546,16 +546,16 @@ flux-generate_impl:
 flux-sync_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     log_start "Syncing Flux resources"
-    flux reconcile kustomization {{ project_name }}
+    flux reconcile kustomization {{ package_name }}
     log_end "Flux sync complete"
 
 [private]
 flux-status_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     flux get kustomizations
     flux get helmreleases
 
@@ -564,7 +564,7 @@ flux-status_impl:
 docker-build_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     log_start "Building Docker image"
     docker build -t {{ app_image }}:{{ app_version }} .
     docker tag {{ app_image }}:{{ app_version }} {{ app_image }}:latest
@@ -574,7 +574,7 @@ docker-build_impl:
 docker-push_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     log_start "Pushing Docker image"
     docker push {{ app_image }}:{{ app_version }}
     docker push {{ app_image }}:latest
@@ -585,7 +585,7 @@ docker-push_impl:
 pre-commit_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     log_start "Running pre-commit hooks"
     pre-commit run --all-files
     log_end "Pre-commit complete"
@@ -594,7 +594,7 @@ pre-commit_impl:
 pre-commit-install_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     log_start "Installing pre-commit hooks"
     pre-commit install
     log_end "Pre-commit hooks installed"
@@ -603,16 +603,16 @@ pre-commit-install_impl:
 deps-update_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     log_start "Updating dependencies"
-    helm dependency update deploy/charts/{{ project_slug }}/
+    helm dependency update deploy/charts/{{ package_slug }}/
     log_end "Dependencies updated"
 
 [private]
 security-scan_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     log_start "Running security scan"
     trivy image {{ app_image }}:{{ app_version }}
     log_end "Security scan complete"
@@ -621,7 +621,7 @@ security-scan_impl:
 sbom_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     log_start "Generating SBOM"
     syft {{ app_image }}:{{ app_version }} -o sbom.json
     log_end "SBOM generated"
@@ -630,7 +630,7 @@ sbom_impl:
 ci_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     just validate_impl
     just test_impl
     just security-scan_impl
@@ -640,7 +640,7 @@ ci_impl:
 deploy_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     just deploy-dev_impl
     just deploy-staging_impl
     just deploy-prod_impl
@@ -652,134 +652,134 @@ deploy_impl:
 helm-unittest_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     log_start "Running Helm unit tests"
-    helm unittest deploy/charts/{{ project_slug }}/ --strict
+    helm unittest deploy/charts/{{ package_slug }}/ --strict
     log_end "Helm unit tests complete"
 
 [private]
 helm-unittest-verbose_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     log_start "Running Helm unit tests with verbose output"
-    helm unittest deploy/charts/{{ project_slug }}/ --strict --verbose
+    helm unittest deploy/charts/{{ package_slug }}/ --strict --verbose
     log_end "Helm unit tests complete"
 
 [private]
 helm-unittest-watch_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     log_start "Running Helm unit tests with watch mode"
-    helm unittest deploy/charts/{{ project_slug }}/ --strict --watch
+    helm unittest deploy/charts/{{ package_slug }}/ --strict --watch
 
 [private]
 helm-unittest-update_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     log_start "Running Helm unit tests with update snapshots"
-    helm unittest deploy/charts/{{ project_slug }}/ --strict --update-snapshots
+    helm unittest deploy/charts/{{ package_slug }}/ --strict --update-snapshots
     log_end "Snapshots updated"
 
 [private]
 helm-unittest-coverage_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     log_start "Running Helm unit tests with coverage"
-    helm unittest deploy/charts/{{ project_slug }}/ --strict --coverage
+    helm unittest deploy/charts/{{ package_slug }}/ --strict --coverage
     log_end "Coverage report generated"
 
 [private]
 helm-unittest-format_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     log_start "Running Helm unit tests with format check"
-    helm unittest deploy/charts/{{ project_slug }}/ --strict --format
+    helm unittest deploy/charts/{{ package_slug }}/ --strict --format
     log_end "Format check complete"
 
 [private]
 helm-unittest-specific_impl test_file:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
-    log_start "Running specific Helm unit test: {{test_file}}"
-    helm unittest deploy/charts/{{ project_slug }}/ --strict --tests "{{test_file}}"
+    {% raw %}{{_log}}{% endraw %}
+    log_start "Running specific Helm unit test: {% raw %}{{test_file}}{% endraw %}"
+    helm unittest deploy/charts/{{ package_slug }}/ --strict --tests "{% raw %}{{test_file}}{% endraw %}"
     log_end "Specific test complete"
 
 [private]
 helm-unittest-deployment_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     log_start "Running deployment tests"
-    helm unittest deploy/charts/{{ project_slug }}/ --strict --tests deployment_test.yaml
+    helm unittest deploy/charts/{{ package_slug }}/ --strict --tests deployment_test.yaml
     log_end "Deployment tests complete"
 
 [private]
 helm-unittest-service_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     log_start "Running service tests"
-    helm unittest deploy/charts/{{ project_slug }}/ --strict --tests service_test.yaml
+    helm unittest deploy/charts/{{ package_slug }}/ --strict --tests service_test.yaml
     log_end "Service tests complete"
 
 [private]
 helm-unittest-ingress_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     log_start "Running ingress tests"
-    helm unittest deploy/charts/{{ project_slug }}/ --strict --tests ingress_test.yaml
+    helm unittest deploy/charts/{{ package_slug }}/ --strict --tests ingress_test.yaml
     log_end "Ingress tests complete"
 
 [private]
 helm-unittest-configmap_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     log_start "Running configmap tests"
-    helm unittest deploy/charts/{{ project_slug }}/ --strict --tests configmap_test.yaml
+    helm unittest deploy/charts/{{ package_slug }}/ --strict --tests configmap_test.yaml
     log_end "Configmap tests complete"
 
 [private]
 helm-unittest-secret_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     log_start "Running secret tests"
-    helm unittest deploy/charts/{{ project_slug }}/ --strict --tests secret_test.yaml
+    helm unittest deploy/charts/{{ package_slug }}/ --strict --tests secret_test.yaml
     log_end "Secret tests complete"
 
 [private]
 helm-unittest-hpa_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     log_start "Running HPA tests"
-    helm unittest deploy/charts/{{ project_slug }}/ --strict --tests hpa_test.yaml
+    helm unittest deploy/charts/{{ package_slug }}/ --strict --tests hpa_test.yaml
     log_end "HPA tests complete"
 
 [private]
 helm-unittest-serviceaccount_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     log_start "Running service account tests"
-    helm unittest deploy/charts/{{ project_slug }}/ --strict --tests serviceaccount_test.yaml
+    helm unittest deploy/charts/{{ package_slug }}/ --strict --tests serviceaccount_test.yaml
     log_end "Service account tests complete"
 
 [private]
 helm-unittest-helpers_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     log_start "Running helper tests"
-    helm unittest deploy/charts/{{ project_slug }}/ --strict --tests _helpers_test.yaml
+    helm unittest deploy/charts/{{ package_slug }}/ --strict --tests _helpers_test.yaml
     log_end "Helper tests complete"
 
 # --- test convenience implementation targets ---------------------------------
@@ -788,150 +788,150 @@ helm-unittest-helpers_impl:
 test-dev_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     log_start "Running development tests"
-    helm unittest deploy/charts/{{ project_slug }}/ --strict --watch --verbose
+    helm unittest deploy/charts/{{ package_slug }}/ --strict --watch --verbose
 
 [private]
 test-staging_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     log_start "Running staging tests"
-    helm unittest deploy/charts/{{ project_slug }}/ --strict --values deploy/apps/{{ project_slug }}/overlays/staging/kustomization.yaml
+    helm unittest deploy/charts/{{ package_slug }}/ --strict --values deploy/apps/{{ package_slug }}/overlays/staging/kustomization.yaml
     log_end "Staging tests complete"
 
 [private]
 test-prod_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     log_start "Running production tests"
-    helm unittest deploy/charts/{{ project_slug }}/ --strict --values deploy/apps/{{ project_slug }}/overlays/prod/kustomization.yaml
+    helm unittest deploy/charts/{{ package_slug }}/ --strict --values deploy/apps/{{ package_slug }}/overlays/prod/kustomization.yaml
     log_end "Production tests complete"
 
 [private]
 validate-tests_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     log_start "Validating Helm unit tests"
-    helm unittest deploy/charts/{{ project_slug }}/ --strict --dry-run
+    helm unittest deploy/charts/{{ package_slug }}/ --strict --dry-run
     log_end "Test validation complete"
 
 [private]
 validate-test-structure_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     log_start "Validating test structure"
-    find deploy/charts/{{ project_slug }}/tests -name "*.yaml" -exec echo "Found test file: {}" \;
+    find deploy/charts/{{ package_slug }}/tests -name "*.yaml" -exec echo "Found test file: {}" \;
     log_end "Test structure validation complete"
 
 [private]
 test-coverage_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     log_start "Generating test coverage report"
-    helm unittest deploy/charts/{{ project_slug }}/ --strict --coverage --output-file coverage.json
+    helm unittest deploy/charts/{{ package_slug }}/ --strict --coverage --output-file coverage.json
     log_end "Coverage report generated"
 
 [private]
 test-coverage-html_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     log_start "Generating HTML test coverage report"
-    helm unittest deploy/charts/{{ project_slug }}/ --strict --coverage --output-file coverage.html
+    helm unittest deploy/charts/{{ package_slug }}/ --strict --coverage --output-file coverage.html
     log_end "HTML coverage report generated"
 
 [private]
 debug-tests_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     log_start "Debugging Helm unit tests"
-    helm unittest deploy/charts/{{ project_slug }}/ --strict --verbose --debug
+    helm unittest deploy/charts/{{ package_slug }}/ --strict --verbose --debug
     log_end "Debug session complete"
 
 [private]
 debug-specific-test_impl test_file:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
-    log_start "Debugging specific test: {{test_file}}"
-    helm unittest deploy/charts/{{ project_slug }}/ --strict --tests "{{test_file}}" --verbose --debug
+    {% raw %}{{_log}}{% endraw %}
+    log_start "Debugging specific test: {% raw %}{{test_file}}{% endraw %}"
+    helm unittest deploy/charts/{{ package_slug }}/ --strict --tests "{% raw %}{{test_file}}{% endraw %}" --verbose --debug
     log_end "Debug session complete"
 
 [private]
 test-performance_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     log_start "Running performance tests"
-    time helm unittest deploy/charts/{{ project_slug }}/ --strict
+    time helm unittest deploy/charts/{{ package_slug }}/ --strict
     log_end "Performance tests complete"
 
 [private]
 test-performance-verbose_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     log_start "Running performance tests with verbose output"
-    time helm unittest deploy/charts/{{ project_slug }}/ --strict --verbose
+    time helm unittest deploy/charts/{{ package_slug }}/ --strict --verbose
     log_end "Performance tests complete"
 
 [private]
 test-integration_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     log_start "Running integration tests"
-    helm unittest deploy/charts/{{ project_slug }}/ --strict --integration
+    helm unittest deploy/charts/{{ package_slug }}/ --strict --integration
     log_end "Integration tests complete"
 
 [private]
 test-integration-verbose_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     log_start "Running integration tests with verbose output"
-    helm unittest deploy/charts/{{ project_slug }}/ --strict --integration --verbose
+    helm unittest deploy/charts/{{ package_slug }}/ --strict --integration --verbose
     log_end "Integration tests complete"
 
 [private]
 test-report_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     log_start "Generating test report"
-    helm unittest deploy/charts/{{ project_slug }}/ --strict --output-file test-report.json
+    helm unittest deploy/charts/{{ package_slug }}/ --strict --output-file test-report.json
     log_end "Test report generated"
 
 [private]
 test-report-html_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     log_start "Generating HTML test report"
-    helm unittest deploy/charts/{{ project_slug }}/ --strict --output-file test-report.html
+    helm unittest deploy/charts/{{ package_slug }}/ --strict --output-file test-report.html
     log_end "HTML test report generated"
 
 [private]
 test-report-junit_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     log_start "Generating JUnit test report"
-    helm unittest deploy/charts/{{ project_slug }}/ --strict --output-file test-report.xml
+    helm unittest deploy/charts/{{ package_slug }}/ --strict --output-file test-report.xml
     log_end "JUnit test report generated"
 
 [private]
 test-cleanup_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     log_start "Cleaning up test artifacts"
     rm -f test-report.* coverage.* unittest-report.*
     log_end "Test cleanup complete"
@@ -940,7 +940,7 @@ test-cleanup_impl:
 test-setup_impl:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
+    {% raw %}{{_log}}{% endraw %}
     log_start "Setting up test environment"
     helm plugin install https://github.com/helm-unittest/helm-unittest
     log_end "Test environment setup complete"
@@ -950,7 +950,7 @@ test-setup_impl:
 [private]
 help_impl:
     #!/usr/bin/env bash
-    echo "{{ project_name }} - GitOps with Helm + Kustomize"
+    echo "{{ package_name }} - GitOps with Helm + Kustomize"
     echo ""
     echo "Development Commands:"
     echo "  setup           - Set up development environment"

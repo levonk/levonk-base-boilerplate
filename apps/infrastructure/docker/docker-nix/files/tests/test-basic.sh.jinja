@@ -1,13 +1,13 @@
 #!/bin/bash
-# {{ _service_name | title }} Basic Test Suite
+# {{ package_name | title }} Basic Test Suite
 # Runs comprehensive tests for the service
 
 set -euo pipefail
 
 # Configuration
-SERVICE_NAME="{{ _service_name }}"
-SERVICE_PORT="{{ _service_port }}"
-HEALTH_ENDPOINT="{{ _service_health_endpoint }}"
+SERVICE_NAME="{{ package_name }}"
+SERVICE_PORT="{{ service_port }}"
+HEALTH_ENDPOINT="{{ service_health_endpoint }}"
 
 # Colors for output
 RED='\033[0;31m'

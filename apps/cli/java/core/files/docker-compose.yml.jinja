@@ -3,8 +3,8 @@ version: '3.8'
 services:
   cli:
     build: .
-    image: {{ project_slug }}:latest
-    entrypoint: ["java", "-jar", "/app/{{ project_slug }}.jar"]
+    image: {{ package_slug }}:latest
+    entrypoint: ["java", "-jar", "/app/{{ package_slug }}.jar"]
     user: "1000:1000"
     security_opt:
       - no-new-privileges:true

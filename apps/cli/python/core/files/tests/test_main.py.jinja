@@ -1,6 +1,6 @@
 import pytest
 from typer.testing import CliRunner
-from {{ project_slug }}.__main__ import app
+from {{ package_slug }}.__main__ import app
 
 runner = CliRunner()
 
@@ -48,7 +48,7 @@ def test_version():
     # Version may be in stdout or stderr
     output = result.stdout + result.stderr
     assert "0.1.0" in output
-    assert "{{ project_slug }}" in output
+    assert "{{ package_slug }}" in output
 
 def test_version_short():
     """Test -V flag displays version."""
@@ -57,7 +57,7 @@ def test_version_short():
     # Version may be in stdout or stderr
     output = result.stdout + result.stderr
     assert "0.1.0" in output
-    assert "{{ project_slug }}" in output
+    assert "{{ package_slug }}" in output
 
 def test_usage():
     """Test --usage flag displays usage information."""
@@ -116,12 +116,12 @@ def test_exit_code_sigint():
     """Test SIGINT returns exit code 130."""
     # This test would require sending SIGINT to the process
     # For now, we just verify the constant is defined
-    from {{ project_slug }}.__main__ import EXIT_SIGINT
+    from {{ package_slug }}.__main__ import EXIT_SIGINT
     assert EXIT_SIGINT == 130
 
 def test_exit_code_constants():
     """Test all exit code constants are defined."""
-    from {{ project_slug }}.__main__ import (
+    from {{ package_slug }}.__main__ import (
         EXIT_SUCCESS,
         EXIT_ERROR,
         EXIT_USAGE,
@@ -150,14 +150,14 @@ def test_exit_code_network_error():
     """Test exit code 3 (NETWORK_ERROR) for network failures."""
     # This would require mocking network operations
     # For now, just verify the constant exists
-    from {{ project_slug }}.__main__ import EXIT_NETWORK_ERROR
+    from {{ package_slug }}.__main__ import EXIT_NETWORK_ERROR
     assert EXIT_NETWORK_ERROR == 3
 
 def test_exit_code_validation_error():
     """Test exit code 4 (VALIDATION_ERROR) for validation failures."""
     # This would require triggering validation errors
     # For now, just verify the constant exists
-    from {{ project_slug }}.__main__ import EXIT_VALIDATION_ERROR
+    from {{ package_slug }}.__main__ import EXIT_VALIDATION_ERROR
     assert EXIT_VALIDATION_ERROR == 4
 
 def test_no_args_tty():

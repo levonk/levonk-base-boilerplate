@@ -7,7 +7,7 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"{{ project_slug }}/internal/session"
+	"{{ package_slug }}/internal/session"
 )
 
 var (
@@ -37,9 +37,9 @@ Hook Installation:
   start and end, providing ambient context without explicit commands.
 
 Examples:
-  {{ project_slug }} session --session-context
-  {{ project_slug }} session --install-agent-hooks --agent-type claude
-  {{ project_slug }} session --install-agent-hooks --agent-type codex --force
+  {{ package_slug }} session --session-context
+  {{ package_slug }} session --install-agent-hooks --agent-type claude
+  {{ package_slug }} session --install-agent-hooks --agent-type codex --force
 
 Supported Agents:
   - claude: Claude Code (uses ~/.claude/settings.json or .claude/settings.json)

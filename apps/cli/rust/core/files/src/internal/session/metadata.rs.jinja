@@ -98,7 +98,7 @@ pub fn capture_session_metadata() -> anyhow::Result<SessionMetadata> {
 
 /// Get tool version
 fn get_tool_version() -> anyhow::Result<String> {
-    let output = std::process::Command::new("{{ project_name }}")
+    let output = std::process::Command::new("{{ package_name }}")
         .args(["--version"])
         .output()
         .map_err(|e| anyhow::anyhow!("Failed to get version: {}", e))?;

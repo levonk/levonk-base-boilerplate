@@ -7,8 +7,8 @@ use futures_util::stream::StreamExt;
 use crate::structured_log::init_structured_logging;
 
 // Module name for environment variable prefix
-const MODULE_NAME: &str = "{{ project_slug }}";
-const ENV_PREFIX: &str = "{{ project_slug | upper }}";
+const MODULE_NAME: &str = "{{ package_slug }}";
+const ENV_PREFIX: &str = "{{ package_slug | upper }}";
 
 // Standard exit codes
 pub const EXIT_SUCCESS: i32 = 0;

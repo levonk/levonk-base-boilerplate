@@ -1,6 +1,11 @@
-package_name:
+_min_copier_version: "9.17.1"
 _subdirectory: files
 _templates_suffix: .jinja
+
+_envops:
+  undefined: jinja2.StrictUndefined
+
+package_name:
   type: str
   help: What is the project name?
   default: "my-cli-tool"
@@ -8,7 +13,7 @@ _templates_suffix: .jinja
 package_slug:
   type: str
   help: What is the project slug? (e.g. my-tool)
-  default: "{{ project_name | lower | replace(' ', '-') }}"
+  default: "{{ package_name | lower | replace(' ', '-') }}"
 
 version:
   type: str
@@ -118,3 +123,33 @@ config_file:
   type: str
   help: Configuration file path
   default: "./config.json"
+
+include_autoMapper:
+  type: bool
+  help: "Include AutoMapper?"
+  default: false
+
+include_dapper:
+  type: bool
+  help: "Include Dapper?"
+  default: false
+
+include_entityFramework:
+  type: bool
+  help: "Include Entity Framework Core?"
+  default: false
+
+include_fluentValidation:
+  type: bool
+  help: "Include FluentValidation?"
+  default: false
+
+include_mediatr:
+  type: bool
+  help: "Include MediatR?"
+  default: false
+
+include_npgsql:
+  type: bool
+  help: "Include Npgsql?"
+  default: false

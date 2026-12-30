@@ -1,14 +1,14 @@
 {
-  "name": "{{ _service_name_slug }}",
+  "name": "{{ package_slug }}",
   "version": "1.0.0",
-  "description": "{{ _service_description }} - NX orchestrated Docker service",
+  "description": "{{ service_description }} - NX orchestrated Docker service",
   "private": true,
   "scripts": {
-    "build": "nx run {{ _service_name_slug }}:docker:build",
-    "build:push": "nx run {{ _service_name_slug }}:docker:push",
-    "up": "nx run {{ _service_name_slug }}:docker:up",
-    "down": "nx run {{ _service_name_slug }}:docker:down",
-    "lint": "hadolint Dockerfile.{{ _service_name_slug }}",
+    "build": "nx run {{ package_slug }}:docker:build",
+    "build:push": "nx run {{ package_slug }}:docker:push",
+    "up": "nx run {{ package_slug }}:docker:up",
+    "down": "nx run {{ package_slug }}:docker:down",
+    "lint": "hadolint Dockerfile.{{ package_slug }}",
     "test": "echo 'Tests configured in project.json'",
     "affected:build": "nx affected -t docker:build",
     "graph": "nx graph"

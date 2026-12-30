@@ -16,7 +16,7 @@ describe('completions', () => {
 
     beforeEach(() => {
         program = new Command();
-        program.name('{{ project_slug }}');
+        program.name('{{ package_slug }}');
         program.description('{{ description }}');
         program.version('1.0.0');
         program.option('--quiet', 'Suppress all output except errors');
@@ -34,14 +34,14 @@ describe('completions', () => {
 
             expect(script).toContain('# Bash completion');
             expect(script).toContain('complete -F');
-            expect(script).toContain('{{ project_slug }}');
+            expect(script).toContain('{{ package_slug }}');
         });
 
         it('should generate zsh completion script', () => {
             const options: CompletionOptions = { shell: 'zsh' };
             const script = generateCompletionScript(program, options);
 
-            expect(script).toContain('#compdef {{ project_slug }}');
+            expect(script).toContain('#compdef {{ package_slug }}');
             expect(script).toContain('_arguments');
             expect(script).toContain('--help');
         });
@@ -51,7 +51,7 @@ describe('completions', () => {
             const script = generateCompletionScript(program, options);
 
             expect(script).toContain('# Fish completion');
-            expect(script).toContain('complete -c {{ project_slug }}');
+            expect(script).toContain('complete -c {{ package_slug }}');
             expect(script).toContain('-l help');
         });
 
@@ -137,32 +137,32 @@ describe('completions', () => {
 
     describe('getCompletionInstallInstructions', () => {
         it('should return bash installation instructions', () => {
-            const instructions = getCompletionInstallInstructions('bash', '{{ project_slug }}');
+            const instructions = getCompletionInstallInstructions('bash', '{{ package_slug }}');
 
             expect(instructions).toContain('Bash completion installation');
             expect(instructions).toContain('~/.bashrc');
-            expect(instructions).toContain('{{ project_slug }}.bash');
+            expect(instructions).toContain('{{ package_slug }}.bash');
         });
 
         it('should return zsh installation instructions', () => {
-            const instructions = getCompletionInstallInstructions('zsh', '{{ project_slug }}');
+            const instructions = getCompletionInstallInstructions('zsh', '{{ package_slug }}');
 
             expect(instructions).toContain('Zsh completion installation');
             expect(instructions).toContain('~/.zshrc');
-            expect(instructions).toContain('{{ project_slug }}.zsh');
+            expect(instructions).toContain('{{ package_slug }}.zsh');
         });
 
         it('should return fish installation instructions', () => {
-            const instructions = getCompletionInstallInstructions('fish', '{{ project_slug }}');
+            const instructions = getCompletionInstallInstructions('fish', '{{ package_slug }}');
 
             expect(instructions).toContain('Fish completion installation');
             expect(instructions).toContain('~/.config/fish/completions');
-            expect(instructions).toContain('{{ project_slug }}.fish');
+            expect(instructions).toContain('{{ package_slug }}.fish');
         });
 
         it('should throw error for unsupported shell type', () => {
             expect(() =>
-                getCompletionInstallInstructions('unknown' as ShellType, '{{ project_slug }}')
+                getCompletionInstallInstructions('unknown' as ShellType, '{{ package_slug }}')
             ).toThrow('Unsupported shell type: unknown');
         });
     });

@@ -1,7 +1,7 @@
     "build": {
       "executor": "nx:run-commands",
       "options": {
-        "command": "go build -o dist/{{ project_name | default(package_name) | default('go-package') }}",
+        "command": "go build -o dist/{{ package_name | default(package_name) | default('go-package') }}",
         "cwd": "{projectRoot}"
       },
       "cache": true

@@ -4,12 +4,12 @@
     "commit": "293d6abedf0478e681a4dfcfcb35b30fc796a32f"
   },
 {% endif %}
-  "name": "{{ project_name | default('powershell-cli-app') }}",
+  "name": "{{ package_name | default('powershell-cli-app') }}",
   "version": "0.1.0",
   "description": "{{ project_description | default('A PowerShell CLI application') }}",
   "shell": {
     "init": [
-      "echo '💙 Setting up {{ project_name | default('powershell-cli-app') }} development environment...'"
+      "echo '💙 Setting up {{ package_name | default('powershell-cli-app') }} development environment...'"
     ],
     "scripts": {
       "build": "Invoke-Build",
@@ -19,8 +19,8 @@
       "lint": "Invoke-ScriptAnalyzer -Path .",
       "format": "Invoke-Formatter -Path .",
       "format-check": "Invoke-Formatter -Path . -Check",
-      "run": "pwsh -File .\\bin\\{{ project_slug | default(project_name | lower | replace(' ', '-')) }}.ps1",
-      "dev": "pwsh -NoExit -Command \"& .\\bin\\{{ project_slug | default(project_name | lower | replace(' ', '-')) }}.ps1\"",
+      "run": "pwsh -File .\\bin\\{{ package_slug | default(package_name | lower | replace(' ', '-')) }}.ps1",
+      "dev": "pwsh -NoExit -Command \"& .\\bin\\{{ package_slug | default(package_name | lower | replace(' ', '-')) }}.ps1\"",
       "clean": "Remove-Item -Recurse -Force .\\bin -ErrorAction SilentlyContinue",
       "package": "Invoke-Build -Target Package",
       "publish": "Invoke-Build -Target Publish",

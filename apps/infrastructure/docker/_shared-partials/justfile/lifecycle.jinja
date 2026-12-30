@@ -1,81 +1,81 @@
-up: ## Start {{ _service_name | title }} services
+up: ## Start {{ package_name | title }} services
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
-    log_start "Starting {{ _service_name | title }} services"
-    pnpm exec varlock run -- docker compose -f {{ COMPOSE_FILE }} up -d
+    {% raw %}{{_log}}{% endraw %}
+    log_start "Starting {{ package_name | title }} services"
+    pnpm exec varlock run -- docker compose -f {% raw %}{{ COMPOSE_FILE }}{% endraw %} up -d
     log_end "Services started"
     log_info "Run 'just health-check' to verify service health"
 
 run: up ## Alias for up (ADR compliance)
 
-deploy: ## Deploy {{ _service_name | title }} services (alias for up)
+deploy: ## Deploy {{ package_name | title }} services (alias for up)
     @just up
 
-debug: ## Start {{ _service_name | title }} debug container (opt-in)
+debug: ## Start {{ package_name | title }} debug container (opt-in)
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
-    log_start "Starting {{ _service_name | title }} debug container"
-    pnpm exec varlock run -- docker compose -f {{ COMPOSE_FILE }} --profile debug up -d
+    {% raw %}{{_log}}{% endraw %}
+    log_start "Starting {{ package_name | title }} debug container"
+    pnpm exec varlock run -- docker compose -f {% raw %}{{ COMPOSE_FILE }}{% endraw %} --profile debug up -d
     log_end "Debug container started"
 
-down: ## Stop {{ _service_name | title }} services
+down: ## Stop {{ package_name | title }} services
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
-    log_start "Stopping {{ _service_name | title }} services"
-    pnpm exec varlock run -- docker compose -f {{ COMPOSE_FILE }} down
+    {% raw %}{{_log}}{% endraw %}
+    log_start "Stopping {{ package_name | title }} services"
+    pnpm exec varlock run -- docker compose -f {% raw %}{{ COMPOSE_FILE }}{% endraw %} down
     log_end "Services stopped"
 
-restart: ## Restart {{ _service_name | title }} services
+restart: ## Restart {{ package_name | title }} services
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
-    log_start "Restarting {{ _service_name | title }} services"
-    pnpm exec varlock run -- docker compose -f {{ COMPOSE_FILE }} restart
+    {% raw %}{{_log}}{% endraw %}
+    log_start "Restarting {{ package_name | title }} services"
+    pnpm exec varlock run -- docker compose -f {% raw %}{{ COMPOSE_FILE }}{% endraw %} restart
     log_end "Services restarted"
 
 logs: ## View logs from all services (last 100 lines)
-    @pnpm exec varlock run -- docker compose -f {{ COMPOSE_FILE }} logs --tail=100
+    @pnpm exec varlock run -- docker compose -f {% raw %}{{ COMPOSE_FILE }}{% endraw %} logs --tail=100
 
 logs-follow: ## Follow logs from all services
-    @pnpm exec varlock run -- docker compose -f {{ COMPOSE_FILE }} logs -f
+    @pnpm exec varlock run -- docker compose -f {% raw %}{{ COMPOSE_FILE }}{% endraw %} logs -f
 
 shell: ## Access an interactive shell inside the service container
-    @pnpm exec varlock run -- docker compose -f {{ COMPOSE_FILE }} exec -it {{ SERVICE_NAME }} /bin/sh
+    @pnpm exec varlock run -- docker compose -f {% raw %}{{ COMPOSE_FILE }}{% endraw %} exec -it {% raw %}{{ SERVICE_NAME }}{% endraw %} /bin/sh
 
 health-check: ## Check health status of services
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
-    log_start "Checking {{ _service_name | title }} service health"
-    pnpm exec varlock run -- docker compose -f {{ COMPOSE_FILE }} ps
+    {% raw %}{{_log}}{% endraw %}
+    log_start "Checking {{ package_name | title }} service health"
+    pnpm exec varlock run -- docker compose -f {% raw %}{{ COMPOSE_FILE }}{% endraw %} ps
     log_info "Running health checks..."
-    pnpm exec varlock run -- docker compose -f {{ COMPOSE_FILE }} exec -T {{ SERVICE_NAME }} curl -f http://localhost:{{ SERVICE_PORT }}{{ SERVICE_HEALTH_ENDPOINT }} >/dev/null 2>&1 \
-        && log_end "{{ _service_name | title }} healthy" \
-        || { log_error "{{ _service_name | title }} unhealthy"; exit 1; }
+    pnpm exec varlock run -- docker compose -f {% raw %}{{ COMPOSE_FILE }}{% endraw %} exec -T {% raw %}{{ SERVICE_NAME }}{% endraw %} curl -f http://localhost:{% raw %}{{ SERVICE_PORT }}{% endraw %}{% raw %}{{ SERVICE_HEALTH_ENDPOINT }}{% endraw %} >/dev/null 2>&1 \
+        && log_end "{{ package_name | title }} healthy" \
+        || { log_error "{{ package_name | title }} unhealthy"; exit 1; }
 
 test: ## Smoke test that services are running and responsive
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
-    log_start "Running {{ _service_name | title }} smoke tests"
-    pnpm exec varlock run -- docker compose -f {{ COMPOSE_FILE }} ps | grep -q "{{ SERVICE_NAME }}" || { log_error "services not running"; exit 1; }
+    {% raw %}{{_log}}{% endraw %}
+    log_start "Running {{ package_name | title }} smoke tests"
+    pnpm exec varlock run -- docker compose -f {% raw %}{{ COMPOSE_FILE }}{% endraw %} ps | grep -q "{% raw %}{{ SERVICE_NAME }}{% endraw %}" || { log_error "services not running"; exit 1; }
     just health-check
     log_end "Smoke tests complete"
 
 status: ## Show docker compose service status
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
-    log_info "{{ _service_name | title }} Service Status"
-    pnpm exec varlock run -- docker compose -f {{ COMPOSE_FILE }} ps
+    {% raw %}{{_log}}{% endraw %}
+    log_info "{{ package_name | title }} Service Status"
+    pnpm exec varlock run -- docker compose -f {% raw %}{{ COMPOSE_FILE }}{% endraw %} ps
 
 backup: ## Create secure backup of service data and configuration
     #!/usr/bin/env bash
     set -euo pipefail
-    {{_log}}
-    log_start "Creating backup of {{ _service_name | title }} service"
+    {% raw %}{{_log}}{% endraw %}
+    log_start "Creating backup of {{ package_name | title }} service"
     ./scripts/backup.sh
     log_end "Backup completed"

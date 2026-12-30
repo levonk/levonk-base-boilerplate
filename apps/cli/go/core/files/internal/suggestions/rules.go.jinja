@@ -21,7 +21,7 @@ func (r *DefaultRule) Generate(ctx *Context) []Suggestion {
 	// Rule: Empty list - suggest creating items
 	if ctx.OutputState == "empty" {
 		suggestions = append(suggestions, Suggestion{
-			Command:     "{{ project_slug }} create",
+			Command:     "{{ package_slug }} create",
 			Description: "Create a new item",
 			Relevance:   90,
 		})
@@ -30,7 +30,7 @@ func (r *DefaultRule) Generate(ctx *Context) []Suggestion {
 	// Rule: Open items - suggest closing
 	if ctx.OutputState == "open" {
 		suggestions = append(suggestions, Suggestion{
-			Command:     "{{ project_slug }} close --all",
+			Command:     "{{ package_slug }} close --all",
 			Description: "Close all open items",
 			Relevance:   85,
 		})
@@ -39,7 +39,7 @@ func (r *DefaultRule) Generate(ctx *Context) []Suggestion {
 	// Rule: List view - suggest viewing details
 	if ctx.Command == "list" {
 		suggestions = append(suggestions, Suggestion{
-			Command:     "{{ project_slug }} view <id>",
+			Command:     "{{ package_slug }} view <id>",
 			Description: "View details of an item",
 			Relevance:   80,
 		})
@@ -48,7 +48,7 @@ func (r *DefaultRule) Generate(ctx *Context) []Suggestion {
 	// Rule: Git repository - suggest git operations
 	if ctx.IsGitRepo {
 		suggestions = append(suggestions, Suggestion{
-			Command:     "{{ project_slug }} git status",
+			Command:     "{{ package_slug }} git status",
 			Description: "Check git repository status",
 			Relevance:   70,
 		})
@@ -59,19 +59,19 @@ func (r *DefaultRule) Generate(ctx *Context) []Suggestion {
 		switch ctx.ProjectType {
 		case "go":
 			suggestions = append(suggestions, Suggestion{
-				Command:     "{{ project_slug }} go test",
+				Command:     "{{ package_slug }} go test",
 				Description: "Run Go tests",
 				Relevance:   75,
 			})
 		case "nodejs":
 			suggestions = append(suggestions, Suggestion{
-				Command:     "{{ project_slug }} npm test",
+				Command:     "{{ package_slug }} npm test",
 				Description: "Run npm tests",
 				Relevance:   75,
 			})
 		case "python":
 			suggestions = append(suggestions, Suggestion{
-				Command:     "{{ project_slug }} pytest",
+				Command:     "{{ package_slug }} pytest",
 				Description: "Run Python tests",
 				Relevance:   75,
 			})
@@ -80,7 +80,7 @@ func (r *DefaultRule) Generate(ctx *Context) []Suggestion {
 
 	// Rule: Always suggest help
 	suggestions = append(suggestions, Suggestion{
-		Command:     "{{ project_slug }} --help",
+		Command:     "{{ package_slug }} --help",
 		Description: "Show detailed help information",
 		Relevance:   50,
 	})
@@ -116,7 +116,7 @@ func (r *ContextualRule) Generate(ctx *Context) []Suggestion {
 	// Rule: If viewing, suggest editing
 	if ctx.Command == "view" {
 		suggestions = append(suggestions, Suggestion{
-			Command:     fmt.Sprintf("{{ project_slug }} edit <id>%s", flagArgs),
+			Command:     fmt.Sprintf("{{ package_slug }} edit <id>%s", flagArgs),
 			Description: "Edit the viewed item",
 			Relevance:   85,
 		})
@@ -125,7 +125,7 @@ func (r *ContextualRule) Generate(ctx *Context) []Suggestion {
 	// Rule: If editing, suggest saving
 	if ctx.Command == "edit" {
 		suggestions = append(suggestions, Suggestion{
-			Command:     fmt.Sprintf("{{ project_slug }} save%s", flagArgs),
+			Command:     fmt.Sprintf("{{ package_slug }} save%s", flagArgs),
 			Description: "Save changes",
 			Relevance:   90,
 		})
@@ -134,7 +134,7 @@ func (r *ContextualRule) Generate(ctx *Context) []Suggestion {
 	// Rule: If in project, suggest build
 	if ctx.IsProjectDir && ctx.ProjectType != "" {
 		suggestions = append(suggestions, Suggestion{
-			Command:     fmt.Sprintf("{{ project_slug }} build --type=%s", ctx.ProjectType),
+			Command:     fmt.Sprintf("{{ package_slug }} build --type=%s", ctx.ProjectType),
 			Description: fmt.Sprintf("Build %s project", ctx.ProjectType),
 			Relevance:   70,
 		})

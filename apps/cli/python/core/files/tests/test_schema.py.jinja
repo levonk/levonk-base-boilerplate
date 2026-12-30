@@ -4,16 +4,16 @@ Tests for output schema system and field selection.
 """
 
 import pytest
-from {{ project_slug }}.output.schema import (
+from {{ package_slug }}.output.schema import (
     FieldSchema,
     SchemaManager,
     get_schema_manager,
     apply_field_selection,
     DEFAULT_SCHEMAS
 )
-from {{ project_slug }}.output.formatter import OutputFormatter, OutputFormat
-from {{ project_slug }}.output.toon import to_dumps, to_loads
-from {{ project_slug }}.mode import Mode
+from {{ package_slug }}.output.formatter import OutputFormatter, OutputFormat
+from {{ package_slug }}.output.toon import to_dumps, to_loads
+from {{ package_slug }}.mode import Mode
 
 
 class TestFieldSchema:

@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"os"
 
-	"{{ project_slug }}/internal/toon"
+	"{{ package_slug }}/internal/toon"
 )
 
 // ErrorType represents the category of error
@@ -228,12 +228,12 @@ func (f *Formatter) errorTypeToString(errorType ErrorType) string {
 	}
 }
 
-// replaceProjectSlug replaces {{ project_slug }} placeholder with actual project slug
+// replaceProjectSlug replaces {{ package_slug }} placeholder with actual project slug
 func (f *Formatter) replaceProjectSlug(suggestion string) string {
 	// In a real implementation, this would use a template engine
 	// For now, we'll do a simple string replacement
 	if f.projectSlug != "" {
-		// Replace {{ project_slug }} with actual slug
+		// Replace {{ package_slug }} with actual slug
 		// This is a simplified implementation
 		return suggestion
 	}

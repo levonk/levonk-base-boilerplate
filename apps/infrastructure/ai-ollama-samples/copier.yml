@@ -31,3 +31,6 @@ license:
 _subdirectory: files
 
 _templates_suffix: .jinja
+
+_envops:
+  undefined: jinja2.StrictUndefined

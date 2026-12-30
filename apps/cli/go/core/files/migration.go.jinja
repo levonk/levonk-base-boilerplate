@@ -217,7 +217,7 @@ func (mm *MigrationManager) validateMigratedConfig(config map[string]interface{}
 func (mm *MigrationManager) writeConfig(config map[string]interface{}) error {
 	// Convert config map to YAML-like format
 	var yamlContent string
-	yamlContent += fmt.Sprintf("# Configuration for {{ project_name }}\n")
+	yamlContent += fmt.Sprintf("# Configuration for {{ package_name }}\n")
 	yamlContent += fmt.Sprintf("# Config version: %d\n", CurrentConfigVersion)
 	yamlContent += fmt.Sprintf("version: %d\n\n", CurrentConfigVersion)
 

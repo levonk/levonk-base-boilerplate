@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# direnv configuration for {{ project_name }}
+# direnv configuration for {{ package_name }}
 
 # Include shared environment setup
 {% include "partials.bak/dot_envrc.jinja" %}
@@ -8,6 +8,6 @@
 # secrets belong in .env.local, encrypted with varlock - never in plaintext .env files.
 {% include "partials.bak/dot_envrc_varlock_loader.jinja" %}
 
-echo "🚀 {{ project_name }} environment loaded"
+echo "🚀 {{ package_name }} environment loaded"
 echo "   Port: ${PORT:-{{ service_port }}}"
 echo "   Node Env: ${NODE_ENV:-production}"

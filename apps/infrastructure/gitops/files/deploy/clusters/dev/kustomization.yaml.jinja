@@ -2,11 +2,11 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 
 metadata:
-  name: {{ project_name }}-dev-cluster
+  name: {{ package_name }}-dev-cluster
   annotations:
     config.kubernetes.io/local-config: "true"
 
-namespace: {{ project_name }}-dev
+namespace: {{ package_name }}-dev
 
 resources:
   # Add cluster-specific resources
@@ -45,7 +45,7 @@ generatorOptions:
 
 # ConfigMaps for cluster configuration
 configMapGenerator:
-  - name: {{ project_name }}-dev-cluster-config
+  - name: {{ package_name }}-dev-cluster-config
     literals:
       - CLUSTER_NAME=dev
       - CLUSTER_TYPE=development
@@ -55,12 +55,12 @@ configMapGenerator:
 
 # Secrets for cluster configuration
 secretGenerator:
-  - name: {{ project_name }}-dev-cluster-secrets
+  - name: {{ package_name }}-dev-cluster-secrets
     literals:
       - CLUSTER_SECRET_KEY=dev-cluster-secret-change-me
 
 # Namespace configuration
-namespace: {{ project_name }}-dev
+namespace: {{ package_name }}-dev
 
 # Resources for development cluster
 resources:
@@ -84,8 +84,8 @@ replacements:
 helmCharts:
   # Add cluster-specific Helm charts here
   # - name: cluster-config
-  #   releaseName: {{ project_name }}-dev-cluster
-  #   namespace: {{ project_name }}-dev
+  #   releaseName: {{ package_name }}-dev-cluster
+  #   namespace: {{ package_name }}-dev
   #   values:
   #     clusterName: dev
   #     clusterType: development

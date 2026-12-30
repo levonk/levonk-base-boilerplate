@@ -1,4 +1,4 @@
-# {{ project_name }}
+# {{ package_name }}
 
 {{ description }}
 
@@ -11,7 +11,7 @@ go install
 ## Usage
 
 ```bash
-{{ project_slug }} [inputs...]
+{{ package_slug }} [inputs...]
 ```
 
 ## AI Agent Integration
@@ -57,7 +57,7 @@ Agent skills enable discovery via [agentskills.io](https://agentskills.io). This
 To generate the skill documentation:
 
 ```bash
-{{ project_slug }} skill --generate
+{{ package_slug }} skill --generate
 ```
 
 This creates a `SKILL.md` file in the current directory with comprehensive documentation for AI agents.
@@ -67,7 +67,7 @@ This creates a `SKILL.md` file in the current directory with comprehensive docum
 To check if the skill file is up to date:
 
 ```bash
-{{ project_slug }} skill --check
+{{ package_slug }} skill --check
 ```
 
 This command is used in CI/CD pipelines to ensure the skill file stays synchronized with the CLI.
@@ -79,7 +79,7 @@ The boilerplate includes a GitHub Actions workflow (`.github/workflows/skill-che
 To update a stale skill file:
 
 ```bash
-{{ project_slug }} skill --generate
+{{ package_slug }} skill --generate
 git add SKILL.md
 git commit -m "Update skill file"
 ```
@@ -101,9 +101,9 @@ git commit -m "Update skill file"
 
 The CLI supports configuration via:
 
-1. **Config file:** `$HOME/.config/{{ project_slug }}/config.yaml`
-2. **Environment variables:** `{{ project_slug | upper | replace('-', '_') }}_*`
-3. **Command-line flags:** See `{{ project_slug }} --help`
+1. **Config file:** `$HOME/.config/{{ package_slug }}/config.yaml`
+2. **Environment variables:** `{{ package_slug | upper | replace('-', '_') }}_*`
+3. **Command-line flags:** See `{{ package_slug }} --help`
 
 ## Output Formats
 
@@ -113,7 +113,7 @@ The CLI supports multiple output formats:
 - **JSON:** Human-readable structured output (default in human mode)
 - **Human:** Plain text output
 
-See `{{ project_slug }} --help` for details on format selection and field options.
+See `{{ package_slug }} --help` for details on format selection and field options.
 
 ## Development
 
@@ -126,7 +126,7 @@ go test ./...
 ### Building
 
 ```bash
-go build -o {{ project_slug }} main.go
+go build -o {{ package_slug }} main.go
 ```
 
 ## License

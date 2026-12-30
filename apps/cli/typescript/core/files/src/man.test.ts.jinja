@@ -17,7 +17,7 @@ describe('man', () => {
 
     beforeEach(() => {
         program = new Command();
-        program.name('{{ project_slug }}');
+        program.name('{{ package_slug }}');
         program.description('{{ description }}');
         program.version('1.0.0');
         program.option('--quiet', 'Suppress all output except errors');
@@ -45,7 +45,7 @@ describe('man', () => {
 
         it('should include program name in man page', () => {
             const manPage = generateManPage(program);
-            expect(manPage).toContain('{{ project_slug }}');
+            expect(manPage).toContain('{{ package_slug }}');
         });
 
         it('should include version in man page', () => {
@@ -79,7 +79,7 @@ describe('man', () => {
         it('should include configuration section', () => {
             const manPage = generateManPage(program);
             expect(manPage).toContain('.SH CONFIGURATION');
-            expect(manPage).toContain('{{ project_slug | upper | replace("-", "_") }}');
+            expect(manPage).toContain('{{ package_slug | upper | replace("-", "_") }}');
         });
     });
 
@@ -169,21 +169,21 @@ describe('man', () => {
 
     describe('getManPageInstallInstructions', () => {
         it('should return installation instructions', () => {
-            const instructions = getManPageInstallInstructions('{{ project_slug }}');
+            const instructions = getManPageInstallInstructions('{{ package_slug }}');
 
             expect(instructions).toContain('Man page installation');
             expect(instructions).toContain('~/.local/share/man/man1');
-            expect(instructions).toContain('{{ project_slug }}.1');
-            expect(instructions).toContain('man {{ project_slug }}');
+            expect(instructions).toContain('{{ package_slug }}.1');
+            expect(instructions).toContain('man {{ package_slug }}');
         });
 
         it('should include user-level installation', () => {
-            const instructions = getManPageInstallInstructions('{{ project_slug }}');
+            const instructions = getManPageInstallInstructions('{{ package_slug }}');
             expect(instructions).toContain('User-level installation');
         });
 
         it('should include system-wide installation', () => {
-            const instructions = getManPageInstallInstructions('{{ project_slug }}');
+            const instructions = getManPageInstallInstructions('{{ package_slug }}');
             expect(instructions).toContain('System-wide installation');
             expect(instructions).toContain('sudo');
         });

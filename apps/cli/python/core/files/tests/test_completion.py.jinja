@@ -1,6 +1,6 @@
 from typer.testing import CliRunner
-from {{ project_slug }}.__main__ import app
-from {{ project_slug }}.completion import (
+from {{ package_slug }}.__main__ import app
+from {{ package_slug }}.completion import (
     install_completion,
     uninstall_completion,
     install_all_completions,
@@ -8,7 +8,7 @@ from {{ project_slug }}.completion import (
     generate_completion_script,
     get_completion_dir
 )
-from {{ project_slug }}.man_page import (
+from {{ package_slug }}.man_page import (
     generate_man_page,
     install_man_page,
     uninstall_man_page,
@@ -44,7 +44,7 @@ def test_generate_bash_completion():
     script = generate_completion_script("bash", app)
     assert script is not None
     assert len(script) > 0
-    assert "{{ project_slug }}" in script
+    assert "{{ package_slug }}" in script
 
 
 def test_generate_zsh_completion():
@@ -52,7 +52,7 @@ def test_generate_zsh_completion():
     script = generate_completion_script("zsh", app)
     assert script is not None
     assert len(script) > 0
-    assert "{{ project_slug }}" in script
+    assert "{{ package_slug }}" in script
 
 
 def test_generate_fish_completion():
@@ -60,7 +60,7 @@ def test_generate_fish_completion():
     script = generate_completion_script("fish", app)
     assert script is not None
     assert len(script) > 0
-    assert "{{ project_slug }}" in script
+    assert "{{ package_slug }}" in script
 
 
 def test_generate_invalid_shell():
@@ -111,7 +111,7 @@ def test_generate_man_page():
     man_content = generate_man_page()
     assert man_content is not None
     assert len(man_content) > 0
-    assert "{{ project_slug }}" in man_content
+    assert "{{ package_slug }}" in man_content
     assert "{{ description }}" in man_content
     assert "NAME" in man_content
     assert "SYNOPSIS" in man_content

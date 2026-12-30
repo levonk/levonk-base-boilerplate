@@ -264,7 +264,7 @@ func GetDefaultAuditPath() (string, error) {
 	if err != nil {
 		return "", err
 	}
-	return filepath.Join(configDir, "{{ project_slug }}", "audit.db"), nil
+	return filepath.Join(configDir, "{{ package_slug }}", "audit.db"), nil
 }
 
 {# vim: set ft=go: #}

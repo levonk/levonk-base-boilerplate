@@ -1,6 +1,6 @@
 .PHONY: doctor bootstrap profile help clean clean-inner build build-inner build-release build-release-inner debug debug-inner run run-inner run-debug run-debug-inner deploy deploy-inner lint lint-inner test test-inner docker-build docker-run sync-deps sync-deps-inner pre-commit pre-commit-inner
 
-PROJECT_SLUG := {{ project_slug }}
+PROJECT_SLUG := {{ package_slug }}
 NIX := $(shell if [ -x /nix/var/nix/profiles/default/bin/nix ]; then echo /nix/var/nix/profiles/default/bin/nix; else echo nix; fi)
 NIX_DEV := $(NIX) develop -c
 
@@ -66,18 +66,18 @@ run-debug: doctor bootstrap ## Run the application in debug mode (use ARGS="..."
 	@$(NIX_DEV) $(MAKE) run-debug-inner ARGS="$(ARGS)"
 
 run-debug-inner: ## Run the application in debug mode (use ARGS="..." to pass arguments)
-	java -cp target/classes:target/lib/* {{ project_slug }}.Main $(ARGS)
+	java -cp target/classes:target/lib/* {{ package_slug }}.Main $(ARGS)
 
 deploy: doctor bootstrap ## Deploy the release jar to $${XDG_BIN_HOME:-$$HOME/.local/bin} (via nix dev shell)
 	@$(NIX_DEV) $(MAKE) deploy-inner
 
 deploy-inner: ## Deploy the release jar to $${XDG_BIN_HOME:-$$HOME/.local/bin}
 	mkdir -p "${XDG_BIN_HOME:-$$HOME/.local/bin}"
-	cp target/{{ project_slug }}-1.0.0.jar "${XDG_BIN_HOME:-$$HOME/.local/bin}/{{ project_slug }}.jar"
-	@echo "Deployed {{ project_slug }}.jar to ${XDG_BIN_HOME:-$$HOME/.local/bin}/{{ project_slug }}.jar"
-	@echo "Create a wrapper script in ${XDG_BIN_HOME:-$$HOME/.local/bin}/{{ project_slug }} with:"
+	cp target/{{ package_slug }}-1.0.0.jar "${XDG_BIN_HOME:-$$HOME/.local/bin}/{{ package_slug }}.jar"
+	@echo "Deployed {{ package_slug }}.jar to ${XDG_BIN_HOME:-$$HOME/.local/bin}/{{ package_slug }}.jar"
+	@echo "Create a wrapper script in ${XDG_BIN_HOME:-$$HOME/.local/bin}/{{ package_slug }} with:"
 	@echo "#!/bin/sh"
-	@echo "java -jar \"\$$(dirname \"\$$0\")/{{ project_slug }}.jar\" \"\$$@\""
+	@echo "java -jar \"\$$(dirname \"\$$0\")/{{ package_slug }}.jar\" \"\$$@\""
 
 
 lint: doctor bootstrap ## Placeholder for format/lint (via nix dev shell)
@@ -118,7 +118,7 @@ run: doctor bootstrap ## Run the application (use ARGS="..." to pass arguments) 
 	@$(NIX_DEV) $(MAKE) run-inner ARGS="$(ARGS)"
 
 run-inner: ## Run the application (use ARGS="..." to pass arguments)
-	java -jar target/{{ project_slug }}-1.0.0.jar $(ARGS)
+	java -jar target/{{ package_slug }}-1.0.0.jar $(ARGS)
 
 docker-build: ## Build docker image
 	docker build -t $(PROJECT_SLUG):latest .

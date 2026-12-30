@@ -1,7 +1,7 @@
 ---
 modeline: "vim: set ft=markdown:"
-title: "{{ (boilerplate_name | default(project_name)) | title }}: {{ boilerplate_description | default(description) }}"
-slug: {{ (boilerplate_name | default(project_name)) | lower | replace(' ', '-') | replace('_', '-') }}
+title: "{{ (boilerplate_name | default(package_name)) | title }}: {{ boilerplate_description | default(description) }}"
+slug: {{ (boilerplate_name | default(package_name)) | lower | replace(' ', '-') | replace('_', '-') }}
 url: "{{ url | default('TBD') }}"
 synopsis: {{ synopsis | default("Copier-based template for rapidly scaffolding " + (boilerplate_type | default('CLI')) + " projects") }}
 author: https://github.com/levonk
@@ -9,12 +9,12 @@ date-created: {{ date_created | default("2025-" + current_month | default('01') 
 date-updated: {{ date_updated | default("2025-" + current_month | default('01') + "-" + current_day | default('01')) }}
 version: {{ version | default("1.0.0") }}
 status: "accepted"
-aliases: {{ aliases | default(["template-" + (boilerplate_name | default(project_name)), (boilerplate_type | default('CLI')) + "-templates"]) }}
+aliases: {{ aliases | default(["template-" + (boilerplate_name | default(package_name)), (boilerplate_type | default('CLI')) + "-templates"]) }}
 tags: [doc/templates, scaffolding, copier, jinja{% if tech_stack %}, {{ tech_stack | join(', ') }}{% endif %}]
 related-to: {{ related_to | default(["adr-20251014002-application-organization", "adr-20250926001-package-organization"]) | tojson }}
 ---
 
-# {{ (boilerplate_name | default(project_name)) | title }}: {{ boilerplate_description | default(description) }}
+# {{ (boilerplate_name | default(package_name)) | title }}: {{ boilerplate_description | default(description) }}
 
 ## What is This Template?
 
@@ -25,7 +25,7 @@ This is a **Copier template** that scaffolds {{ boilerplate_type | default('CLI'
 To generate a new {{ (boilerplate_type | default('CLI')) | lower }} project:
 
 ```bash
-copier copy {{ template_path | default('./boilerplate/path') }} ./path/to/new-{{ (boilerplate_name | default(project_name)) | lower | replace(' ', '-') | replace('_', '-') }}
+copier copy {{ template_path | default('./boilerplate/path') }} ./path/to/new-{{ (boilerplate_name | default(package_name)) | lower | replace(' ', '-') | replace('_', '-') }}
 ```
 
 Answer the prompts to customize the template with your project details, and you'll have a complete project ready to go.
@@ -46,7 +46,7 @@ This project uses the **tkr** tool (<https://github.com/levonk/tkr>) for ticket 
 ### Generated Project Structure
 
 ```
-{{ project_name | default("my-" + boilerplate_name) }}/
+{{ package_name | default("my-" + boilerplate_name) }}/
 {% if include_readme %}├── README.md                      # Project documentation and usage guide{% endif %}
 {% if include_docs %}├── docs/                          # Detailed documentation
 │   ├── architecture.md           # System architecture overview

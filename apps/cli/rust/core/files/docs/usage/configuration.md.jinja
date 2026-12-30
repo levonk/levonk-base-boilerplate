@@ -1,15 +1,15 @@
 # Configuration Guide
 
-This guide explains the configuration options available for {{ project_name }}.
+This guide explains the configuration options available for {{ package_name }}.
 
 ## Configuration File Location
 
 Configuration files are loaded in the following order (higher precedence overrides lower):
 
-1. **System-wide**: `/etc/{{ project_slug }}/config.toml`
-2. **User**: `~/.config/{{ project_slug }}/config.toml` (XDG config directory)
-3. **Local**: `.config/{{ project_slug }}/config.toml` (project directory)
-4. **Environment**: Environment variables (prefixed with `{{ project_slug | upper | replace('-', '_') }}_`)
+1. **System-wide**: `/etc/{{ package_slug }}/config.toml`
+2. **User**: `~/.config/{{ package_slug }}/config.toml` (XDG config directory)
+3. **Local**: `.config/{{ package_slug }}/config.toml` (project directory)
+4. **Environment**: Environment variables (prefixed with `{{ package_slug | upper | replace('-', '_') }}_`)
 5. **Command-line**: CLI arguments (highest precedence)
 
 ## AXI Configuration Options
@@ -100,11 +100,11 @@ log_level = "debug"
 All configuration options can be overridden via environment variables:
 
 ```bash
-export {{ project_slug | upper | replace('-', '_') }}_MODE="agent"
-export {{ project_slug | upper | replace('-', '_') }}_DEFAULT_FORMAT="toon"
-export {{ project_slug | upper | replace('-', '_') }}_TRUNCATION_LIMIT="1000"
-export {{ project_slug | upper | replace('-', '_') }}_ENABLE_CONTEXTUAL_HELP="true"
-export {{ project_slug | upper | replace('-', '_') }}_SESSION_CONTEXT_ENABLED="false"
+export {{ package_slug | upper | replace('-', '_') }}_MODE="agent"
+export {{ package_slug | upper | replace('-', '_') }}_DEFAULT_FORMAT="toon"
+export {{ package_slug | upper | replace('-', '_') }}_TRUNCATION_LIMIT="1000"
+export {{ package_slug | upper | replace('-', '_') }}_ENABLE_CONTEXTUAL_HELP="true"
+export {{ package_slug | upper | replace('-', '_') }}_SESSION_CONTEXT_ENABLED="false"
 ```
 
 ## Validation

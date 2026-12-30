@@ -1,27 +1,27 @@
 flowchart LR
     Client["Client (user or upstream service)"]
-{% if _use_traefik %}
+{% if use_traefik %}
     Proxy["Traefik reverse proxy"]
 {% endif %}
-{% if _include_ui %}
-    UI["{{ _service_name }}-ui"]
+{% if include_ui %}
+    UI["{{ package_name }}-ui"]
 {% endif %}
-    Service["{{ _service_name }}"]
+    Service["{{ package_name }}"]
     Dependency["External dependency"]
-    Health["Health endpoint {{ _service_health_endpoint }}"]
+    Health["Health endpoint {{ service_health_endpoint }}"]
     Observability[(Observability stack)]
-{% if _enable_monitoring %}
+{% if enable_monitoring %}
     Metrics["Metrics collector (/metrics)"]
 {% endif %}
 
-{% if _use_traefik and _include_ui %}
+{% if use_traefik and include_ui %}
     Client -->|HTTPS| Proxy
     Proxy --> UI
     UI --> Service
-{% elif _use_traefik %}
+{% elif use_traefik %}
     Client -->|HTTPS| Proxy
     Proxy --> Service
-{% elif _include_ui %}
+{% elif include_ui %}
     Client --> UI
     UI --> Service
 {% else %}
@@ -30,10 +30,10 @@ flowchart LR
     Service --> Dependency
     Service --> Health
     Service --> Observability
-{% if _enable_monitoring %}
+{% if enable_monitoring %}
     Service -.-> Metrics
     Metrics -.-> Observability
 {% endif %}
-    Service -->|Docker network| {{ _service_name }}-network[
-"{{ _service_name }}-network"
+    Service -->|Docker network| {{ package_name }}-network[
+"{{ package_name }}-network"
 ]

@@ -1,5 +1,5 @@
 {
-  "name": "{{ project_name | default('ruby-cli') }}",
+  "name": "{{ package_name | default('ruby-cli') }}",
   "$schema": "../../node_modules/nx/schemas/project-schema.json",
   "sourceRoot": "lib",
   "projectType": "application",
@@ -8,7 +8,7 @@
     "run": {
       "executor": "nx:run-commands",
       "options": {
-        "command": "ruby bin/{{ project_name | default('ruby-cli') }}",
+        "command": "ruby bin/{{ package_name | default('ruby-cli') }}",
         "cwd": "{projectRoot}"
       }
     }

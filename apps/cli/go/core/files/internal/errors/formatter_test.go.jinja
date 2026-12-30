@@ -217,7 +217,7 @@ func TestExitCodeMapping(t *testing.T) {
 func TestReplaceProjectSlug(t *testing.T) {
 	formatter := NewFormatter("my-cli")
 	
-	suggestion := "Run {{ project_slug }} config init"
+	suggestion := "Run {{ package_slug }} config init"
 	result := formatter.replaceProjectSlug(suggestion)
 	
 	// In a real implementation, this would replace the placeholder

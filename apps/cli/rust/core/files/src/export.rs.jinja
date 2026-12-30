@@ -88,7 +88,7 @@ impl DataExporter {
         let manifest = ExportManifest {
             version: "1.0".to_string(),
             timestamp: chrono::Utc::now().to_rfc3339(),
-            source: "{{ PROJECT_NAME }}".to_string(),
+            source: "{{ package_slug }}".to_string(),
             record_count: records.len(),
             format: self.config.format.clone(),
             metadata: if self.config.include_metadata {
@@ -275,7 +275,7 @@ impl DataImporter {
         let manifest = ExportManifest {
             version: "1.0".to_string(),
             timestamp: chrono::Utc::now().to_rfc3339(),
-            source: "{{ PROJECT_NAME }}".to_string(),
+            source: "{{ package_slug }}".to_string(),
             record_count: records.len(),
             format: ExportFormat::Csv,
             metadata: None,

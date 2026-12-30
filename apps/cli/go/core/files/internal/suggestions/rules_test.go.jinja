@@ -36,7 +36,7 @@ func TestDefaultRuleGenerate(t *testing.T) {
 	// Check for create suggestion
 	found := false
 	for _, s := range suggestions {
-		if s.Command == "{{ project_slug }} create" {
+		if s.Command == "{{ package_slug }} create" {
 			found = true
 			break
 		}
@@ -51,7 +51,7 @@ func TestDefaultRuleGenerate(t *testing.T) {
 	})
 	found = false
 	for _, s := range suggestions {
-		if s.Command == "{{ project_slug }} close --all" {
+		if s.Command == "{{ package_slug }} close --all" {
 			found = true
 			break
 		}
@@ -66,7 +66,7 @@ func TestDefaultRuleGenerate(t *testing.T) {
 	})
 	found = false
 	for _, s := range suggestions {
-		if s.Command == "{{ project_slug }} git status" {
+		if s.Command == "{{ package_slug }} git status" {
 			found = true
 			break
 		}
@@ -82,7 +82,7 @@ func TestDefaultRuleGenerate(t *testing.T) {
 	})
 	found = false
 	for _, s := range suggestions {
-		if s.Command == "{{ project_slug }} go test" {
+		if s.Command == "{{ package_slug }} go test" {
 			found = true
 			break
 		}
@@ -126,7 +126,7 @@ func TestContextualRuleGenerate(t *testing.T) {
 	// Check for edit suggestion with flags
 	found := false
 	for _, s := range suggestions {
-		if s.Command == "{{ project_slug }} edit <id> --format=json" {
+		if s.Command == "{{ package_slug }} edit <id> --format=json" {
 			found = true
 			break
 		}
@@ -142,7 +142,7 @@ func TestContextualRuleGenerate(t *testing.T) {
 	})
 	found = false
 	for _, s := range suggestions {
-		if s.Command == "{{ project_slug }} save --force=true" {
+		if s.Command == "{{ package_slug }} save --force=true" {
 			found = true
 			break
 		}
@@ -158,7 +158,7 @@ func TestContextualRuleGenerate(t *testing.T) {
 	})
 	found = false
 	for _, s := range suggestions {
-		if s.Command == "{{ project_slug }} build --type=nodejs" {
+		if s.Command == "{{ package_slug }} build --type=nodejs" {
 			found = true
 			break
 		}

@@ -1,0 +1,86 @@
+# Docker Compose Boilerplate
+# Generates secure docker-compose configurations for services
+
+_min_copier_version: "9.17.1"
+_subdirectory: files
+_templates_suffix: .jinja
+
+_envops:
+  undefined: jinja2.StrictUndefined
+
+package_name:
+  type: str
+  help: Name of the service (used for container names, networks, etc.)
+  default: my-service
+
+package_slug:
+  type: str
+  help: Slugified service name for resource naming (networks, containers, files)
+  default: "{{ package_name | lower | replace(' ', '-') }}"
+
+# REPO_ROOT is used by .envrc.jinja and the shared _shared/dot_envrc.jinja
+# partial as the project root path. At copy time the project root is the
+# destination directory itself, so "." is the correct portable value.
+REPO_ROOT:
+  type: str
+  help: "Project root path used inside .envrc (relative to the .envrc file)"
+  default: "."
+
+service_description:
+  type: str
+  help: Brief description of what this service does
+  default: "A secure Docker service"
+
+service_port:
+  type: str
+  help: Primary port the service listens on (e.g., "8080")
+  default: "8080"
+
+service_health_endpoint:
+  type: str
+  help: Health check endpoint path (e.g., "/health", "/status")
+  default: "/health"
+
+env_prefix:
+  type: str
+  help: Environment variable prefix in CATEGORY_SERVICE_SUB form (e.g., SECURITY_TUGTAINER_MAIN)
+  default: "CATEGORY_SERVICE_SUB"
+
+include_ui:
+  type: bool
+  help: Include web UI component (additional container)
+  default: false
+
+ui_port:
+  type: str
+  help: Port for web UI (only used if include_ui is true)
+  default: "3000"
+
+use_traefik:
+  type: bool
+  help: Configure Traefik reverse proxy labels
+  default: false
+
+domain:
+  type: str
+  help: Domain name for Traefik routing (only used if use_traefik is true)
+  default: "example.com"
+
+enable_monitoring:
+  type: bool
+  help: Include Prometheus metrics and monitoring labels
+  default: false
+
+_templates:
+  README.md.jinja: README.md
+  package.json.jinja: package.json
+  docker-compose.yml.jinja: docker-compose.yml
+  docker-compose.override.yml.jinja: docker-compose.override.yml
+  scripts/ensure-network.py: scripts/ensure-network.py
+  scripts/run-quality-checks.sh.jinja: scripts/run-quality-checks.sh
+  flake.nix.jinja: flake.nix
+  .envrc.jinja: .envrc
+  Makefile.jinja: Makefile
+  .githooks/pre-commit.jinja: .githooks/pre-commit
+  .github/workflows/quality.yml.jinja: .github/workflows/quality.yml
+  .pre-commit-config.yaml.jinja: .pre-commit-config.yaml
