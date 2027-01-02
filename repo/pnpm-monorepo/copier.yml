@@ -1,5 +1,5 @@
 # Template configuration
-_min_copier_version: "9.17.1"
+_min_copier_version: "9.19.3"
 _templates_suffix: ".jinja"
 
 _envops:
