@@ -3,3 +3,15 @@ packages:
   - 'packages/active/**/*'
 
 {% include "partials.bak/partials/pnpm-workspace-partials/catalog.yaml.jinja" %}
+
+# Narrow security overrides: nx@24.2.1 exact-pins minimatch@11.0.8 and
+# @isaacs/nonrecursive-glob-match@1.1.0, which carry published advisories
+# (moderate DoS / cache-poisoning). The version-qualified selectors make these
+# self-expiring: they only apply while upstream requests exactly the pinned
+# version and stop matching when nx bumps its pin. Remove once nx ships a
+# pin outside these selectors.
+overrides:
+  'nx>minimatch@11.0.8': '11.0.31'
+  '@nx/devkit>minimatch@11.0.8': '11.0.31'
+  '@nx/react>minimatch@11.0.8': '11.0.31'
+  'nx>@isaacs/nonrecursive-glob-match@1.1.0': '1.1.14'
